@@ -1,65 +1,112 @@
-import React from "react";
-
-import {
-  Routes,
-  Route
-} from "react-router-dom";
-
-import Home from "./pages/Home";
+import React, { Suspense } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import SiteLayout from "./components/SiteLayout";
+import ProtectedRoute from "./components/ProtectedRoute";
 import Career from "./pages/Career";
-import Pricing from "./pages/Pricing";
+import NotFound from "./pages/NotFound";
 
-import AdminLogin from "./pages/AdminLogin";
-import AdminDashboard from "./pages/AdminDashboard";
+// Route-level code splitting for everything except the homepage shell.
+const Home = React.lazy(() => import("./pages/Home"));
+const ProductsIndex = React.lazy(() => import("./pages/Products").then((m) => ({ default: m.ProductsIndex })));
+const PosPage = React.lazy(() => import("./pages/Products").then((m) => ({ default: m.PosPage })));
+const LmsPage = React.lazy(() => import("./pages/Products").then((m) => ({ default: m.LmsPage })));
+const RestaurantsPage = React.lazy(() => import("./pages/Solutions").then((m) => ({ default: m.RestaurantsPage })));
+const EducationPage = React.lazy(() => import("./pages/Solutions").then((m) => ({ default: m.EducationPage })));
+const Services = React.lazy(() => import("./pages/Services"));
+const Customers = React.lazy(() => import("./pages/Customers"));
+const About = React.lazy(() => import("./pages/About"));
+const Team = React.lazy(() => import("./pages/Team"));
+const Technology = React.lazy(() => import("./pages/Technology"));
+const Careers = React.lazy(() => import("./pages/Careers"));
+const Contact = React.lazy(() => import("./pages/Contact"));
+const Pricing = React.lazy(() => import("./pages/Pricing"));
+const PrivacyPage = React.lazy(() => import("./pages/Legal").then((m) => ({ default: m.PrivacyPage })));
+const TermsPage = React.lazy(() => import("./pages/Legal").then((m) => ({ default: m.TermsPage })));
+const RefundsPage = React.lazy(() => import("./pages/Legal").then((m) => ({ default: m.RefundsPage })));
+const NewsPage = React.lazy(() => import("./pages/NewsBlog").then((m) => ({ default: m.NewsPage })));
+const BlogPage = React.lazy(() => import("./pages/NewsBlog").then((m) => ({ default: m.BlogPage })));
+const Trust = React.lazy(() => import("./pages/Trust"));
 
-import ClientLogin from "./pages/ClientLogin";
-import ClientDashboard from "./pages/ClientDashboard";
+const AdminLogin = React.lazy(() => import("./pages/AdminLogin"));
+const AdminDashboard = React.lazy(() => import("./pages/AdminDashboard"));
+const ClientLogin = React.lazy(() => import("./pages/ClientLogin"));
+const ClientDashboard = React.lazy(() => import("./pages/ClientDashboard"));
+const SetPassword = React.lazy(() => import("./pages/SetPassword"));
+const ForgotPassword = React.lazy(() => import("./pages/ForgotPassword"));
+
+function Fallback() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center px-5">
+      <p className="text-sm" style={{ color: "#A3A09A" }}>Loading…</p>
+    </div>
+  );
+}
+
+const publicRoute = (element) => (
+  <SiteLayout>
+    <Suspense fallback={<Fallback />}>{element}</Suspense>
+  </SiteLayout>
+);
+
+const portalRoute = (element) => <Suspense fallback={<Fallback />}>{element}</Suspense>;
 
 function App() {
-
   return (
-
     <Routes>
+      {/* Public site */}
+      <Route path="/" element={publicRoute(<Home />)} />
+      <Route path="/products" element={publicRoute(<ProductsIndex />)} />
+      <Route path="/products/pos" element={publicRoute(<PosPage />)} />
+      <Route path="/products/lms" element={publicRoute(<LmsPage />)} />
+      <Route path="/solutions/restaurants" element={publicRoute(<RestaurantsPage />)} />
+      <Route path="/solutions/education" element={publicRoute(<EducationPage />)} />
+      <Route path="/services" element={publicRoute(<Services />)} />
+      <Route path="/customers" element={publicRoute(<Customers />)} />
+      <Route path="/about" element={publicRoute(<About />)} />
+      <Route path="/team" element={publicRoute(<Team />)} />
+      <Route path="/technology" element={publicRoute(<Technology />)} />
+      <Route path="/careers" element={publicRoute(<Careers />)} />
+      <Route path="/career" element={<Career />} />
+      <Route path="/contact" element={publicRoute(<Contact />)} />
+      <Route path="/pricing" element={publicRoute(<Pricing />)} />
+      <Route path="/privacy" element={publicRoute(<PrivacyPage />)} />
+      <Route path="/terms" element={publicRoute(<TermsPage />)} />
+      <Route path="/refunds" element={publicRoute(<RefundsPage />)} />
+      <Route path="/news" element={publicRoute(<NewsPage />)} />
+      <Route path="/blog" element={publicRoute(<BlogPage />)} />
+      <Route path="/trust" element={publicRoute(<Trust />)} />
 
-      <Route
-        path="/"
-        element={<Home />}
-      />
-
-      <Route
-        path="/career"
-        element={<Career />}
-      />
-
-      <Route
-        path="/pricing"
-        element={<Pricing />}
-      />
-
-      <Route
-        path="/admin/login"
-        element={<AdminLogin />}
-      />
-
+      {/* Portals */}
+      <Route path="/admin/login" element={portalRoute(<AdminLogin />)} />
       <Route
         path="/admin/dashboard"
-        element={<AdminDashboard />}
+        element={portalRoute(
+          <ProtectedRoute role="admin">
+            <AdminDashboard />
+          </ProtectedRoute>
+        )}
       />
-
-      <Route
-        path="/client/login"
-        element={<ClientLogin />}
-      />
-
+      <Route path="/client/login" element={portalRoute(<ClientLogin />)} />
       <Route
         path="/client/dashboard"
-        element={<ClientDashboard />}
+        element={portalRoute(
+          <ProtectedRoute role="client">
+            <ClientDashboard />
+          </ProtectedRoute>
+        )}
       />
+      <Route path="/client/set-password" element={portalRoute(<SetPassword />)} />
+      <Route path="/client/reset-password" element={portalRoute(<SetPassword />)} />
+      <Route path="/forgot-password" element={portalRoute(<ForgotPassword />)} />
 
+      {/* Legacy / convenience redirects */}
+      <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
+      <Route path="/client" element={<Navigate to="/client/login" replace />} />
+      <Route path="/dashboard" element={<Navigate to="/client/dashboard" replace />} />
+
+      <Route path="*" element={publicRoute(<NotFound />)} />
     </Routes>
-
   );
-
 }
 
 export default App;

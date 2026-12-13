@@ -1,56 +1,21 @@
-import React, { useState }
-from "react";
+import DemoForm from "../components/DemoForm";
+import { PageHero, Seo } from "../components/ui";
 
-import api
-from "../services/api";
-
-function Pricing() {
-
-  const [data,setData] =
-  useState({
-
-    name:"",
-    company:"",
-    projectType:""
-  });
-
-  const submit =
-  async(e)=>{
-
-    e.preventDefault();
-
-    await api.post(
-      "/pricing",
-      data
-    );
-
-    alert(
-      "Request Sent"
-    );
-
-  };
-
+/** Pricing / quote requests feed the same reviewed workflow as demos. */
+export default function Pricing() {
   return (
-
-    <form onSubmit={submit}>
-
-      <input
-      placeholder="Name"
-      onChange={(e)=>
-      setData({
-        ...data,
-        name:e.target.value
-      })}
+    <>
+      <Seo title="Pricing & quotes" description="Penny Perks POS is ₹12,000 per outlet per year plus a one-time ₹5,000 setup fee. Request pricing for POS, LMS early access or custom software." />
+      <PageHero
+        serifLead="clear pricing, no hidden fees —"
+        title="Pricing & quotes"
+        lead="Penny Perks POS: ₹12,000 per outlet per year, plus a one-time setup fee of ₹5,000 — including updates and support. Tell us what you need and we'll reply with a clear quote."
       />
-
-      <button>
-        Request Quote
-      </button>
-
-    </form>
-
+      <section className="px-5 pb-10">
+        <div className="mx-auto max-w-3xl">
+          <DemoForm variant="pricing" />
+        </div>
+      </section>
+    </>
   );
-
 }
-
-export default Pricing;

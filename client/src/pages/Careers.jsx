@@ -1,0 +1,197 @@
+import { useEffect, useState } from "react";
+import api from "../services/api";
+import { Field, FormStatus, Select, TextInput, Textarea } from "../components/forms";
+import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
+import { isEmail, isNonEmpty, validateFile, apiErrorMessage } from "../lib/validate";
+import { COMPANY } from "../lib/content";
+
+const AREAS = [
+  "Software Engineering Intern (full-stack)",
+  "Sales & Customer Success Intern",
+  "Design Intern",
+  "General application",
+];
+
+export default function Careers() {
+  const [jobs, setJobs] = useState([]);
+  const [form, setForm] = useState({
+    fullName: "", email: "", phone: "", college: "", position: AREAS[0],
+    degree: "", experience: "", skills: "", github: "", linkedin: "", coverLetter: "",
+  });
+  const [file, setFile] = useState(null);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("idle");
+  const [apiError, setApiError] = useState("");
+  const [successMsg, setSuccessMsg] = useState("");
+
+  useEffect(() => {
+    api.get("/content/jobs").then(({ data }) => setJobs(data.items || [])).catch(() => setJobs([]));
+  }, []);
+
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const submit = async (ev) => {
+    ev.preventDefault();
+    if (status === "sending") return;
+    const e = {};
+    if (!isNonEmpty(form.fullName)) e.fullName = "Full name is required";
+    if (!isEmail(form.email)) e.email = "A valid email is required";
+    const fileErr = validateFile(file);
+    if (fileErr) e.resume = fileErr;
+    setErrors(e);
+    setApiError("");
+    setSuccessMsg("");
+    if (Object.keys(e).length) return;
+
+    setStatus("sending");
+    try {
+      const fd = new FormData();
+      Object.entries(form).forEach(([k, v]) => fd.append(k, v));
+      fd.append("internshipRole", form.position);
+      if (file) fd.append("resume", file);
+      const { data } = await api.post("/internships", fd, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      setStatus("idle");
+      setSuccessMsg(`Application submitted${data.application?.applicationId ? ` (${data.application.applicationId})` : ""}. We'll be in touch.`);
+      setForm({ fullName: "", email: "", phone: "", college: "", position: AREAS[0], degree: "", experience: "", skills: "", github: "", linkedin: "", coverLetter: "" });
+      setFile(null);
+      document.getElementById("resume-input") && (document.getElementById("resume-input").value = "");
+    } catch (err) {
+      setStatus("idle");
+      setApiError(apiErrorMessage(err, "Could not submit your application. Please try again."));
+    }
+  };
+
+  return (
+    <>
+      <Seo title="Careers" description="Build software that small businesses actually love. Apply for internships at Penny Perks." />
+      <PageHero
+        serifLead="build software people love —"
+        title="Careers"
+        lead="Build software that small businesses actually love. We are a young team that ships fast, talks to customers, and owns what it builds. If that sounds like you, we'd like to hear from you."
+      />
+
+      <section className="px-5 pb-16">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading title="Why join Penny Perks" />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Real users from day one", "Your work goes to real restaurants, schools and institutions — not a demo folder."],
+              ["Ownership of whole features", "You own what you build, end to end."],
+              ["Mentorship", "Learn from engineers who ship and support live products."],
+              ["Flexible hours around college", "Built for students who are still studying."],
+            ].map(([t, x], i) => (
+              <Reveal key={t}>
+                <div className="card p-6 h-full">
+                  <span className="font-mono" style={{ color: "#FF6A1A" }}>0{i + 1}</span>
+                  <h3 className="font-display text-lg font-bold mt-3">{t}</h3>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "#A3A09A" }}>{x}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 pb-16">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading title="Open roles & internships" />
+          {jobs.length === 0 ? (
+            <Reveal>
+              <div className="card p-7">
+                <p className="leading-relaxed" style={{ color: "#A3A09A" }}>
+                  No specific openings are listed right now. We still welcome general applications —
+                  especially for software engineering (full-stack), sales &amp; customer success, and design
+                  internships. Use the form below, or write to{" "}
+                  <a className="font-semibold hover:text-[#FF8A4A]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a>.
+                </p>
+                <p className="mt-3 text-sm" style={{ color: "#A3A09A" }}>
+                  Stipend, location and duration for each role are confirmed in writing before you start.
+                </p>
+              </div>
+            </Reveal>
+          ) : (
+            <div className="grid gap-5 md:grid-cols-2">
+              {jobs.map((j) => (
+                <Reveal key={j._id}>
+                  <div className="card p-6 h-full">
+                    <span className="badge">{j.type}</span>
+                    <h3 className="font-display text-xl font-bold mt-3">{j.title}</h3>
+                    <p className="mt-1 text-sm font-mono" style={{ color: "#FF8A4A" }}>{[j.department, j.location].filter(Boolean).join(" · ")}</p>
+                    {j.description && <p className="mt-3 text-sm leading-relaxed" style={{ color: "#A3A09A" }}>{j.description}</p>}
+                    {j.requirements && <p className="mt-2 text-sm leading-relaxed" style={{ color: "#A3A09A" }}>You&apos;ll need: {j.requirements}</p>}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="px-5 pb-16">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading title="How hiring works" eyebrow="Apply · a short call · a small take-home task · meet the team" />
+        </div>
+      </section>
+
+      <section className="px-5 pb-10">
+        <div className="mx-auto max-w-3xl">
+          <SectionHeading serifLead="apply now —" title="Application form" />
+          <form onSubmit={submit} noValidate className="card space-y-4 p-6 md:p-8" aria-label="Internship application form">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Full name *" error={errors.fullName}>
+                <TextInput value={form.fullName} onChange={set("fullName")} placeholder="Your full name" autoComplete="name" required />
+              </Field>
+              <Field label="Email *" error={errors.email}>
+                <TextInput type="email" value={form.email} onChange={set("email")} placeholder="you@example.com" autoComplete="email" required />
+              </Field>
+              <Field label="Phone">
+                <TextInput type="tel" value={form.phone} onChange={set("phone")} placeholder="+91 …" autoComplete="tel" inputMode="tel" />
+              </Field>
+              <Field label="College">
+                <TextInput value={form.college} onChange={set("college")} placeholder="College / institution" />
+              </Field>
+              <Field label="Position / internship area">
+                <Select value={form.position} onChange={set("position")}>
+                  {AREAS.map((a) => <option key={a}>{a}</option>)}
+                </Select>
+              </Field>
+              <Field label="Degree / course">
+                <TextInput value={form.degree} onChange={set("degree")} placeholder="e.g. B.E. Computer Science" />
+              </Field>
+              <Field label="Skills (comma separated)">
+                <TextInput value={form.skills} onChange={set("skills")} placeholder="React, Node.js, …" />
+              </Field>
+              <Field label="Experience">
+                <TextInput value={form.experience} onChange={set("experience")} placeholder="Projects, internships — briefly" />
+              </Field>
+              <Field label="GitHub / portfolio URL">
+                <TextInput value={form.github} onChange={set("github")} placeholder="https://github.com/…" inputMode="url" />
+              </Field>
+              <Field label="LinkedIn URL">
+                <TextInput value={form.linkedin} onChange={set("linkedin")} placeholder="https://linkedin.com/in/…" inputMode="url" />
+              </Field>
+            </div>
+            <Field label="Cover letter">
+              <Textarea value={form.coverLetter} onChange={set("coverLetter")} rows={5} placeholder="Why Penny Perks? What would you like to build?" />
+            </Field>
+            <Field label="Resume (PDF/DOC/PNG/JPG/ZIP, max 5 MB)" error={errors.resume} hint={file ? `Selected: ${file.name}` : "Optional, but encouraged."}>
+              <input
+                id="resume-input"
+                type="file"
+                accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip"
+                className="field-input"
+                onChange={(e) => setFile(e.target.files?.[0] || null)}
+              />
+            </Field>
+            <FormStatus error={apiError} success={successMsg} />
+            <button type="submit" className="btn-primary w-full sm:w-auto" disabled={status === "sending"}>
+              {status === "sending" ? "Submitting…" : "Submit application"}
+            </button>
+          </form>
+        </div>
+      </section>
+    </>
+  );
+}

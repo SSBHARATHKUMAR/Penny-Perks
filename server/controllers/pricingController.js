@@ -79,6 +79,11 @@ exports.approveRequest = asyncHandler(async (req, res) => {
 
   const alreadyApproved = request.status === "Approved" && client;
 
+  if (alreadyApproved && typeof req.body?.adminNotes === "string") {
+    request.adminNotes = req.body.adminNotes;
+    await request.save();
+  }
+
   if (!alreadyApproved) {
     if (!client) {
       client = await Client.create({
