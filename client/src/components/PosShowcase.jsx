@@ -22,7 +22,7 @@ export default function PosShowcase() {
     const ctx = gsap.context(() => {
       const total = { v: 0 };
       const totalEl = root.querySelector(".ps-total");
-      const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.6, defaults: { ease: "power3.out" } });
+      const tl = gsap.timeline({ repeat: -1, repeatDelay: 2.6, defaults: { ease: "power2.out" } });
       tl.fromTo(q(".ps-order"), { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.16 })
         .fromTo(q(".ps-bar"), { scaleY: 0.08 }, { scaleY: 1, duration: 0.7, stagger: 0.09, transformOrigin: "bottom" }, "-=0.2")
         .fromTo(
@@ -35,9 +35,8 @@ export default function PosShowcase() {
           v: 336, duration: 0.9, ease: "power2.out",
           onUpdate: () => { if (totalEl) totalEl.textContent = `₹${Math.round(total.v)}`; },
         }, "-=0.2")
-        .fromTo(q(".ps-label"), { opacity: 0, y: 10, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, stagger: 0.14, ease: "back.out(2)" }, "-=0.4")
-        .to({}, { duration: 1.4 });
-      gsap.to(q(".ps-float"), { y: -8, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: 0.5 });
+        .fromTo(q(".ps-label"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.16 }, "-=0.4")
+        .to({}, { duration: 1.6 });
     }, root);
     return () => ctx.revert();
   }, [reduced]);
@@ -105,12 +104,23 @@ export default function PosShowcase() {
         </div>
       </div>
 
-      {/* Floating feature labels */}
-      <span className="ps-label ps-float badge badge-brand absolute -top-4 -left-2 sm:left-6" style={{ background: "#0E0E0E" }}>Works offline</span>
-      <span className="ps-label ps-float badge badge-brand absolute top-1/3 -right-2 sm:right-4" style={{ background: "#0E0E0E" }}>KOT auto-print</span>
-      <span className="ps-label ps-float badge badge-brand absolute -bottom-4 right-10" style={{ background: "#0E0E0E" }}>Waiter phone ordering</span>
+      {/* Waiter phone beside the counter screen */}
+      <div
+        className="ps-order absolute -bottom-8 -right-2 sm:right-6 w-40 rounded-3xl p-3 shadow-2xl"
+        style={{ background: "#101010", border: "1px solid #333", transform: "rotate(-3deg)" }}
+        aria-hidden="true"
+      >
+        <p className="font-display font-bold text-sm">Waiter app</p>
+        <p className="text-xs mt-1" style={{ color: "#A3A09A" }}>Table 4 · 2 items sent</p>
+        <p className="font-mono text-sm mt-2" style={{ color: "#FF8A4A" }}>Order → kitchen ✓</p>
+      </div>
 
-      <p className="mt-8 text-xs" style={{ color: "#A3A09A" }}>
+      {/* Feature labels (appear sequentially in the loop) */}
+      <span className="ps-label badge badge-brand absolute -top-4 -left-2 sm:left-6" style={{ background: "#0E0E0E" }}>Works offline</span>
+      <span className="ps-label badge badge-brand absolute top-1/3 -right-2 sm:right-4" style={{ background: "#0E0E0E" }}>KOT auto-print</span>
+      <span className="ps-label badge badge-brand absolute -bottom-4 left-8" style={{ background: "#0E0E0E" }}>GST reports</span>
+
+      <p className="mt-16 text-xs" style={{ color: "#A3A09A" }}>
         Illustrative preview of Penny Perks POS features — offline billing on your PC, waiter phone orders,
         automatic KOTs, Swiggy/Zomato in one screen, GST-ready reports.
       </p>

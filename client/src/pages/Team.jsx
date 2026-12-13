@@ -36,7 +36,7 @@ export default function Team() {
         }}
       >
         {m.photoUrl ? (
-          <img src={m.photoUrl} alt={m.name} className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" loading="lazy" />
+          <img src={m.photoUrl} alt={m.name} className="h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.03]" loading="lazy" />
         ) : (
           m.name.split(/\s+/).slice(0, 2).map((n) => n[0]).join("")
         )}

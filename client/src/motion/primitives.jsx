@@ -58,7 +58,7 @@ export function SplitWords({ text, className = "", delay = 0, once = true }) {
 }
 
 /** Magnetic hover wrapper — desktop fine-pointer only, never on touch. */
-export function Magnetic({ children, strength = 8, className = "" }) {
+export function Magnetic({ children, strength = 3, className = "" }) {
   const ref = useRef(null);
   const reduced = usePrefersReducedMotion();
 
@@ -89,7 +89,7 @@ export function Magnetic({ children, strength = 8, className = "" }) {
 }
 
 /** Subtle 3D tilt wrapper for cards (fine-pointer only). */
-export function Tilt({ children, max = 6, className = "" }) {
+export function Tilt({ children, max = 3, className = "" }) {
   const ref = useRef(null);
   const reduced = usePrefersReducedMotion();
 

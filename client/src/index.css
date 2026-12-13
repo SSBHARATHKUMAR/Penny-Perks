@@ -293,13 +293,73 @@ a {
   100% { transform: translateY(0); opacity: 0; }
 }
 
-/* Pulsing orange spotlight behind heroes */
+/* Slow, quiet spotlight breathing behind heroes (opacity only) */
 @keyframes spotlight-pulse {
-  0%, 100% { opacity: 0.85; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.06); }
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
 }
 .spotlight-animated::before {
-  animation: spotlight-pulse 6s ease-in-out infinite;
+  animation: spotlight-pulse 9s ease-in-out infinite;
+}
+
+/* Gentle float for hero product imagery */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-slow { animation: none !important; }
+}
+
+/* Fine film grain — barely-there texture over the dark background */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Button refinement: highlight sweep, arrow nudge, pressed state */
+.btn-primary,
+.btn-ghost {
+  position: relative;
+  overflow: hidden;
+}
+/* Absolutely-positioned ghost buttons (e.g. intro Skip) keep their placement */
+.btn-ghost.absolute,
+.btn-primary.absolute {
+  position: absolute;
+}
+.btn-primary::after,
+.btn-ghost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-primary:hover::after,
+.btn-ghost:hover::after {
+  transform: translateX(120%);
+}
+.btn-primary svg,
+.btn-ghost svg {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-primary:hover svg,
+.btn-ghost:hover svg {
+  transform: translateX(3px);
+}
+.btn-primary:active,
+.btn-ghost:active {
+  transform: translateY(1px) scale(0.99);
 }
 
 /* Work carousel: hide scrollbar, snap */

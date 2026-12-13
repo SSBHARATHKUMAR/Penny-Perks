@@ -7,44 +7,24 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
 import { PosMockup, Reveal, SectionHeading, Seo, StatCounter } from "../components/ui";
 import { FUTURE_PRODUCTS, LMS, POS, WHY } from "../lib/content";
-import Hero3D from "../components/Hero3D";
 import WorkCarousel from "../components/WorkCarousel";
 import { Magnetic, Tilt, usePrefersReducedMotion } from "../motion/primitives";
-import ParticleBackground from "../motion/ParticleBackground";
 
 gsap.registerPlugin(ScrollTrigger);
 
 function IntroOverlay({ onFinish }) {
   useEffect(() => {
-    const t = setTimeout(onFinish, 2200);
+    const t = setTimeout(onFinish, 1150);
     return () => clearTimeout(t);
   }, [onFinish]);
-  const ring = (size, delay, dur, reverse) => (
-    <motion.div
-      aria-hidden="true"
-      className="absolute rounded-full"
-      style={{
-        width: size, height: size,
-        border: "1.5px solid rgba(255,106,26,0.55)",
-        borderTopColor: "rgba(255,179,122,0.95)",
-      }}
-      initial={{ scale: 0.05, opacity: 0 }}
-      animate={{ scale: 1, opacity: [0, 1, 0.85], rotate: reverse ? -360 : 360 }}
-      transition={{
-        scale: { duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] },
-        opacity: { duration: 1.6, delay },
-        rotate: { duration: dur, delay, repeat: Infinity, ease: "linear" },
-      }}
-    />
-  );
   // Portal: escapes the transformed page-enter ancestor that would
   // otherwise break `fixed` positioning after scroll-restored reloads.
   return createPortal(
     <motion.div
       className="fixed inset-0 z-[90] flex items-center justify-center overflow-hidden"
       style={{ background: "#0E0E0E" }}
-      exit={{ y: "-100%" }}
-      transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       onClick={onFinish}
       role="img"
       aria-label="Penny Perks"
@@ -57,39 +37,18 @@ function IntroOverlay({ onFinish }) {
           width: "85vmin", height: "85vmin",
           background: "radial-gradient(circle, rgba(255,106,26,0.32) 0%, rgba(255,106,26,0.07) 45%, transparent 70%)",
         }}
-        initial={{ scale: 0.15, opacity: 0 }}
+        initial={{ scale: 0.7, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.9, ease: [0.22, 1, 0.36, 1] }}
-      />
-      {ring("34vmin", 0.15, 7, false)}
-      {ring("52vmin", 0.3, 11, true)}
-      {ring("72vmin", 0.45, 15, false)}
-      {/* The particle that starts it all */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute rounded-full"
-        style={{ width: 10, height: 10, background: "#FF6A1A", boxShadow: "0 0 24px 6px rgba(255,106,26,0.75)" }}
-        initial={{ scale: 0, opacity: 1 }}
-        animate={{ scale: [0, 1.6, 1], opacity: [1, 1, 0] }}
-        transition={{ duration: 0.55, ease: "easeOut" }}
-      />
-      {/* Horizontal light streak */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute"
-        style={{ width: "70vw", height: 2, top: "50%", left: "15%", background: "linear-gradient(90deg, transparent, rgba(255,140,70,0.8), transparent)" }}
-        initial={{ scaleX: 0, opacity: 0 }}
-        animate={{ scaleX: 1, opacity: [0, 1, 0] }}
-        transition={{ duration: 1.5, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
       />
       {/* Logo through a mask, gaining an orange glow */}
       <div className="relative overflow-hidden" style={{ paddingBottom: "0.12em", marginBottom: "-0.12em" }}>
         <motion.p
           className="font-display font-black"
           style={{ fontSize: "clamp(2.2rem, 8vw, 5rem)", letterSpacing: "-0.03em" }}
-          initial={{ y: "115%", filter: "blur(6px)" }}
-          animate={{ y: 0, filter: "blur(0px)", textShadow: ["0 0 0 rgba(255,106,26,0)", "0 0 34px rgba(255,106,26,0.45)"] }}
-          transition={{ duration: 1.05, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 16, scale: 0.97, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)", textShadow: ["0 0 0 rgba(255,106,26,0)", "0 0 22px rgba(255,106,26,0.28)"] }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
           Penny<span style={{ color: "#FF6A1A" }}> Perks</span>
         </motion.p>
@@ -113,7 +72,6 @@ function ServiceRow({ s, index }) {
     <div
       className="card overflow-hidden"
       onMouseEnter={() => setOpen(true)}
-      data-cursor="OPEN"
     >
       <button
         type="button"
@@ -161,9 +119,6 @@ export default function Home() {
   const mockInnerRef = useRef(null);
   const headRef = useRef(null);
   const spotRef = useRef(null);
-  const kineticRef = useRef(null);
-  const pinRef = useRef(null);
-  const trackRef = useRef(null);
 
   const finishIntro = () => {
     setIntroDone(true);
@@ -191,16 +146,16 @@ export default function Home() {
       if (statementRef.current) {
         gsap.fromTo(
           statementRef.current,
-          { scale: 0.92, opacity: 0.35 },
+          { y: 14, opacity: 0.45 },
           {
-            scale: 1, opacity: 1, ease: "none",
-            scrollTrigger: { trigger: statementRef.current, start: "top 82%", end: "top 38%", scrub: 0.6 },
+            y: 0, opacity: 1, ease: "none",
+            scrollTrigger: { trigger: statementRef.current, start: "top 84%", end: "top 42%", scrub: 0.6 },
           }
         );
       }
       if (mockRef.current) {
         gsap.to(mockRef.current, {
-          y: -56, ease: "none",
+          y: -24, ease: "none",
           scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.7 },
         });
       }
@@ -232,11 +187,11 @@ export default function Home() {
         spotX?.(e.clientX - r.left);
         spotY?.(e.clientY - r.top);
       }
-      headX?.(nx * -16);
-      headY?.(ny * -10);
-      mockRY?.(nx * 10);
-      mockRX?.(ny * -7);
-      mockX?.(nx * 20);
+      headX?.(nx * -7);
+      headY?.(ny * -5);
+      mockRY?.(nx * 4);
+      mockRX?.(ny * -3);
+      mockX?.(nx * 9);
     };
     const onLeave = () => {
       if (spot) gsap.to(spot, { opacity: 0, duration: 0.5 });
@@ -250,54 +205,6 @@ export default function Home() {
     };
   }, [introDone, reduced]);
 
-  /* Pinned horizontal product story (desktop) + kinetic backdrop drift. */
-  useEffect(() => {
-    if (reduced) return;
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
-      const section = pinRef.current;
-      const track = trackRef.current;
-      let tween;
-      if (section && track) {
-        const dist = () => Math.max(0, track.scrollWidth - section.clientWidth);
-        tween = gsap.to(track, {
-          x: () => -dist(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top top+=72",
-            end: () => `+=${dist()}`,
-            scrub: 1,
-            pin: true,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-      }
-      return () => {
-        tween?.scrollTrigger?.kill();
-        tween?.kill();
-        if (track) gsap.set(track, { x: 0 });
-      };
-    });
-    return () => mm.revert();
-  }, [reduced]);
-
-  useEffect(() => {
-    if (reduced || !kineticRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        kineticRef.current,
-        { xPercent: 4 },
-        {
-          xPercent: -16, ease: "none",
-          scrollTrigger: { trigger: kineticRef.current, start: "top bottom", end: "bottom top", scrub: 0.8 },
-        }
-      );
-    });
-    return () => ctx.revert();
-  }, [reduced]);
-
   const headlineWords = ["Run", "your", "business.", "Not", "your", "billing."];
 
   return (
@@ -310,14 +217,14 @@ export default function Home() {
 
       {/* HERO */}
       <section ref={heroRef} className="spotlight spotlight-animated relative overflow-hidden px-5 pt-36 pb-16 md:pt-44 md:pb-24">
-        <Hero3D />
+        {/* illumination layer (CSS gradient in .spotlight::before) + cursor spotlight */}
         <div
           ref={spotRef}
           aria-hidden="true"
           className="pointer-events-none absolute left-0 top-0 rounded-full"
           style={{
             width: 640, height: 640, opacity: 0,
-            background: "radial-gradient(circle, rgba(255,106,26,0.20) 0%, rgba(255,106,26,0.06) 42%, transparent 68%)",
+            background: "radial-gradient(circle, rgba(255,106,26,0.13) 0%, rgba(255,106,26,0.05) 42%, transparent 68%)",
           }}
         />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
@@ -360,7 +267,9 @@ export default function Home() {
           </div>
           <div ref={mockRef} className="hero-mock relative" style={{ perspective: 1200 }}>
             <div ref={mockInnerRef} style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
-              <PosMockup />
+              <div className="float-slow">
+                <PosMockup />
+              </div>
             </div>
           </div>
         </div>
@@ -383,20 +292,11 @@ export default function Home() {
 
       {/* MARQUEES — technology strip + supported-by ticker (pause on hover) */}
       <section className="marquee-hover overflow-hidden py-5" style={{ borderBottom: "1px solid #262626" }} aria-label="Technology highlights">
-        <div className="marquee font-mono text-sm tracking-widest" style={{ color: "#FF8A4A" }}>
+        <div className="marquee marquee-slow font-mono text-sm tracking-widest" style={{ color: "#FF8A4A", opacity: 0.85 }}>
           {[0, 1].map((dup) => (
             <span key={dup} className="flex gap-10 shrink-0" aria-hidden={dup === 1}>
               {["OFFLINE-FIRST BILLING", "KOT AUTO-PRINT", "WAITER PHONE ORDERS", "SWIGGY + ZOMATO IN ONE SCREEN", "GST-READY REPORTS", "ENGLISH + TAMIL"].map((t) => (
                 <span key={t} className="shrink-0">{t} <span style={{ color: "#F5F3EE" }}>•</span></span>
-              ))}
-            </span>
-          ))}
-        </div>
-        <div className="marquee marquee-slow marquee-reverse mt-4 font-display font-bold" style={{ color: "#3f3f3f" }}>
-          {[0, 1].map((dup) => (
-            <span key={dup} className="flex gap-10 shrink-0" aria-hidden={dup === 1}>
-              {["StartupTN", "MongoDB for Startups", "Auth0 for Startups", "Notion for Startups", "Zoho for MSME", "Udyam MSME"].map((t) => (
-                <span key={t} className="shrink-0 uppercase tracking-wide">{t} — supported by&nbsp;&nbsp;</span>
               ))}
             </span>
           ))}
@@ -411,16 +311,8 @@ export default function Home() {
       </section>
 
       {/* STATS */}
-      <section className="relative overflow-hidden px-5 pb-24">
-        <p
-          ref={kineticRef}
-          aria-hidden="true"
-          className="kinetic-outline pointer-events-none absolute left-0 top-6 whitespace-nowrap font-display font-black"
-          style={{ fontSize: "clamp(5rem, 14vw, 12rem)", letterSpacing: "-0.02em", lineHeight: 1, willChange: "transform" }}
-        >
-          PENNY PERKS • OFFLINE-FIRST •
-        </p>
-        <div className="relative mx-auto grid max-w-7xl gap-8 pt-28 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="px-5 pb-24">
+        <div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <Reveal><StatCounter value={5} label="restaurant outlets running Penny Perks POS" /></Reveal>
           <Reveal>
             <StatCounter value={1} label="day typical setup time" footnote="Typical setup time — confirm scheduling for your outlet." />
@@ -430,20 +322,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PRODUCTS — pinned horizontal story on desktop, stacked on mobile */}
-      <section ref={pinRef} className="overflow-hidden px-0 pb-24 lg:pb-32">
-        <div className="mx-auto max-w-7xl px-5">
-          <SectionHeading serifLead="what we build — scroll on desktop —" title="Products" />
-        </div>
-        <div
-          ref={trackRef}
-          className="flex flex-col gap-6 px-5 lg:flex-row lg:w-max lg:items-stretch"
-          style={{ paddingLeft: "max(1.25rem, calc((100vw - 80rem) / 2))", paddingRight: "6vw" }}
-        >
-            <Reveal className="lg:shrink-0" >
-              <div className="lg:w-[560px] h-full">
+      {/* PRODUCTS — calm two-up showcase; "what's next" panel below */}
+      <section className="px-5 pb-24">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading serifLead="what we build —" title="Products" />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <Reveal>
+              <div className="h-full">
               <Tilt>
-                <Link to="/products/pos" className="card block p-8 h-full" data-cursor="EXPLORE">
+                <Link to="/products/pos" className="card block p-8 h-full" data-cursor="VIEW">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-sm" style={{ color: "#FF6A1A" }}>01</span>
                     <span className="badge badge-brand">{POS.badge}</span>
@@ -459,10 +346,10 @@ export default function Home() {
               </Tilt>
               </div>
             </Reveal>
-            <Reveal className="lg:shrink-0">
-              <div className="lg:w-[560px] h-full">
+            <Reveal>
+              <div className="h-full">
               <Tilt>
-                <Link to="/products/lms" className="card block p-8 h-full" data-cursor="EXPLORE">
+                <Link to="/products/lms" className="card block p-8 h-full" data-cursor="VIEW">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-sm" style={{ color: "#FF6A1A" }}>02</span>
                     <span className="badge">{LMS.badge}</span>
@@ -481,11 +368,13 @@ export default function Home() {
               </Tilt>
               </div>
             </Reveal>
-            <Reveal className="lg:shrink-0">
-              <div className="card p-6 md:p-8 lg:w-[440px] h-full flex flex-col">
-                <p className="eyebrow">What&apos;s next at Penny Perks</p>
-                <p className="mt-2" style={{ color: "#A3A09A" }}>We&apos;re building more. Be the first to know.</p>
-                <div className="mt-5 space-y-4 flex-1">
+          </div>
+
+          <Reveal className="mt-6">
+            <div className="card p-6 md:p-8">
+              <p className="eyebrow">What&apos;s next at Penny Perks</p>
+              <p className="mt-2" style={{ color: "#A3A09A" }}>We&apos;re building more. Be the first to know.</p>
+              <div className="mt-5 grid gap-4 sm:grid-cols-3">
                   {FUTURE_PRODUCTS.map((name) => (
                     <div key={name} className="rounded-2xl p-5 text-center transition-all duration-300 hover:-translate-y-1" style={{ border: "1px solid #262626", background: "#101010" }}>
                       <Lock className="mx-auto" size={18} style={{ color: "#FF6A1A" }} aria-hidden />
@@ -555,7 +444,6 @@ export default function Home() {
 
       {/* FINAL CTA */}
       <section className="spotlight relative overflow-hidden px-5 pb-8">
-        <ParticleBackground />
         <Reveal className="relative mx-auto max-w-4xl text-center">
           <p className="font-serif italic text-2xl" style={{ color: "#FF8A4A" }}>Running a restaurant or a campus?</p>
           <h2 className="font-display font-black tracking-tight text-4xl md:text-6xl mt-3">

@@ -31,16 +31,11 @@ export default function Cursor() {
       setLabel(custom);
       setHot(Boolean(target));
     };
-    let rot = 0;
     const loop = () => {
-      const px = x;
-      // Slightly elastic follow: overshoot easing via velocity smoothing.
-      x += (tx - x) * 0.2;
-      y += (ty - y) * 0.2;
-      const vx = x - px;
-      const targetRot = Math.max(-24, Math.min(24, vx * 2.2));
-      rot += (targetRot - rot) * 0.12;
-      ring.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${rot.toFixed(2)}deg)`;
+      // Calm exponential trailing — no rotation or overshoot.
+      x += (tx - x) * 0.18;
+      y += (ty - y) * 0.18;
+      ring.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
       raf = requestAnimationFrame(loop);
     };
     window.addEventListener("mousemove", onMove, { passive: true });

@@ -19,33 +19,13 @@ function ScrollProgressBar() {
       style={{
         width: `${progress * 100}%`,
         background: "linear-gradient(90deg,#FF6A1A,#FF9A5A)",
-        boxShadow: "0 0 12px rgba(255,106,26,0.7)",
+        boxShadow: "0 0 8px rgba(255,106,26,0.35)",
       }}
     />
   );
 }
 
-/** Orange light sweep that crosses the screen on every route change. */
-function RouteSweep() {
-  const location = useLocation();
-  const reduced = usePrefersReducedMotion();
-  if (reduced) return null;
-  return (
-    <motion.div
-      key={location.pathname}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-y-0 z-[70] w-[45vw]"
-      style={{
-        left: 0,
-        background: "linear-gradient(100deg, transparent, rgba(255,106,26,0.20) 45%, rgba(255,160,90,0.30) 55%, transparent)",
-        filter: "blur(2px)",
-      }}
-      initial={{ x: "-120%" }}
-      animate={{ x: "280%" }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-    />
-  );
-}
+
 
 // Route-level code splitting for everything except the homepage shell.
 const Home = React.lazy(() => import("./pages/Home"));
@@ -91,9 +71,9 @@ function PageShell({ children }) {
   return (
     <motion.div
       key={location.pathname}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 18, filter: "blur(6px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      transition={{ duration: reduced ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduced ? 0.12 : 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -164,7 +144,7 @@ function App() {
     <>
       <Cursor />
       <ScrollProgressBar />
-      <RouteSweep />
+      <div className="grain-overlay" aria-hidden="true" />
       <Routes>
       {/* Public site */}
       <Route path="/" element={publicRoute(<Home />)} />

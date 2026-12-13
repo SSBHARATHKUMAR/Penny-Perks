@@ -57,9 +57,9 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        initial={reduced ? false : { y: -72, opacity: 0 }}
+        initial={reduced ? false : { y: -18, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
         className="fixed inset-x-0 top-0 z-50 px-3 md:px-6"
         style={{ paddingTop: compact ? 8 : 14, transition: "padding 0.35s cubic-bezier(0.22,1,0.36,1)" }}
       >
@@ -156,7 +156,7 @@ export default function Navbar() {
               >
                 {LINKS.map((l, i) => (
                   <motion.div key={l.to} variants={reduced ? undefined : menuItem}>
-                    <NavLink to={l.to} className="group flex items-baseline gap-3 rounded-2xl px-4 py-3" data-cursor="OPEN">
+                    <NavLink to={l.to} className="group flex items-baseline gap-3 rounded-2xl px-4 py-3">
                       <span className="font-mono text-xs transition-all duration-300 group-hover:translate-x-1" style={{ color: "#FF6A1A" }}>
                         {String(i + 1).padStart(2, "0")}
                       </span>
