@@ -30,7 +30,7 @@ export default function Technology() {
           {BLOCKS.map((b, i) => (
             <Reveal key={b.title}>
               <div className="card p-6 h-full">
-                <span className="font-mono" style={{ color: "#FF6A1A" }}>0{i + 1}</span>
+                <span className="font-mono" style={{ color: "#FF7138" }}>0{i + 1}</span>
                 <h2 className="font-display text-xl font-bold mt-3">{b.title}</h2>
                 <p className="mt-2 leading-relaxed" style={{ color: "#A3A09A" }}>{b.text}</p>
               </div>
@@ -70,10 +70,10 @@ export default function Technology() {
             <div className="card p-8">
               <h2 className="font-display text-2xl font-black">How a typical setup looks</h2>
               <ol className="mt-5 grid gap-4 md:grid-cols-4 text-sm" style={{ color: "#A3A09A" }}>
-                <li><span className="font-mono block text-base" style={{ color: "#FF6A1A" }}>1 · Outlet PC</span>POS installed on your own computer; billing works fully offline.</li>
-                <li><span className="font-mono block text-base" style={{ color: "#FF6A1A" }}>2 · Counter & kitchen</span>Waiter phones send orders; KOTs print automatically.</li>
-                <li><span className="font-mono block text-base" style={{ color: "#FF6A1A" }}>3 · Secure sync</span>When internet is available, records sync to the cloud over HTTPS.</li>
-                <li><span className="font-mono block text-base" style={{ color: "#FF6A1A" }}>4 · Reports</span>GST-ready sales reports for the owner, backed up by our support team.</li>
+                <li><span className="font-mono block text-base" style={{ color: "#FF7138" }}>1 · Outlet PC</span>POS installed on your own computer; billing works fully offline.</li>
+                <li><span className="font-mono block text-base" style={{ color: "#FF7138" }}>2 · Counter & kitchen</span>Waiter phones send orders; KOTs print automatically.</li>
+                <li><span className="font-mono block text-base" style={{ color: "#FF7138" }}>3 · Secure sync</span>When internet is available, records sync to the cloud over HTTPS.</li>
+                <li><span className="font-mono block text-base" style={{ color: "#FF7138" }}>4 · Reports</span>GST-ready sales reports for the owner, backed up by our support team.</li>
               </ol>
             </div>
           </Reveal>

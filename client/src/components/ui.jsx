@@ -44,7 +44,8 @@ export function Reveal({ children, className = "", as: Tag = "div", style }) {
 }
 
 /* Animated count-up when visible; instant value for reduced motion. */
-export function StatCounter({ value, suffix = "", label, footnote }) {
+export function StatCounter({ value, suffix = "", label, footnote, tone = "dark" }) {
+  const light = tone === "light";
   const ref = useRef(null);
   const [display, setDisplay] = useState(value);
   useEffect(() => {
@@ -74,21 +75,21 @@ export function StatCounter({ value, suffix = "", label, footnote }) {
   }, [value]);
   return (
     <div ref={ref}>
-      <div className="font-mono text-5xl font-bold" style={{ color: "#FF6A1A" }}>
+      <div className="font-mono text-5xl font-bold" style={{ color: "#FF7138" }}>
         {display}
         {suffix}
       </div>
-      <p className="mt-2 text-base" style={{ color: "#F5F3EE" }}>{label}</p>
+      <p className="mt-2 text-base" style={{ color: light ? "#17191E" : "#F5F3EE" }}>{label}</p>
       <div
         aria-hidden="true"
         style={{
           height: 3, width: 64, marginTop: 12, borderRadius: 999,
-          background: "linear-gradient(90deg,#FF6A1A,#FF9A5A)", transformOrigin: "left",
-          boxShadow: "0 0 14px rgba(255,106,26,0.45)",
+          background: "linear-gradient(90deg,#FF7138,#FFB18A)", transformOrigin: "left",
+          boxShadow: "0 0 14px rgba(255,113,56,0.45)",
           transform: `scaleX(${value ? Math.min(1, display / value) : 1})`,
         }}
       />
-      {footnote && <p className="mt-2 text-xs" style={{ color: "#A3A09A" }}>{footnote}</p>}
+      {footnote && <p className="mt-2 text-xs" style={{ color: light ? "#777982" : "#A3A09A" }}>{footnote}</p>}
     </div>
   );
 }
@@ -138,7 +139,7 @@ export function PageHero({ eyebrow, title, lead, serifLead }) {
     <section className="spotlight px-5 pt-36 pb-16 md:pt-44">
       <div className="mx-auto max-w-6xl">
         {serifLead && (
-          <p className="font-serif italic text-2xl md:text-3xl" style={{ color: "#FF8A4A" }}>{serifLead}</p>
+          <p className="font-serif italic text-2xl md:text-3xl" style={{ color: "#FFB18A" }}>{serifLead}</p>
         )}
         <h1 className="font-display font-black leading-[0.95] tracking-tight text-5xl md:text-7xl mt-2">
           <SplitWords text={title} />
@@ -155,7 +156,7 @@ export function PageHero({ eyebrow, title, lead, serifLead }) {
 export function SectionHeading({ eyebrow, title, serifLead }) {
   return (
     <div className="mb-10">
-      {serifLead && <p className="font-serif italic text-xl md:text-2xl" style={{ color: "#FF8A4A" }}>{serifLead}</p>}
+      {serifLead && <p className="font-serif italic text-xl md:text-2xl" style={{ color: "#FFB18A" }}>{serifLead}</p>}
       <h2 className="font-display font-black tracking-tight text-3xl md:text-5xl mt-1">{title}</h2>
       {eyebrow && <p className="eyebrow mt-3">{eyebrow}</p>}
     </div>

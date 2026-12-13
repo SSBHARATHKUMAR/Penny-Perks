@@ -34,7 +34,7 @@ function StatCard({ label, value, sub, index = 0 }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
     >
-      <p className="font-mono text-3xl font-bold" style={{ color: "#FF6A1A" }}>{value}</p>
+      <p className="font-mono text-3xl font-bold" style={{ color: "#FF7138" }}>{value}</p>
       <p className="mt-1 font-semibold">{label}</p>
       {sub && <p className="text-xs mt-1" style={{ color: "#A3A09A" }}>{sub}</p>}
     </motion.div>
@@ -234,7 +234,7 @@ export default function AdminDashboard() {
                   <td><span className="badge badge-brand">{a.status}</span></td>
                   <td>{fmtDate(a.createdAt)}</td>
                   <td>
-                    <a className="inline-flex items-center gap-1 font-semibold hover:text-[#FF8A4A]" href={`${api.defaults.baseURL}/internships/${a._id}/resume`} target="_blank" rel="noreferrer">
+                    <a className="inline-flex items-center gap-1 font-semibold hover:text-[#FFB18A]" href={`${api.defaults.baseURL}/internships/${a._id}/resume`} target="_blank" rel="noreferrer">
                       <Download size={14} aria-hidden /> Resume
                     </a>
                   </td>
@@ -631,11 +631,11 @@ export default function AdminDashboard() {
   const switchTab = (id) => { setTab(id); setQ(""); setStatusFilter(""); setDetailId(null); };
 
   return (
-    <div className="min-h-screen" style={{ background: "#0E0E0E", color: "#F5F3EE" }}>
+    <div className="min-h-screen" style={{ background: "#111216", color: "#F5F3EE" }}>
       <Seo title="Admin dashboard" />
       <div className="flex">
         <aside className="hidden lg:flex w-64 shrink-0 flex-col min-h-screen sticky top-0 p-4" style={{ borderRight: "1px solid #262626", background: "#0B0B0B" }} aria-label="Admin navigation">
-          <Link to="/" className="font-display text-xl font-black px-2 py-2">Penny<span style={{ color: "#FF6A1A" }}> Perks</span></Link>
+          <Link to="/" className="font-display text-xl font-black px-2 py-2">Penny<span style={{ color: "#FF7138" }}> Perks</span></Link>
           <p className="px-2 text-xs font-mono mb-4" style={{ color: "#A3A09A" }}>ADMIN PORTAL</p>
           <nav className="space-y-1">
             {TABS.map(({ id, label, icon: Icon }) => (
@@ -646,17 +646,17 @@ export default function AdminDashboard() {
                   <motion.span
                     layoutId="admin-active-tab"
                     className="absolute inset-0 rounded-xl"
-                    style={{ background: "#FF6A1A" }}
+                    style={{ background: "#FF7138" }}
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     aria-hidden="true"
                   />
                 )}
                 <span className="relative flex items-center gap-3"><Icon size={17} aria-hidden /> {label}</span>
                 {id === "notifications" && unread > 0 && (
-                  <span className="ml-auto rounded-full px-2 py-0.5 text-xs font-mono" style={{ background: "#14100c", color: "#FF8A4A" }}>{unread}</span>
+                  <span className="ml-auto rounded-full px-2 py-0.5 text-xs font-mono" style={{ background: "#14100c", color: "#FFB18A" }}>{unread}</span>
                 )}
                 {id === "pricing" && (stats?.pendingPricingRequests || 0) > 0 && (
-                  <span className="ml-auto rounded-full px-2 py-0.5 text-xs font-mono" style={{ background: "#14100c", color: "#FF8A4A" }}>{stats.pendingPricingRequests}</span>
+                  <span className="ml-auto rounded-full px-2 py-0.5 text-xs font-mono" style={{ background: "#14100c", color: "#FFB18A" }}>{stats.pendingPricingRequests}</span>
                 )}
               </button>
             ))}
@@ -681,7 +681,7 @@ export default function AdminDashboard() {
           {/* Mobile tab bar */}
           <nav className="lg:hidden flex gap-2 overflow-x-auto pb-4" aria-label="Admin sections">
             {TABS.map(({ id, label }) => (
-              <button key={id} onClick={() => switchTab(id)} className="btn-ghost shrink-0" style={tab === id ? { background: "#FF6A1A", color: "#14100c", borderColor: "#FF6A1A", padding: "0.45rem 0.9rem" } : { padding: "0.45rem 0.9rem" }}>
+              <button key={id} onClick={() => switchTab(id)} className="btn-ghost shrink-0" style={tab === id ? { background: "#FF7138", color: "#14100c", borderColor: "#FF7138", padding: "0.45rem 0.9rem" } : { padding: "0.45rem 0.9rem" }}>
                 {label}
               </button>
             ))}

@@ -79,7 +79,7 @@ export default function SetPassword() {
             </button>
             <p className="text-center text-sm" style={{ color: "#A3A09A" }}>
               Link expired?{" "}
-              <Link to={`/forgot-password?type=${type}`} className="font-semibold hover:text-[#FF8A4A]">Request a new reset link</Link>
+              <Link to={`/forgot-password?type=${type}`} className="font-semibold hover:text-[#FFB18A]">Request a new reset link</Link>
             </p>
           </form>
         )}

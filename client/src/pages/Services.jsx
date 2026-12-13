@@ -19,7 +19,7 @@ export default function Services() {
             <Reveal key={s.no}>
               <Tilt>
               <div className="card group grid gap-4 p-7 md:grid-cols-[80px_1fr_auto] md:items-center md:p-9" data-cursor="OPEN">
-                <span className="font-mono text-2xl transition-all duration-500 group-hover:translate-x-2 group-hover:text-[#FF8A4A]" style={{ color: "#FF6A1A" }}>{s.no}</span>
+                <span className="font-mono text-2xl transition-all duration-500 group-hover:translate-x-2 group-hover:text-[#FFB18A]" style={{ color: "#FF7138" }}>{s.no}</span>
                 <div>
                   <h2 className="font-display text-2xl md:text-3xl font-black">{s.title}</h2>
                   <p className="mt-2 max-w-2xl leading-relaxed" style={{ color: "#A3A09A" }}>{s.text}</p>

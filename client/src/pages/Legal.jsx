@@ -59,7 +59,7 @@ export function PrivacyPage() {
       <p>
         You may request access to, correction of, or erasure of your personal data, and you may
         withdraw consent for optional communications. Write to{" "}
-        <a className="font-semibold hover:text-[#FF8A4A]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>{" "}
+        <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>{" "}
         and we will respond within a reasonable period. Where required, you may also approach the
         Data Protection Board of India.
       </p>
@@ -136,7 +136,7 @@ export function TermsPage() {
       <p>These terms are governed by the laws of India.</p>
       <H>8. Contact</H>
       <p>
-        Questions: <a className="font-semibold hover:text-[#FF8A4A]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>
+        Questions: <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>
       </p>
     </LegalShell>
   );
@@ -169,7 +169,7 @@ export function RefundsPage() {
       </p>
       <H>4. How to request</H>
       <p>
-        Email <a className="font-semibold hover:text-[#FF8A4A]" href={`mailto:${COMPANY.emails.sales}`}>{COMPANY.emails.sales}</a>{" "}
+        Email <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.emails.sales}`}>{COMPANY.emails.sales}</a>{" "}
         with your business name, invoice/order details and the reason. We will confirm the outcome by email.
       </p>
       <H>5. Chargebacks &amp; disputes</H>

@@ -8,7 +8,7 @@ function CaseStudy({ badge, title, number, challenge, solution, result }) {
       <article className="card p-7 md:p-10 h-full">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="badge badge-brand">{badge}</span>
-          <span className="font-mono text-2xl font-bold" style={{ color: "#FF6A1A" }}>{number}</span>
+          <span className="font-mono text-2xl font-bold" style={{ color: "#FF7138" }}>{number}</span>
         </div>
         <h2 className="font-display text-3xl font-black mt-4">{title}</h2>
         <dl className="mt-6 space-y-4">
@@ -30,6 +30,63 @@ function CaseStudy({ badge, title, number, challenge, solution, result }) {
   );
 }
 
+const GALLERY = [
+  { kicker: "Screening", title: "~5 minutes", text: "A child screened in about five minutes, in English or Tamil." },
+  { kicker: "Roles", title: "Four logins", text: "Administrators, schools, teachers and students — each seeing only their own view." },
+  { kicker: "Payments", title: "Subscriptions", text: "Online subscription payments built into the platform." },
+  { kicker: "Reports", title: "Emailed PDFs", text: "Screening reports delivered as emailed PDFs." },
+];
+
+/** Full-width case-study opening with a drag gallery of feature panels. */
+function CaseOpening() {
+  return (
+    <section className="px-5 pb-16">
+      <div className="mx-auto max-w-7xl">
+        <Reveal>
+          <div
+            className="relative overflow-hidden rounded-[28px] p-8 md:p-14"
+            style={{
+              background: "radial-gradient(60rem 26rem at 85% -10%, rgba(255,113,56,0.28), transparent 60%), linear-gradient(135deg,#202127,#111216 55%)",
+              border: "1px solid #2b2e36",
+            }}
+          >
+            <p className="eyebrow">psgvg.in · For PSG &amp; Sons&apos; Charities</p>
+            <h2 className="font-display font-black tracking-tight leading-[0.98] mt-4" style={{ fontSize: "clamp(2.4rem, 6vw, 4.6rem)" }}>
+              Screening a child<br />in <span style={{ color: "#FF7138" }}>five minutes.</span>
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#A3A09A" }}>
+              A dyslexia screening platform for schools in Coimbatore — in English or Tamil,
+              with separate user roles, subscription payments and emailed PDF reports.
+            </p>
+            <div
+              className="mt-10 flex gap-5 overflow-x-auto pb-3 work-track"
+              data-cursor="DRAG"
+              role="region"
+              aria-label="psgvg.in feature gallery — drag to explore"
+              tabIndex={0}
+            >
+              {GALLERY.map((g, i) => (
+                <article
+                  key={g.title}
+                  className="card shrink-0 p-6"
+                  style={{ width: "min(72vw, 320px)", scrollSnapAlign: "start" }}
+                  data-cursor="VIEW"
+                >
+                  <p className="eyebrow" style={{ fontSize: "0.65rem" }}>{g.kicker}</p>
+                  <p className="font-display text-3xl font-black mt-3" style={{ color: i === 0 ? "#FF7138" : "#F5F3EE" }}>{g.title}</p>
+                  <p className="mt-3 text-sm leading-relaxed" style={{ color: "#A3A09A" }}>{g.text}</p>
+                  <p className="font-mono text-xs mt-5" style={{ color: "#555a63" }}>0{i + 1} / 0{GALLERY.length}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-2 text-xs font-mono tracking-widest" style={{ color: "#777982" }}>DRAG TO EXPLORE →</p>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 export default function Customers() {
   return (
     <>
@@ -39,6 +96,7 @@ export default function Customers() {
         title="Customers & work"
         lead="Products built with the businesses and institutions that use them every day."
       />
+      <CaseOpening />
       <section className="px-5 pb-20">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
           <CaseStudy
@@ -84,7 +142,7 @@ export default function Customers() {
               <p className="mt-4 text-xs" style={{ color: "#A3A09A" }}>
                 Logos and owner quotes are published only with written permission.
               </p>
-              <Link to="/products/pos" className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#FF8A4A" }}>
+              <Link to="/products/pos" className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#FFB18A" }}>
                 Explore Penny Perks POS <ArrowRight size={16} aria-hidden />
               </Link>
             </div>

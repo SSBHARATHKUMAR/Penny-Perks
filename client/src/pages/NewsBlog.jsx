@@ -51,7 +51,7 @@ function PostList({ type, title, serifLead, intro }) {
             </div>
           )}
           <p className="mt-10 text-sm" style={{ color: "#A3A09A" }}>
-            Press enquiries: <Link to="/contact" className="font-semibold hover:text-[#FF8A4A]">get in touch</Link>.
+            Press enquiries: <Link to="/contact" className="font-semibold hover:text-[#FFB18A]">get in touch</Link>.
             A press kit (logos, brand colours and company descriptions) will be available here once published.
           </p>
         </div>

@@ -65,11 +65,11 @@ export default function AdminLogin() {
           </button>
           <p className="text-center text-sm" style={{ color: "#A3A09A" }}>
             Forgot your password?{" "}
-            <Link to="/forgot-password?type=admin" className="font-semibold hover:text-[#FF8A4A]">Reset it</Link>
+            <Link to="/forgot-password?type=admin" className="font-semibold hover:text-[#FFB18A]">Reset it</Link>
           </p>
         </form>
         <p className="text-center mt-6 text-sm">
-          <Link to="/" className="hover:text-[#FF8A4A]" style={{ color: "#A3A09A" }}>← Back to pennyperks.in</Link>
+          <Link to="/" className="hover:text-[#FFB18A]" style={{ color: "#A3A09A" }}>← Back to pennyperks.in</Link>
         </p>
       </div>
     </main>

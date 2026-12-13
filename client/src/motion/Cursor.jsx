@@ -58,16 +58,16 @@ export default function Cursor() {
         width: size,
         height: size,
         opacity: 0,
-        borderColor: label ? "#FF6A1A" : "rgba(255,106,26,0.55)",
-        background: label ? "rgba(255,106,26,0.92)" : "rgba(255,106,26,0.06)",
+        borderColor: label ? "#FF7138" : "rgba(255,113,56,0.55)",
+        background: label ? "rgba(255,113,56,0.92)" : "rgba(255,113,56,0.06)",
       }}
     >
       {!label && (
         <span
           aria-hidden="true"
           style={{
-            width: 5, height: 5, borderRadius: 9999, background: "#FF6A1A",
-            boxShadow: "0 0 10px rgba(255,106,26,0.9)",
+            width: 5, height: 5, borderRadius: 9999, background: "#FF7138",
+            boxShadow: "0 0 10px rgba(255,113,56,0.9)",
             transition: "opacity 0.15s ease",
           }}
         />

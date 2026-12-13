@@ -83,7 +83,7 @@ export default function Navbar() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               className="inline-flex items-center gap-2.5 rounded-full px-4 font-semibold text-sm"
-              style={{ background: "#FF6A1A", color: "#14100c", height: 40 }}
+              style={{ background: "#FF7138", color: "#14100c", height: 40 }}
             >
               <span aria-hidden="true" className="relative block" style={{ width: 18, height: 12 }}>
                 <span style={{
@@ -100,7 +100,7 @@ export default function Navbar() {
           </Magnetic>
 
           <Link to="/" className="font-display text-lg md:text-xl font-black tracking-tight" aria-label="Penny Perks home">
-            Penny<span style={{ color: "#FF6A1A" }}> Perks</span>
+            Penny<span style={{ color: "#FF7138" }}> Perks</span>
           </Link>
 
           <div className="flex items-center gap-2">
@@ -134,14 +134,14 @@ export default function Navbar() {
             <div className="mx-auto max-w-6xl px-5 py-6">
               <div className="flex items-center justify-between">
                 <span className="font-display text-xl font-black">
-                  Penny<span style={{ color: "#FF6A1A" }}> Perks</span>
+                  Penny<span style={{ color: "#FF7138" }}> Perks</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
                   className="inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold"
-                  style={{ background: "#FF6A1A", color: "#14100c" }}
+                  style={{ background: "#FF7138", color: "#14100c" }}
                 >
                   CLOSE
                 </button>
@@ -157,10 +157,10 @@ export default function Navbar() {
                 {LINKS.map((l, i) => (
                   <motion.div key={l.to} variants={reduced ? undefined : menuItem}>
                     <NavLink to={l.to} className="group flex items-baseline gap-3 rounded-2xl px-4 py-3">
-                      <span className="font-mono text-xs transition-all duration-300 group-hover:translate-x-1" style={{ color: "#FF6A1A" }}>
+                      <span className="font-mono text-xs transition-all duration-300 group-hover:translate-x-1" style={{ color: "#FF7138" }}>
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-display text-2xl md:text-3xl font-bold transition-all duration-300 group-hover:text-[#FF8A4A] group-hover:translate-x-1">
+                      <span className="font-display text-2xl md:text-3xl font-bold transition-all duration-300 group-hover:text-[#FFB18A] group-hover:translate-x-1">
                         {l.label}
                       </span>
                     </NavLink>
@@ -169,9 +169,9 @@ export default function Navbar() {
                 <motion.div variants={reduced ? undefined : menuItem} className="px-4 py-3 text-sm" style={{ color: "#A3A09A" }}>
                   <p>Portals</p>
                   <div className="mt-2 flex flex-wrap gap-3 font-semibold">
-                    <Link to="/client/login" className="link-sweep hover:text-[#FF8A4A]">Client login</Link>
-                    <Link to="/admin/login" className="link-sweep hover:text-[#FF8A4A]">Admin login</Link>
-                    <Link to="/trust" className="link-sweep hover:text-[#FF8A4A]">Trust &amp; security</Link>
+                    <Link to="/client/login" className="link-sweep hover:text-[#FFB18A]">Client login</Link>
+                    <Link to="/admin/login" className="link-sweep hover:text-[#FFB18A]">Admin login</Link>
+                    <Link to="/trust" className="link-sweep hover:text-[#FFB18A]">Trust &amp; security</Link>
                   </div>
                 </motion.div>
               </motion.nav>

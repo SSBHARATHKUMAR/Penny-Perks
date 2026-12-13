@@ -18,8 +18,8 @@ function ScrollProgressBar() {
       className="fixed left-0 top-0 z-[80] h-[3px]"
       style={{
         width: `${progress * 100}%`,
-        background: "linear-gradient(90deg,#FF6A1A,#FF9A5A)",
-        boxShadow: "0 0 8px rgba(255,106,26,0.35)",
+        background: "linear-gradient(90deg,#FF7138,#FFB18A)",
+        boxShadow: "0 0 8px rgba(255,113,56,0.35)",
       }}
     />
   );

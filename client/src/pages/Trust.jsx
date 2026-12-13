@@ -44,7 +44,7 @@ export default function Trust() {
             {PRACTICES.map((p, i) => (
               <Reveal key={p.title}>
                 <div className="card p-6 h-full">
-                  <span className="font-mono" style={{ color: "#FF6A1A" }}>0{i + 1}</span>
+                  <span className="font-mono" style={{ color: "#FF7138" }}>0{i + 1}</span>
                   <h2 className="font-display text-xl font-bold mt-3">{p.title}</h2>
                   <p className="mt-2 leading-relaxed" style={{ color: "#A3A09A" }}>{p.text}</p>
                 </div>
@@ -55,9 +55,9 @@ export default function Trust() {
             <div className="card p-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <p className="leading-relaxed" style={{ color: "#A3A09A" }}>
                 Read the detail in our{" "}
-                <Link to="/privacy" className="font-semibold hover:text-[#FF8A4A]">Privacy Policy</Link>{" "}
+                <Link to="/privacy" className="font-semibold hover:text-[#FFB18A]">Privacy Policy</Link>{" "}
                 (DPDP Act, 2023) and{" "}
-                <Link to="/terms" className="font-semibold hover:text-[#FF8A4A]">Terms of Service</Link>.
+                <Link to="/terms" className="font-semibold hover:text-[#FFB18A]">Terms of Service</Link>.
                 Security question? Email support@pennyperks.in.
               </p>
               <Link to="/contact" className="btn-primary shrink-0">Talk to us</Link>

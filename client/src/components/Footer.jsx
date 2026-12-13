@@ -62,7 +62,7 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-6">
           <div className="md:col-span-1">
             <p className="font-display text-xl font-black">
-              Penny<span style={{ color: "#FF6A1A" }}> Perks</span>
+              Penny<span style={{ color: "#FF7138" }}> Perks</span>
             </p>
             <p className="mt-3 text-sm leading-relaxed" style={{ color: "#A3A09A" }}>
               Simple, affordable software for Indian restaurants and campuses.
@@ -87,7 +87,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-4 text-sm">
-              <a href={`mailto:${COMPANY.emails.general}`} className="hover:text-[#FF8A4A]">
+              <a href={`mailto:${COMPANY.emails.general}`} className="hover:text-[#FFB18A]">
                 {COMPANY.emails.general}
               </a>
             </p>
@@ -99,7 +99,7 @@ export default function Footer() {
               <ul className="mt-3 space-y-2 text-sm">
                 {col.links.map((l) => (
                   <li key={l.to}>
-                    <Link to={l.to} className="hover:text-[#FF8A4A]" style={{ color: "#C9C6BF" }}>
+                    <Link to={l.to} className="hover:text-[#FFB18A]" style={{ color: "#C9C6BF" }}>
                       {l.label}
                     </Link>
                   </li>
@@ -109,7 +109,17 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="overflow-hidden mt-16" ref={wordRef}>
+        <div className="mt-14 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center" style={{ borderTop: "1px solid #262626", paddingTop: 28 }}>
+          <div>
+            <p className="font-serif italic text-xl" style={{ color: "#FFB18A" }}>Running a restaurant or a campus?</p>
+            <p className="font-display text-2xl font-black mt-1">Let&apos;s talk.</p>
+          </div>
+          <Link to="/contact" className="btn-primary">
+            Book a free demo <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        <div className="overflow-hidden mt-10" ref={wordRef}>
           <motion.p
             className="font-display font-black leading-none select-none gradient-word"
             style={{ fontSize: "clamp(3rem, 11vw, 9rem)", letterSpacing: "-0.03em" }}

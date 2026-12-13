@@ -92,13 +92,13 @@ export default function WorkCarousel() {
             </div>
             <p
               className="font-mono font-bold mt-7 transition-transform duration-500 group-hover:scale-[1.04] origin-left"
-              style={{ color: "#FF6A1A", fontSize: "clamp(1.8rem, 4vw, 2.9rem)", lineHeight: 1.05 }}
+              style={{ color: "#FF7138", fontSize: "clamp(1.8rem, 4vw, 2.9rem)", lineHeight: 1.05 }}
             >
               {s.number}
             </p>
             <h3 className="font-display text-2xl md:text-3xl font-black mt-3">{s.title}</h3>
             <p className="mt-3 leading-relaxed" style={{ color: "#A3A09A" }}>{s.text}</p>
-            <span className="mt-6 inline-block font-mono text-sm transition-transform duration-300 group-hover:translate-x-1" style={{ color: "#FF8A4A" }}>
+            <span className="mt-6 inline-block font-mono text-sm transition-transform duration-300 group-hover:translate-x-1" style={{ color: "#FFB18A" }}>
               <ArrowRight size={15} aria-hidden className="inline" /> case study
             </span>
           </article>
@@ -133,7 +133,7 @@ export default function WorkCarousel() {
               className="rounded-full transition-all duration-300"
               style={{
                 width: i === active ? 22 : 8, height: 8,
-                background: i === active ? "#FF6A1A" : "#3a3a3a",
+                background: i === active ? "#FF7138" : "#3a3a3a",
               }}
             />
           ))}

@@ -64,7 +64,7 @@ export default function PosShowcase() {
             <p className="eyebrow mb-3" style={{ fontSize: "0.62rem" }}>Orders coming in</p>
             <div className="space-y-2">
               {orders.map(([n, s, p]) => (
-                <div key={n} className="ps-order flex items-center justify-between rounded-xl px-3 py-2" style={{ background: "#171717", border: "1px solid #262626" }}>
+                <div key={n} className="ps-order flex items-center justify-between rounded-xl px-3 py-2" style={{ background: "#202127", border: "1px solid #262626" }}>
                   <div>
                     <p className="text-sm font-semibold">{n}</p>
                     <p className="text-xs" style={{ color: "#A3A09A" }}>{s}</p>
@@ -77,18 +77,18 @@ export default function PosShowcase() {
             <p className="eyebrow mt-5 mb-2" style={{ fontSize: "0.62rem" }}>Today&apos;s sales</p>
             <div className="flex h-20 items-end gap-2" aria-hidden="true">
               {bars.map((h, i) => (
-                <div key={i} className="ps-bar flex-1 rounded-t-md" style={{ height: `${h}%`, background: i === bars.length - 2 ? "#FF6A1A" : "#3d3d3d" }} />
+                <div key={i} className="ps-bar flex-1 rounded-t-md" style={{ height: `${h}%`, background: i === bars.length - 2 ? "#FF7138" : "#3d3d3d" }} />
               ))}
             </div>
           </div>
 
           {/* Bill + KOT column */}
           <div className="p-4 space-y-3">
-            <div className="rounded-xl p-3 font-mono text-sm" style={{ background: "#171717", border: "1px solid #262626" }}>
+            <div className="rounded-xl p-3 font-mono text-sm" style={{ background: "#202127", border: "1px solid #262626" }}>
               <div className="flex justify-between"><span style={{ color: "#A3A09A" }}>Subtotal</span><span>₹320</span></div>
               <div className="flex justify-between"><span style={{ color: "#A3A09A" }}>GST (5%)</span><span>₹16</span></div>
               <div className="flex justify-between font-bold text-base pt-1 mt-1" style={{ borderTop: "1px dashed #333" }}>
-                <span>Total</span><span className="ps-total" style={{ color: "#FF8A4A" }}>₹336</span>
+                <span>Total</span><span className="ps-total" style={{ color: "#FFB18A" }}>₹336</span>
               </div>
             </div>
             <div className="ps-kot rounded-xl p-3" style={{ background: "#F5F3EE", color: "#141414", transformOrigin: "top" }}>
@@ -112,13 +112,13 @@ export default function PosShowcase() {
       >
         <p className="font-display font-bold text-sm">Waiter app</p>
         <p className="text-xs mt-1" style={{ color: "#A3A09A" }}>Table 4 · 2 items sent</p>
-        <p className="font-mono text-sm mt-2" style={{ color: "#FF8A4A" }}>Order → kitchen ✓</p>
+        <p className="font-mono text-sm mt-2" style={{ color: "#FFB18A" }}>Order → kitchen ✓</p>
       </div>
 
       {/* Feature labels (appear sequentially in the loop) */}
-      <span className="ps-label badge badge-brand absolute -top-4 -left-2 sm:left-6" style={{ background: "#0E0E0E" }}>Works offline</span>
-      <span className="ps-label badge badge-brand absolute top-1/3 -right-2 sm:right-4" style={{ background: "#0E0E0E" }}>KOT auto-print</span>
-      <span className="ps-label badge badge-brand absolute -bottom-4 left-8" style={{ background: "#0E0E0E" }}>GST reports</span>
+      <span className="ps-label badge badge-brand absolute -top-4 -left-2 sm:left-6" style={{ background: "#111216" }}>Works offline</span>
+      <span className="ps-label badge badge-brand absolute top-1/3 -right-2 sm:right-4" style={{ background: "#111216" }}>KOT auto-print</span>
+      <span className="ps-label badge badge-brand absolute -bottom-4 left-8" style={{ background: "#111216" }}>GST reports</span>
 
       <p className="mt-16 text-xs" style={{ color: "#A3A09A" }}>
         Illustrative preview of Penny Perks POS features — offline billing on your PC, waiter phone orders,

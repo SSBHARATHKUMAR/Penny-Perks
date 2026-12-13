@@ -26,7 +26,7 @@ export function RestaurantsPage() {
               <Reveal key={p.pain}>
                 <div className="card p-6 h-full">
                   <h3 className="font-display text-xl font-bold">{p.pain}</h3>
-                  <p className="mt-3 leading-relaxed" style={{ color: "#A3A09A" }}><span style={{ color: "#FF8A4A" }}>Penny Perks POS: </span>{p.fix}</p>
+                  <p className="mt-3 leading-relaxed" style={{ color: "#A3A09A" }}><span style={{ color: "#FFB18A" }}>Penny Perks POS: </span>{p.fix}</p>
                 </div>
               </Reveal>
             ))}
@@ -43,7 +43,7 @@ export function RestaurantsPage() {
               internet drops — the queue keeps moving, KOTs keep printing, and GST-ready reports are
               still there at the end of the day.
             </p>
-            <p className="mt-4 font-mono" style={{ color: "#FF8A4A" }}>Live in 5 outlets across Tamil Nadu.</p>
+            <p className="mt-4 font-mono" style={{ color: "#FFB18A" }}>Live in 5 outlets across Tamil Nadu.</p>
             <Link to="/contact" className="btn-primary mt-7">Book a free demo <ArrowRight size={16} aria-hidden /></Link>
           </Reveal>
         </div>
@@ -89,7 +89,7 @@ export function EducationPage() {
                 about 5 minutes, in English or Tamil — with separate logins for administrators, schools,
                 teachers and students, online subscription payments, and emailed PDF reports.
               </p>
-              <Link to="/customers" className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#FF8A4A" }}>
+              <Link to="/customers" className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#FFB18A" }}>
                 Read the case study <ArrowRight size={16} aria-hidden />
               </Link>
             </div>

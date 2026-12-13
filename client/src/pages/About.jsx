@@ -70,7 +70,7 @@ export default function About() {
             {VALUES.map((v, i) => (
               <Reveal key={v.title}>
                 <div className="card p-6 h-full">
-                  <span className="font-mono" style={{ color: "#FF6A1A" }}>0{i + 1}</span>
+                  <span className="font-mono" style={{ color: "#FF7138" }}>0{i + 1}</span>
                   <h3 className="font-display text-xl font-bold mt-3">{v.title}</h3>
                   <p className="mt-2 leading-relaxed" style={{ color: "#A3A09A" }}>{v.text}</p>
                 </div>
@@ -81,37 +81,45 @@ export default function About() {
       </section>
 
       <section className="px-5 pb-16">
-        <div className="mx-auto max-w-5xl">
-          <SectionHeading title="Milestones" />
-          <div ref={timelineRef} className="relative" role="list" aria-label="Company milestones timeline">
-            {/* Connecting line draws itself as the timeline enters */}
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading eyebrow="Drag to travel the journey" title="Milestones" />
+          <div
+            ref={timelineRef}
+            className="relative overflow-x-auto pb-4"
+            role="list"
+            aria-label="Company milestones timeline"
+            tabIndex={0}
+            data-cursor="DRAG"
+          >
+            {/* Connecting line draws itself left → right as the journey enters */}
             <motion.div
               aria-hidden="true"
-              className="absolute bottom-2 left-[7px] top-2 w-[2px] rounded-full"
-              style={{ background: "linear-gradient(180deg,#FF6A1A,#FF9A5A)", transformOrigin: "top", boxShadow: "0 0 12px rgba(255,106,26,0.5)" }}
-              initial={{ scaleY: reduced ? 1 : 0 }}
-              animate={{ scaleY: timelineInView || reduced ? 1 : 0 }}
+              className="absolute left-0 top-[27px] h-[2px] rounded-full"
+              style={{ width: "max(100%, 1400px)", background: "linear-gradient(90deg,#FF7138,#FFB18A)", transformOrigin: "left", boxShadow: "0 0 12px rgba(255,113,56,0.4)" }}
+              initial={{ scaleX: reduced ? 1 : 0 }}
+              animate={{ scaleX: timelineInView || reduced ? 1 : 0 }}
               transition={{ duration: reduced ? 0.01 : 1.8, ease: [0.22, 1, 0.36, 1] }}
             />
-            <div className="space-y-6">
+            <div className="flex w-max gap-8 px-1 pt-2">
               {MILESTONES.map((m, i) => (
                 <motion.div
                   key={m.what}
                   role="listitem"
-                  className="relative flex gap-5 pl-0"
-                  initial={reduced ? { opacity: 1, x: 0 } : { opacity: 0, x: 28 }}
-                  animate={timelineInView || reduced ? { opacity: 1, x: 0 } : { opacity: 0, x: 28 }}
-                  transition={{ duration: 0.55, delay: reduced ? 0 : i * 0.16, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative w-[260px] shrink-0"
+                  initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+                  animate={timelineInView || reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+                  transition={{ duration: 0.55, delay: reduced ? 0 : i * 0.14, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <span
                     aria-hidden="true"
-                    className="relative z-10 mt-1.5 h-4 w-4 shrink-0 rounded-full"
-                    style={{ background: "#0E0E0E", border: "2px solid #FF6A1A", boxShadow: "0 0 10px rgba(255,106,26,0.65)" }}
+                    className="relative z-10 block h-4 w-4 rounded-full"
+                    style={{ background: "#111216", border: "2px solid #FF7138", boxShadow: "0 0 10px rgba(255,113,56,0.65)" }}
                   />
-                  <div className="card flex-1 px-5 py-4">
-                    <p className="font-mono text-sm" style={{ color: "#FF8A4A" }}>{m.when}</p>
-                    <p className="mt-1 font-display font-bold text-lg">{m.what}</p>
-                  </div>
+                  <p className="font-display font-black mt-5 leading-none" style={{ color: "#2b2e36", fontSize: "2.6rem" }} aria-hidden="true">
+                    {m.when.match(/\d{4}/)?.[0] || "—"}
+                  </p>
+                  <p className="font-mono text-sm mt-2" style={{ color: "#FFB18A" }}>{m.when}</p>
+                  <p className="mt-2 font-display font-bold text-lg leading-snug">{m.what}</p>
                 </motion.div>
               ))}
             </div>
@@ -135,7 +143,7 @@ export default function About() {
                   <span key={p} className="badge" style={{ fontSize: "0.8rem", padding: "0.45rem 0.9rem" }}>{p}</span>
                 ))}
               </div>
-              <Link to="/team" className="mt-7 inline-flex items-center gap-2 font-semibold" style={{ color: "#FF8A4A" }}>
+              <Link to="/team" className="mt-7 inline-flex items-center gap-2 font-semibold" style={{ color: "#FFB18A" }}>
                 Meet the team <ArrowRight size={16} aria-hidden />
               </Link>
             </div>

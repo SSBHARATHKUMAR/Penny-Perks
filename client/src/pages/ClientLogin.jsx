@@ -65,17 +65,17 @@ export default function ClientLogin() {
             {busy ? "Signing in…" : "Sign in"}
           </button>
           <div className="flex items-center justify-between text-sm" style={{ color: "#A3A09A" }}>
-            <Link to="/forgot-password?type=client" className="font-semibold hover:text-[#FF8A4A]">Forgot password?</Link>
-            <Link to="/client/set-password" className="font-semibold hover:text-[#FF8A4A]">Have an invitation link?</Link>
+            <Link to="/forgot-password?type=client" className="font-semibold hover:text-[#FFB18A]">Forgot password?</Link>
+            <Link to="/client/set-password" className="font-semibold hover:text-[#FFB18A]">Have an invitation link?</Link>
           </div>
         </form>
         <div className="card mt-5 p-5 text-sm leading-relaxed" style={{ color: "#A3A09A" }}>
           <strong style={{ color: "#F5F3EE" }}>New client?</strong> When your pricing request is approved,
           we email a secure invitation link to set your password — no password is sent in plain text.
-          Questions: <a className="font-semibold hover:text-[#FF8A4A]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a>
+          Questions: <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a>
         </div>
         <p className="text-center mt-6 text-sm">
-          <Link to="/" className="hover:text-[#FF8A4A]" style={{ color: "#A3A09A" }}>← Back to pennyperks.in</Link>
+          <Link to="/" className="hover:text-[#FFB18A]" style={{ color: "#A3A09A" }}>← Back to pennyperks.in</Link>
         </p>
       </div>
     </main>

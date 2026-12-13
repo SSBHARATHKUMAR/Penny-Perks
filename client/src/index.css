@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0e0e0e;
-  --color-card: #171717;
+  --color-ink: #111216;
+  --color-card: #202127;
   --color-line: #262626;
   --color-cream: #f5f3ee;
   --color-muted: #a3a09a;
-  --color-brand: #ff6a1a;
-  --color-brand-soft: #ff8a4a;
+  --color-brand: #ff7138;
+  --color-brand-soft: #ffb18a;
   --font-display: "Satoshi", "Clash Display", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
@@ -27,8 +27,8 @@ body {
 }
 
 ::selection {
-  background: #ff6a1a;
-  color: #0e0e0e;
+  background: #ff7138;
+  color: #111216;
 }
 
 a {
@@ -36,7 +36,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid #ff6a1a;
+  outline: 2px solid #ff7138;
   outline-offset: 2px;
 }
 
@@ -88,17 +88,17 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: #ff6a1a;
+  background: #ff7138;
   color: #14100c;
   font-weight: 600;
   border-radius: 999px;
   padding: 0.85rem 1.6rem;
-  border: 1px solid #ff6a1a;
+  border: 1px solid #ff7138;
   transition: transform 0.2s ease, background 0.2s ease;
   cursor: pointer;
 }
 .btn-primary:hover {
-  background: #ff8a4a;
+  background: #ffb18a;
   transform: translateY(-2px);
 }
 .btn-primary:disabled {
@@ -121,7 +121,7 @@ a {
   cursor: pointer;
 }
 .btn-ghost:hover {
-  border-color: #ff6a1a;
+  border-color: #ff7138;
   transform: translateY(-2px);
 }
 
@@ -141,7 +141,7 @@ a {
   font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #ff6a1a;
+  color: #ff7138;
 }
 
 .field-label {
@@ -166,7 +166,7 @@ a {
 .field-input:focus,
 .field-select:focus,
 .field-textarea:focus {
-  border-color: #ff6a1a;
+  border-color: #ff7138;
   outline: none;
 }
 .field-error {
@@ -209,7 +209,7 @@ a {
 }
 .badge-brand {
   border-color: rgba(255, 106, 26, 0.6);
-  color: #ff8a4a;
+  color: #ffb18a;
 }
 
 .progress-track {
@@ -220,7 +220,7 @@ a {
 }
 .progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, #ff6a1a, #ff9a5a);
+  background: linear-gradient(90deg, #ff7138, #ffb18a);
   border-radius: 999px;
 }
 
@@ -260,7 +260,7 @@ a {
 /* Loading skeleton shimmer */
 .skeleton {
   border-radius: 14px;
-  background: linear-gradient(100deg, #171717 40%, #222222 50%, #171717 60%);
+  background: linear-gradient(100deg, #202127 40%, #222222 50%, #202127 60%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.4s ease-in-out infinite;
 }
@@ -271,7 +271,7 @@ a {
 
 /* Animated orange gradient text (footer wordmark) */
 .gradient-word {
-  background: linear-gradient(100deg, #2a2a2a 20%, #ff6a1a 45%, #ffb37a 55%, #2a2a2a 80%);
+  background: linear-gradient(100deg, #2a2a2a 20%, #ff7138 45%, #ffb37a 55%, #2a2a2a 80%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -375,7 +375,7 @@ a {
 .field-input:focus,
 .field-select:focus,
 .field-textarea:focus {
-  border-color: #ff6a1a;
+  border-color: #ff7138;
   outline: none;
   box-shadow: 0 0 0 3px rgba(255, 106, 26, 0.18), 0 0 18px rgba(255, 106, 26, 0.12);
 }
@@ -391,7 +391,7 @@ a {
   bottom: -2px;
   height: 1px;
   width: 100%;
-  background: #ff6a1a;
+  background: #ff7138;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);

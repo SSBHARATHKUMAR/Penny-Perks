@@ -24,7 +24,7 @@ function FaqItem({ q, a }) {
         className="flex w-full items-center justify-between gap-4 p-5 text-left"
       >
         <span className="font-display font-bold">{q}</span>
-        <ChevronDown size={18} aria-hidden style={{ color: "#FF6A1A", flexShrink: 0, transition: "transform 0.35s cubic-bezier(0.22,1,0.36,1)", transform: open ? "rotate(180deg)" : "none" }} />
+        <ChevronDown size={18} aria-hidden style={{ color: "#FF7138", flexShrink: 0, transition: "transform 0.35s cubic-bezier(0.22,1,0.36,1)", transform: open ? "rotate(180deg)" : "none" }} />
       </button>
       <AnimatePresence initial={false}>
         {open && (
@@ -71,8 +71,8 @@ function LmsPreview() {
     <div className="card p-6 md:p-8" data-cursor="VIEW">
       <p className="eyebrow">Illustrative preview</p>
       <div className="mt-4 rounded-xl px-4 py-3 font-mono text-sm" style={{ background: "#101010", border: "1px solid #2c2c2c" }} aria-label={`Smart search example: ${phrase}`}>
-        <span style={{ color: "#FF8A4A" }}>⌕</span> {typed}
-        <span aria-hidden="true" style={{ color: "#FF6A1A" }}>|</span>
+        <span style={{ color: "#FFB18A" }}>⌕</span> {typed}
+        <span aria-hidden="true" style={{ color: "#FF7138" }}>|</span>
       </div>
       <p className="mt-2 text-xs" style={{ color: "#A3A09A" }}>Natural-language smart search is in development for Penny Perks LMS (Coming 2027).</p>
       <AnimatePresence>
@@ -91,7 +91,7 @@ function LmsPreview() {
                 variants={{ hidden: { opacity: 0, y: 14, scale: 0.98 }, show: { opacity: 1, y: 0, scale: 1 } }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="rounded-xl px-4 py-3 text-sm flex items-center justify-between gap-3"
-                style={{ background: "#171717", border: "1px solid #262626" }}
+                style={{ background: "#202127", border: "1px solid #262626" }}
               >
                 <span><strong>{t}</strong><span className="block text-xs" style={{ color: "#A3A09A" }}>Available · Library shelf 4</span></span>
                 <span className="badge badge-brand shrink-0">Found</span>
@@ -162,8 +162,8 @@ export function ProductsIndex() {
               <span className="badge badge-brand">{POS.badge}</span>
               <h2 className="font-display text-3xl font-black mt-4">{POS.name}</h2>
               <p className="mt-2 text-lg" style={{ color: "#A3A09A" }}>{POS.tagline}</p>
-              <p className="mt-4 font-mono text-sm" style={{ color: "#FF8A4A" }}>{POS.keywords}</p>
-              <span className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#FF8A4A" }}>
+              <p className="mt-4 font-mono text-sm" style={{ color: "#FFB18A" }}>{POS.keywords}</p>
+              <span className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#FFB18A" }}>
                 See it in action <ArrowRight size={16} aria-hidden />
               </span>
             </Link>
@@ -173,7 +173,7 @@ export function ProductsIndex() {
               <span className="badge">{LMS.badge}</span>
               <h2 className="font-display text-3xl font-black mt-4">{LMS.name}</h2>
               <p className="mt-2 text-lg" style={{ color: "#A3A09A" }}>{LMS.tagline}</p>
-              <span className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#FF8A4A" }}>
+              <span className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#FFB18A" }}>
                 Join early access <ArrowRight size={16} aria-hidden />
               </span>
             </Link>
@@ -186,7 +186,7 @@ export function ProductsIndex() {
           <div className="grid gap-4 sm:grid-cols-3">
             {FUTURE_PRODUCTS.map((name) => (
               <div key={name} className="card p-6 text-center">
-                <Lock className="mx-auto" size={18} style={{ color: "#FF6A1A" }} aria-hidden />
+                <Lock className="mx-auto" size={18} style={{ color: "#FF7138" }} aria-hidden />
                 <p className="mt-3 font-display font-bold">{name}</p>
                 <p className="badge mt-2">Coming soon</p>
               </div>
@@ -195,6 +195,77 @@ export function ProductsIndex() {
         </div>
       </section>
     </>
+  );
+}
+
+const STEP_EXTRAS = [
+  "Installed on the outlet's own PC — billing keeps working even with no internet at all.",
+  "Waiters take orders from their phones; kitchen order tickets print automatically.",
+  "Swiggy and Zomato orders arrive in one screen, with GST-ready reports at day close.",
+];
+
+/** Sticky storytelling: the panel stays pinned (desktop) while steps scroll past. */
+function PosStickyStory() {
+  const [active, setActive] = useState(0);
+  const blockRefs = useRef([]);
+
+  useEffect(() => {
+    const blocks = blockRefs.current.filter(Boolean);
+    if (!blocks.length || typeof IntersectionObserver === "undefined") return undefined;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(blocks.indexOf(e.target)); }),
+      { rootMargin: "-38% 0px -38% 0px", threshold: 0 }
+    );
+    blocks.forEach((b) => io.observe(b));
+    return () => io.disconnect();
+  }, []);
+
+  const step = POS.steps[active];
+  return (
+    <div className="grid gap-10 lg:grid-cols-2">
+      <div className="self-start lg:sticky lg:top-28">
+        <div className="card flex min-h-[320px] flex-col p-8">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="font-mono text-6xl font-bold" style={{ color: "#FF7138" }}>0{active + 1}</span>
+              <h3 className="font-display text-3xl font-black mt-4">{step.title}</h3>
+              <p className="mt-3 leading-relaxed" style={{ color: "#A3A09A" }}>{step.text}</p>
+              <p className="mt-3 text-sm leading-relaxed">{STEP_EXTRAS[active]}</p>
+            </motion.div>
+          </AnimatePresence>
+          <div className="mt-auto flex gap-2 pt-8" aria-hidden="true">
+            {POS.steps.map((s, i) => (
+              <span key={s.title} className="h-1.5 flex-1 rounded-full transition-colors duration-500" style={{ background: i <= active ? "#FF7138" : "#262626" }} />
+            ))}
+          </div>
+        </div>
+        <p className="mt-3 text-xs" style={{ color: "#A3A09A" }}>Illustrative walkthrough of the real setup flow.</p>
+      </div>
+      <div>
+        {POS.steps.map((s, i) => (
+          <div
+            key={s.title}
+            ref={(el) => { blockRefs.current[i] = el; }}
+            className="flex min-h-[46vh] items-center py-6 lg:min-h-[72vh]"
+          >
+            <div
+              className="card w-full p-7 transition-colors duration-500"
+              style={{ borderColor: i === active ? "rgba(255,113,56,0.7)" : undefined }}
+            >
+              <span className="font-mono text-2xl" style={{ color: "#FF7138" }}>0{i + 1}</span>
+              <h3 className="font-display text-2xl font-bold mt-3">{s.title}</h3>
+              <p className="mt-2 leading-relaxed" style={{ color: "#A3A09A" }}>{s.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -214,14 +285,6 @@ export function PosPage() {
           }
         );
       }
-      gsap.fromTo(
-        ".pos-step",
-        { y: 36, opacity: 0 },
-        {
-          y: 0, opacity: 1, duration: 0.7, stagger: 0.16, ease: "power3.out",
-          scrollTrigger: { trigger: ".pos-steps", start: "top 78%", once: true },
-        }
-      );
     });
     return () => ctx.revert();
   }, [reduced]);
@@ -241,7 +304,7 @@ export function PosPage() {
             <div className="card p-8">
               <p className="eyebrow">Pricing</p>
               <p className="font-display text-4xl font-black mt-3">₹12,000 <span className="text-base font-semibold" style={{ color: "#A3A09A" }}>per outlet / year</span></p>
-              <p className="mt-2 font-mono" style={{ color: "#FF8A4A" }}>One-time setup fee: ₹5,000</p>
+              <p className="mt-2 font-mono" style={{ color: "#FFB18A" }}>One-time setup fee: ₹5,000</p>
               <p className="mt-4 leading-relaxed" style={{ color: "#A3A09A" }}>
                 Includes updates and support. One clear yearly price, with no per-transaction fees.
               </p>
@@ -270,18 +333,8 @@ export function PosPage() {
 
       <section className="px-5 pb-20">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading title="How it works" />
-          <div className="pos-steps grid gap-5 md:grid-cols-3">
-            {POS.steps.map((s, i) => (
-              <Reveal key={s.title}>
-                <div className="pos-step card p-6 h-full">
-                  <span className="font-mono text-2xl" style={{ color: "#FF6A1A" }}>0{i + 1}</span>
-                  <h3 className="font-display text-xl font-bold mt-3">{s.title}</h3>
-                  <p className="mt-2 leading-relaxed" style={{ color: "#A3A09A" }}>{s.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <SectionHeading serifLead="from install to first bill — scroll through it" title="How it works" />
+          <PosStickyStory />
         </div>
       </section>
 
@@ -328,7 +381,7 @@ export function LmsPage() {
               <h2 className="font-display text-2xl font-black">What it will do</h2>
               <ul className="mt-5 space-y-3" style={{ color: "#C9C6BF" }}>
                 {LMS.features.map((f) => (
-                  <li key={f} className="flex gap-3"><span style={{ color: "#FF6A1A" }}>—</span>{f}</li>
+                  <li key={f} className="flex gap-3"><span style={{ color: "#FF7138" }}>—</span>{f}</li>
                 ))}
               </ul>
               <p className="mt-6 text-sm rounded-xl px-4 py-3" style={{ border: "1px solid #333", color: "#C9C6BF" }}>

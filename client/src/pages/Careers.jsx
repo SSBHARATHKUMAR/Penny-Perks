@@ -90,7 +90,7 @@ export default function Careers() {
             ].map(([t, x], i) => (
               <Reveal key={t}>
                 <div className="card p-6 h-full">
-                  <span className="font-mono" style={{ color: "#FF6A1A" }}>0{i + 1}</span>
+                  <span className="font-mono" style={{ color: "#FF7138" }}>0{i + 1}</span>
                   <h3 className="font-display text-lg font-bold mt-3">{t}</h3>
                   <p className="mt-2 text-sm leading-relaxed" style={{ color: "#A3A09A" }}>{x}</p>
                 </div>
@@ -110,7 +110,7 @@ export default function Careers() {
                   No specific openings are listed right now. We still welcome general applications —
                   especially for software engineering (full-stack), sales &amp; customer success, and design
                   internships. Use the form below, or write to{" "}
-                  <a className="font-semibold hover:text-[#FF8A4A]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a>.
+                  <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a>.
                 </p>
                 <p className="mt-3 text-sm" style={{ color: "#A3A09A" }}>
                   Stipend, location and duration for each role are confirmed in writing before you start.
@@ -124,7 +124,7 @@ export default function Careers() {
                   <div className="card p-6 h-full">
                     <span className="badge">{j.type}</span>
                     <h3 className="font-display text-xl font-bold mt-3">{j.title}</h3>
-                    <p className="mt-1 text-sm font-mono" style={{ color: "#FF8A4A" }}>{[j.department, j.location].filter(Boolean).join(" · ")}</p>
+                    <p className="mt-1 text-sm font-mono" style={{ color: "#FFB18A" }}>{[j.department, j.location].filter(Boolean).join(" · ")}</p>
                     {j.description && <p className="mt-3 text-sm leading-relaxed" style={{ color: "#A3A09A" }}>{j.description}</p>}
                     {j.requirements && <p className="mt-2 text-sm leading-relaxed" style={{ color: "#A3A09A" }}>You&apos;ll need: {j.requirements}</p>}
                   </div>
@@ -195,8 +195,8 @@ export default function Careers() {
                 data-cursor="OPEN"
                 style={{
                   borderRadius: 14,
-                  border: dragOver ? "2px dashed #FF6A1A" : "1px dashed #3a3a3a",
-                  background: dragOver ? "rgba(255,106,26,0.08)" : "transparent",
+                  border: dragOver ? "2px dashed #FF7138" : "1px dashed #3a3a3a",
+                  background: dragOver ? "rgba(255,113,56,0.08)" : "transparent",
                   padding: 6,
                   transition: "all 0.25s ease",
                   transform: dragOver ? "scale(1.01)" : "none",

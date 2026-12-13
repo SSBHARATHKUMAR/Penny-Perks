@@ -22,7 +22,7 @@ export default function Team() {
   const team = (members || []).filter((m) => m.category !== "Leadership");
 
   const Card = ({ m, large }) => (
-    <div className="card group p-6 h-full transition-all duration-500 hover:-translate-y-1.5 hover:border-[#FF6A1A]">
+    <div className="card group p-6 h-full transition-all duration-500 hover:-translate-y-1.5 hover:border-[#FF7138]">
       <div
         className="mx-auto flex items-center justify-center rounded-full font-display font-black"
         style={{
@@ -30,7 +30,7 @@ export default function Team() {
           height: large ? 112 : 80,
           background: "#101010",
           border: "1px solid #333",
-          color: "#FF6A1A",
+          color: "#FF7138",
           fontSize: large ? "2rem" : "1.4rem",
           overflow: "hidden",
         }}
@@ -42,11 +42,11 @@ export default function Team() {
         )}
       </div>
       <h3 className="font-display text-xl font-bold mt-4 text-center">{m.name}</h3>
-      <p className="text-center text-sm font-semibold" style={{ color: "#FF8A4A" }}>{m.designation}</p>
+      <p className="text-center text-sm font-semibold" style={{ color: "#FFB18A" }}>{m.designation}</p>
       {m.bio && <p className="mt-3 text-sm leading-relaxed text-center" style={{ color: "#A3A09A" }}>{m.bio}</p>}
       {m.linkedinUrl && (
         <p className="mt-3 text-center">
-          <a href={m.linkedinUrl} target="_blank" rel="noreferrer" aria-label={`${m.name} on LinkedIn`} className="inline-flex items-center gap-1 text-sm font-semibold hover:text-[#FF8A4A]">
+          <a href={m.linkedinUrl} target="_blank" rel="noreferrer" aria-label={`${m.name} on LinkedIn`} className="inline-flex items-center gap-1 text-sm font-semibold hover:text-[#FFB18A]">
             <LinkedinIcon size={15} /> LinkedIn
           </a>
         </p>
@@ -75,7 +75,7 @@ export default function Team() {
                   Leadership and team profiles will appear here once they are ready — managed by our
                   admin team, without changing this website&apos;s code.
                 </p>
-                <p className="mt-4 font-mono text-sm" style={{ color: "#FF8A4A" }}>9 engineers · Tamil Nadu, India</p>
+                <p className="mt-4 font-mono text-sm" style={{ color: "#FFB18A" }}>9 engineers · Tamil Nadu, India</p>
               </div>
             </Reveal>
           ) : (
