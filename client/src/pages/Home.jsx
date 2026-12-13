@@ -127,6 +127,7 @@ function StoryPhrases() {
   const phraseRefs = useRef([]);
   const [active, setActive] = useState(0);
 
+  const activeRef = useRef(0);
   useEffect(() => {
     if (reduced) return;
     const mm = gsap.matchMedia();
@@ -143,7 +144,10 @@ function StoryPhrases() {
           scrub: 0.8,
           pin: true,
           anticipatePin: 1,
-          onUpdate: (self) => setActive(Math.min(2, Math.floor(self.progress * 3))),
+          onUpdate: (self) => {
+            const idx = Math.min(2, Math.floor(self.progress * 3));
+            if (idx !== activeRef.current) { activeRef.current = idx; setActive(idx); }
+          },
         },
       });
       tl.to(phrases[0], { opacity: 0, y: -36, duration: 0.33, ease: "power2.in" })
@@ -155,7 +159,12 @@ function StoryPhrases() {
         tl.kill();
       };
     });
-    return () => mm.revert();
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    return () => {
+      window.removeEventListener("load", onLoad);
+      mm.revert();
+    };
   }, [reduced]);
 
   return (

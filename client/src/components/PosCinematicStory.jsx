@@ -118,7 +118,7 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
                   </li>
                 </ul>
                 <div className="relative mt-3 h-6">
-                  <span className="pcs-phone-cta absolute inset-0 inline-flex items-center justify-center rounded-full text-[0.68rem] font-bold" style={{ background: "#FF7138", color: "#14100c" }}>Send order</span>
+                  <span className="pcs-phone-cta absolute inset-0 inline-flex items-center justify-center rounded-full text-[0.68rem] font-bold" style={{ background: "#FF7138", color: "#14100c", opacity: finalState ? 0 : undefined }}>Send order</span>
                   <span className="pcs-phone-sent absolute inset-0 inline-flex items-center justify-center gap-1 rounded-full text-[0.68rem] font-bold" style={{ background: "rgba(255,113,56,0.18)", color: "#FFB18A", border: "1px solid rgba(255,113,56,0.5)", ...statusStyle(true) }}>
                     <Check size={12} strokeWidth={3} aria-hidden /> Order sent
                   </span>
@@ -131,7 +131,7 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
 
         {/* POS TERMINAL */}
         <div
-          className={`pcs-terminal absolute ${compact ? "left-1/2 top-[10%] w-[64%] -translate-x-1/2" : "left-[34%] top-[12%] w-[46%] max-w-[340px]"}`}
+          className={`pcs-terminal absolute z-10 ${compact ? "left-1/2 top-[10%] w-[64%] -translate-x-1/2" : "left-[33%] top-[14%] w-[44%] max-w-[330px]"}`}
           style={{ filter: "drop-shadow(0 26px 34px rgba(0,0,0,0.6))" }}
         >
           <div className="rounded-[18px] border p-2" style={{ background: "#0c0d10", borderColor: "#3a3e47" }}>
@@ -192,7 +192,7 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
 
         {/* KITCHEN DISPLAY */}
         {!compact && (
-          <div className="pcs-kitchen absolute right-[2%] top-[4%] w-[33%] max-w-[205px]" style={{ filter: "drop-shadow(0 18px 26px rgba(0,0,0,0.55))" }}>
+          <div className="pcs-kitchen absolute right-[2%] top-[2%] z-0 w-[30%] max-w-[195px]" style={{ filter: "drop-shadow(0 18px 26px rgba(0,0,0,0.55))" }}>
             <div className="rounded-[14px] border p-1.5" style={{ background: "#0c0d10", borderColor: "#333842" }}>
               <div className="rounded-[10px] p-3" style={{ background: "#14161a" }}>
                 <p className="flex items-center gap-1.5 text-[0.62rem] font-bold tracking-widest" style={{ color: "#FFB18A" }}>
@@ -224,8 +224,8 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
         )}
       </div>
 
-      {/* Closing headline (Chapter 5) */}
-      {!compact && (
+      {/* Closing headline (Chapter 5, animated scene only) */}
+      {!compact && !finalState && (
         <div className="pcs-final pointer-events-none absolute inset-x-0 bottom-[3.5%] px-6 text-center" style={{ opacity: finalState ? 1 : 0 }}>
           <p className="font-display text-xl font-black tracking-tight md:text-3xl" style={{ color: "#F7F6F2" }}>
             Every Order. Every Operation. <span style={{ color: "#FF7138" }}>One POS.</span>
@@ -268,6 +268,8 @@ export default function PosCinematicStory() {
         gsap.set(q(".pcs-paid"), { opacity: 0, scale: 0.85 });
         gsap.set(q(".pcs-order-item .pcs-check"), { scale: 0 });
         gsap.set(q(".pcs-light, .pcs-bulb"), { opacity: 0.25 });
+        // Single camera origin for the whole film — changing it per segment caused scale jumps.
+        gsap.set(q(".pcs-camera"), { transformOrigin: "50% 55%" });
         gsap.set(q(".pcs-text"), { opacity: 0, y: 26 });
         gsap.set(q(".pcs-text")[0], { opacity: 1, y: 0 });
         if (totalEl) totalEl.textContent = "₹0";
@@ -302,7 +304,7 @@ export default function PosCinematicStory() {
 
         // Scene 2 — taking the order (camera drifts to the phone)
         textSwap(0, 1, 0.85);
-        cam({ x: 64, y: 8, scale: 1.12, transformOrigin: "30% 62%" }, 0.9);
+        cam({ x: 64, y: 8, scale: 1.12 }, 0.9);
         tl.fromTo(".pcs-phone", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6 }, 1.0)
           .to(q(".pcs-order-item .pcs-check"), { scale: 1, stagger: 0.16, duration: 0.3 }, 1.3)
           .fromTo(".pcs-phone-sent", { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: 0.35 }, 1.95)
@@ -310,7 +312,7 @@ export default function PosCinematicStory() {
 
         // Scene 3 — kitchen (camera pans right)
         textSwap(1, 2, 2.35);
-        cam({ x: -128, y: -12, scale: 1.08, transformOrigin: "72% 40%" }, 2.4);
+        cam({ x: -128, y: -12, scale: 1.08 }, 2.4);
         tl.fromTo(".pcs-kitchen", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6 }, 2.55)
           .to(q(".pcs-kstatus")[0], { opacity: 0, duration: 0.25 }, 3.05)
           .fromTo(".pcs-k-prep", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 3.05)
@@ -319,7 +321,7 @@ export default function PosCinematicStory() {
 
         // Scene 4 — billing (camera returns to the terminal)
         textSwap(2, 3, 3.95);
-        cam({ x: -24, y: 4, scale: 1.14, transformOrigin: "55% 58%" }, 4.0);
+        cam({ x: -24, y: 4, scale: 1.14 }, 4.0);
         tl.to(".pcs-screen-menu", { opacity: 0, duration: 0.45 }, 4.15)
           .fromTo(".pcs-screen-bill", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 4.2)
           .fromTo(".pcs-bill-line", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, stagger: 0.14, duration: 0.35, transformOrigin: "left" }, 4.35)
@@ -330,14 +332,22 @@ export default function PosCinematicStory() {
 
         // Scene 5 — pull back: one connected restaurant
         textSwap(3, 4, 5.7);
-        cam({ x: 0, y: -8, scale: 0.9, transformOrigin: "50% 46%" }, 5.75);
-        tl.to(".pcs-report", { opacity: 0, y: 8, duration: 0.4 }, 5.85)
+        cam({ x: 0, y: -8, scale: 0.9 }, 5.75);
+        tl.to(".pcs-receipt", { opacity: 0, y: 16, duration: 0.5 }, 5.8)
+          .to(".pcs-phone", { y: -18, duration: 0.5 }, 5.8)
+          .to(".pcs-report", { opacity: 0, y: 8, duration: 0.4 }, 5.85)
           .fromTo(".pcs-final", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55 }, 6.0)
           .to({}, { duration: 0.45 });
       }, section);
       return () => ctx.revert();
     });
-    return () => mm.revert();
+    // Webfont swap can shift offsets after first paint — recalculate once loaded.
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    return () => {
+      window.removeEventListener("load", onLoad);
+      mm.revert();
+    };
   }, [reduced]);
 
   if (reduced) {
