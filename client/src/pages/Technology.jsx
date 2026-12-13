@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Reveal, SectionHeading, Seo, PageHero } from "../components/ui";
+import { Card } from "../components/Card";
 import { usePrefersReducedMotion } from "../motion/primitives";
 
 const BLOCKS = [
@@ -34,13 +35,11 @@ export default function Technology() {
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-7xl grid gap-5 md:grid-cols-3">
           {BLOCKS.map((b, i) => (
-            <Reveal key={b.title} delay={i * 0.09}>
-              <div className="card card-static p-6 h-full">
-                <span className="font-mono" style={{ color: "#67D5E8" }}>0{i + 1}</span>
-                <h2 className="font-display text-xl font-bold mt-3">{b.title}</h2>
-                <p className="mt-2 leading-relaxed" style={{ color: "#8996A8" }}>{b.text}</p>
-              </div>
-            </Reveal>
+            <Card key={b.title} delay={i * 0.09} direction={i % 2 === 0 ? "left" : "right"} staticCard className="p-6">
+              <span className="font-mono" style={{ color: "#67D5E8" }}>0{i + 1}</span>
+              <h2 className="font-display text-xl font-bold mt-3">{b.title}</h2>
+              <p className="mt-2 leading-relaxed" style={{ color: "#8996A8" }}>{b.text}</p>
+            </Card>
           ))}
         </div>
       </section>

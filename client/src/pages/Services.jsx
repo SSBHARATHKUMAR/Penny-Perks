@@ -1,6 +1,8 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Globe, MonitorPlay, Workflow } from "lucide-react";
+
+const SERVICE_ICONS = [Globe, MonitorPlay, Workflow];
 import { motion, useInView } from "framer-motion";
 import { PageHero, Reveal, Seo } from "../components/ui";
 import { usePrefersReducedMotion } from "../motion/primitives";
@@ -29,11 +31,17 @@ export default function Services() {
             animate={{ scaleY: listInView || reduced ? 1 : 0 }}
             transition={{ duration: reduced ? 0.01 : 1.6, ease: [0.22, 1, 0.36, 1] }}
           />
-          {SERVICES.map((s) => (
-            <Reveal key={s.no}>
-              
-              <div className="card group grid gap-4 p-7 md:grid-cols-[80px_1fr_auto] md:items-center md:p-9">
-                <span className="font-mono text-2xl transition-all duration-500 group-hover:translate-x-2 group-hover:text-[#A99AFB]" style={{ color: "#67D5E8" }}>{s.no}</span>
+          {SERVICES.map((s, i) => {
+            const Icon = SERVICE_ICONS[i] || Globe;
+            return (
+            <Reveal key={s.no} delay={i * 0.1}>
+              <div className="card card-accent group grid gap-4 p-7 md:grid-cols-[80px_1fr_auto] md:items-center md:p-9">
+                <span className="flex flex-col items-start gap-3">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5" style={{ background: "rgba(103,213,232,0.12)", color: "#67D5E8" }} aria-hidden="true">
+                    <Icon size={20} />
+                  </span>
+                  <span className="font-mono text-2xl transition-all duration-500 group-hover:translate-x-2 group-hover:text-[#A99AFB]" style={{ color: "#67D5E8" }}>{s.no}</span>
+                </span>
                 <div>
                   <h2 className="font-display text-2xl md:text-3xl font-black">{s.title}</h2>
                   <p className="mt-2 max-w-2xl leading-relaxed" style={{ color: "#8996A8" }}>{s.text}</p>
@@ -44,7 +52,8 @@ export default function Services() {
               </div>
               
             </Reveal>
-          ))}
+            );
+          })}
         </div>
       </section>
       <section className="px-5 pb-10 text-center">

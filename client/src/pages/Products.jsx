@@ -266,7 +266,7 @@ export function PosPage() {
           <SectionHeading title="Everything the counter needs" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {POS.features.map((f, i) => (
-              <Card key={f.title} delay={i * 0.08} staticCard className="p-6">
+              <Card key={f.title} delay={i * 0.08} direction="scale" staticCard className="p-6">
                 <h3 className="font-display text-xl font-bold">{f.title}</h3>
                 <p className="mt-2 leading-relaxed" style={{ color: "#8996A8" }}>{f.text}</p>
               </Card>

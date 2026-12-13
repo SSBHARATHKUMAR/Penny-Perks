@@ -18,6 +18,11 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   background: var(--color-ink);
@@ -264,6 +269,66 @@ a.card:active {
 }
 .card:hover .card-arrow {
   transform: translateX(4px);
+}
+.card:hover {
+  background-color: #202B3D;
+}
+/* Accent illumination bar — interactive cards only */
+.card-accent {
+  position: relative;
+}
+.card-accent::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #67d5e8, #a99afb);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+  pointer-events: none;
+}
+.card-accent:hover::before {
+  transform: scaleX(1);
+}
+/* Layered product-visual depth */
+.card-visual-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(103, 213, 232, 0.16), rgba(169, 154, 251, 0.12));
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.card:hover .card-visual-bg {
+  opacity: 1;
+  transform: scale(1);
+}
+.card-visual-scale {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+.card:hover .card-visual-scale {
+  filter: brightness(1.04) saturate(1.05);
+}
+.card-tagline {
+  transition: color 0.35s ease;
+}
+.card:hover .card-tagline {
+  color: #c7d2e4;
+}
+/* Customer-story numerals drift up a touch on hover */
+.case-number {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card:hover .case-number {
+  transform: translateY(-2px);
 }
 
 .eyebrow {

@@ -19,7 +19,7 @@ function Stat({ label, value, sub, index = 0 }) {
       className="card card-static p-5"
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.35, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
     >
       <p className="font-mono text-3xl font-bold" style={{ color: "#67D5E8" }}>{value}</p>
       <p className="mt-1 font-semibold">{label}</p>

@@ -72,7 +72,7 @@ function ServiceRow({ s, index }) {
   const [open, setOpen] = useState(index === 0);
   return (
     <div
-      className="card overflow-hidden"
+      className="card card-accent overflow-hidden"
       style={{ background: "#FFFFFF", borderColor: "#D5DEEA" }}
       onMouseEnter={() => setOpen(true)}
     >
@@ -431,7 +431,7 @@ export default function Home() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w, i) => (
-              <Card key={w.title} delay={i * 0.08} staticCard className="p-6" style={{ background: "#FFFFFF", borderColor: "#D5DEEA" }}>
+              <Card key={w.title} delay={i * 0.08} direction={i % 2 === 0 ? "left" : "right"} staticCard className="p-6" style={{ background: "#FFFFFF", borderColor: "#D5DEEA" }}>
                 <span className="font-mono" style={{ color: "#67D5E8" }}>0{i + 1}</span>
                 <h3 className="font-display text-xl font-bold mt-3" style={{ color: "#101827" }}>{w.title}</h3>
                 <p className="mt-2 leading-relaxed" style={{ color: "#55617A" }}>{w.text}</p>

@@ -8,7 +8,7 @@ function CaseStudy({ badge, title, number, challenge, solution, result, delay = 
       <article className="card card-static p-7 md:p-10 h-full">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="badge badge-brand">{badge}</span>
-          <span className="font-mono text-2xl font-bold" style={{ color: "#67D5E8" }}>{number}</span>
+          <span className="case-number font-mono text-2xl font-bold" style={{ color: "#67D5E8" }}>{number}</span>
         </div>
         <h2 className="font-display text-3xl font-black mt-4">{title}</h2>
         <dl className="mt-6 space-y-4">
