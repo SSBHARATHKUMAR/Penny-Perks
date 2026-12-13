@@ -20,7 +20,7 @@ const prefersReducedMotion = () =>
   typeof window.matchMedia === "function" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function Reveal({ children, className = "", as: Tag = "div", style }) {
+export function Reveal({ children, className = "", as: Tag = "div", style, delay = 0 }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
@@ -37,7 +37,7 @@ export function Reveal({ children, className = "", as: Tag = "div", style }) {
     return () => io.disconnect();
   }, []);
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={style}>
+    <Tag ref={ref} className={`reveal ${className}`} style={{ ...style, transitionDelay: delay ? `${delay}s` : undefined }}>
       {children}
     </Tag>
   );

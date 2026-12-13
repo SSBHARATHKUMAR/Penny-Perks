@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal, SectionHeading, Seo, StatCounter } from "../components/ui";
 import { PosCinematicScene } from "../components/PosCinematicStory";
+import { Card, ProductCard } from "../components/Card";
 import { FUTURE_PRODUCTS, LMS, POS, WHY } from "../lib/content";
 import WorkCarousel from "../components/WorkCarousel";
 import { usePrefersReducedMotion } from "../motion/primitives";
@@ -362,47 +363,42 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading serifLead="what we build —" title="Products" />
           <div className="grid gap-6 lg:grid-cols-2">
-            <Reveal>
-              <div className="h-full">
-              
-                <Link to="/products/pos" className="card block p-8 h-full">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-sm" style={{ color: "#67D5E8" }}>01</span>
-                    <span className="badge badge-brand">{POS.badge}</span>
+            <ProductCard
+              to="/products/pos"
+              badge={POS.badge}
+              title={POS.name}
+              tagline={POS.tagline}
+              meta={POS.keywords}
+              cta="See it in action"
+              delay={0}
+              visual={<div className="h-[240px]"><PosCinematicScene compact finalState /></div>}
+            />
+            <ProductCard
+              to="/products/lms"
+              badge={LMS.badge}
+              badgeBrand={false}
+              title={LMS.name}
+              tagline={LMS.tagline}
+              cta="Join the early access list"
+              delay={0.1}
+              visual={(
+                <div>
+                  <div aria-hidden="true">
+                    <div className="flex items-end gap-1.5 px-1">
+                      {["#8a4b1f", "#c96a2b", "#3d5a80", "#6b705c", "#9c6644", "#54442f"].map((c, bi) => (
+                        <span key={bi} className="book-spine block rounded-t-sm" style={{ background: c, width: 26 + ((bi * 7) % 3) * 6, height: 84 + ((bi * 11) % 4) * 8 }} />
+                      ))}
+                    </div>
+                    <div style={{ height: 8, background: "#54442f", borderRadius: 3, marginTop: 2 }} />
                   </div>
-                  <h3 className="font-display text-3xl md:text-4xl font-black mt-5">{POS.name}</h3>
-                  <p className="mt-2 text-lg" style={{ color: "#8996A8" }}>{POS.tagline}</p>
-                  <p className="mt-4 text-sm font-mono" style={{ color: "#A99AFB" }}>{POS.keywords}</p>
-                  <div className="mt-6 h-[260px]"><PosCinematicScene compact finalState /></div>
-                  <span className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#A99AFB" }}>
-                    See it in action <ArrowRight size={16} aria-hidden />
-                  </span>
-                </Link>
-              
-              </div>
-            </Reveal>
-            <Reveal>
-              <div className="h-full">
-              
-                <Link to="/products/lms" className="card block p-8 h-full">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-sm" style={{ color: "#67D5E8" }}>02</span>
-                    <span className="badge">{LMS.badge}</span>
-                  </div>
-                  <h3 className="font-display text-3xl md:text-4xl font-black mt-5">{LMS.name}</h3>
-                  <p className="mt-2 text-lg" style={{ color: "#8996A8" }}>{LMS.tagline}</p>
-                  <ul className="mt-6 space-y-2" style={{ color: "#C9C6BF" }}>
+                  <ul className="mt-4 space-y-1.5 text-sm" style={{ color: "#C7D2E4" }}>
                     {LMS.features.slice(0, 4).map((f) => (
                       <li key={f}>— {f}</li>
                     ))}
                   </ul>
-                  <span className="mt-8 inline-flex items-center gap-2 font-semibold" style={{ color: "#A99AFB" }}>
-                    Join the early access list <ArrowRight size={16} aria-hidden />
-                  </span>
-                </Link>
-              
-              </div>
-            </Reveal>
+                </div>
+              )}
+            />
           </div>
 
           <Reveal className="mt-6">
@@ -435,15 +431,11 @@ export default function Home() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w, i) => (
-              <Reveal key={w.title}>
-                
-                  <div className="card p-6 h-full" style={{ background: "#FFFFFF", borderColor: "#D5DEEA" }}>
-                    <span className="font-mono" style={{ color: "#67D5E8" }}>0{i + 1}</span>
-                    <h3 className="font-display text-xl font-bold mt-3" style={{ color: "#101827" }}>{w.title}</h3>
-                    <p className="mt-2 leading-relaxed" style={{ color: "#55617A" }}>{w.text}</p>
-                  </div>
-                
-              </Reveal>
+              <Card key={w.title} delay={i * 0.08} staticCard className="p-6" style={{ background: "#FFFFFF", borderColor: "#D5DEEA" }}>
+                <span className="font-mono" style={{ color: "#67D5E8" }}>0{i + 1}</span>
+                <h3 className="font-display text-xl font-bold mt-3" style={{ color: "#101827" }}>{w.title}</h3>
+                <p className="mt-2 leading-relaxed" style={{ color: "#55617A" }}>{w.text}</p>
+              </Card>
             ))}
           </div>
         </div>

@@ -228,11 +228,42 @@ a {
   background: var(--color-card);
   border: 1px solid var(--color-line);
   border-radius: 20px;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 1px 2px rgba(2, 6, 16, 0.28);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease;
 }
 .card:hover {
-  border-color: rgba(103, 213, 232, 0.55);
+  border-color: rgba(103, 213, 232, 0.45);
   transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(2, 6, 16, 0.38);
+}
+/* Non-interactive cards: border/shadow may respond, but no lift (not clickable) */
+.card-static:hover {
+  transform: none;
+  box-shadow: 0 1px 2px rgba(2, 6, 16, 0.28);
+}
+a.card:active {
+  transform: translateY(0);
+}
+/* Product-card motion layers */
+.card-visual {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.card-visual-scale {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card:hover .card-visual-scale {
+  transform: scale(1.02);
+}
+.card-arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card:hover .card-arrow {
+  transform: translateX(4px);
 }
 
 .eyebrow {

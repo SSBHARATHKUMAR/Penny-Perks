@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
 import PosCinematicStory, { PosCinematicScene } from "../components/PosCinematicStory";
+import { Card, ProductCard } from "../components/Card";
 import { usePrefersReducedMotion } from "../motion/primitives";
 
 function FaqItem({ q, a }) {
@@ -157,26 +158,27 @@ export function ProductsIndex() {
       />
       <section className="px-5 pb-24">
         <div className="mx-auto max-w-7xl grid gap-6 lg:grid-cols-2">
-          <Reveal>
-            <Link to="/products/pos" className="card block p-8 h-full">
-              <span className="badge badge-brand">{POS.badge}</span>
-              <h2 className="font-display text-3xl font-black mt-4">{POS.name}</h2>
-              <p className="mt-2 text-lg" style={{ color: "#8996A8" }}>{POS.tagline}</p>
-              <p className="mt-4 font-mono text-sm" style={{ color: "#A99AFB" }}>{POS.keywords}</p>
-              <div className="mt-6 h-[240px]">
-                <PosCinematicScene compact finalState />
-              </div>
-              <span className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#A99AFB" }}>
-                See it in action <ArrowRight size={16} aria-hidden />
-              </span>
-            </Link>
-          </Reveal>
-          <Reveal>
-            <Link to="/products/lms" className="card block p-8 h-full">
-              <span className="badge">{LMS.badge}</span>
-              <h2 className="font-display text-3xl font-black mt-4">{LMS.name}</h2>
-              <p className="mt-2 text-lg" style={{ color: "#8996A8" }}>{LMS.tagline}</p>
-              <div className="mt-6" aria-hidden="true">
+          <ProductCard
+            to="/products/pos"
+            badge={POS.badge}
+            title={POS.name}
+            titleAs="h2"
+            tagline={POS.tagline}
+            meta={POS.keywords}
+            cta="See it in action"
+            visual={<div className="h-[240px]"><PosCinematicScene compact finalState /></div>}
+          />
+          <ProductCard
+            to="/products/lms"
+            badge={LMS.badge}
+            badgeBrand={false}
+            title={LMS.name}
+            titleAs="h2"
+            tagline={LMS.tagline}
+            cta="Join early access"
+            delay={0.1}
+            visual={(
+              <div aria-hidden="true">
                 {[
                   ["#8a4b1f", "#c96a2b", "#3d5a80", "#6b705c", "#9c6644", "#54442f"],
                   ["#3d5a80", "#9c6644", "#b08968", "#6b705c", "#c96a2b", "#7f5539"],
@@ -191,11 +193,8 @@ export function ProductsIndex() {
                   </div>
                 ))}
               </div>
-              <span className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#A99AFB" }}>
-                Join early access <ArrowRight size={16} aria-hidden />
-              </span>
-            </Link>
-          </Reveal>
+            )}
+          />
         </div>
 
         <div className="mx-auto max-w-7xl mt-16">
@@ -266,13 +265,11 @@ export function PosPage() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading title="Everything the counter needs" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {POS.features.map((f) => (
-              <Reveal key={f.title}>
-                <div className="card p-6 h-full">
-                  <h3 className="font-display text-xl font-bold">{f.title}</h3>
-                  <p className="mt-2 leading-relaxed" style={{ color: "#8996A8" }}>{f.text}</p>
-                </div>
-              </Reveal>
+            {POS.features.map((f, i) => (
+              <Card key={f.title} delay={i * 0.08} staticCard className="p-6">
+                <h3 className="font-display text-xl font-bold">{f.title}</h3>
+                <p className="mt-2 leading-relaxed" style={{ color: "#8996A8" }}>{f.text}</p>
+              </Card>
             ))}
           </div>
         </div>

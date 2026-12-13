@@ -16,7 +16,7 @@ const money = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 function Stat({ label, value, sub, index = 0 }) {
   return (
     <motion.div
-      className="card p-5"
+      className="card card-static p-5"
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
@@ -108,7 +108,7 @@ export default function ClientDashboard() {
               <Stat index={1} label="Active projects" value={stats?.activeProjects ?? 0} />
               <Stat index={2} label="Completed projects" value={stats?.completedProjects ?? 0} />
               <motion.div
-                className="card p-5 flex items-center gap-4"
+                className="card card-static p-5 flex items-center gap-4"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.21, ease: [0.22, 1, 0.36, 1] }}

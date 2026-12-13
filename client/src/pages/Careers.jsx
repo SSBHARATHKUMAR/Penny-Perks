@@ -88,8 +88,8 @@ export default function Careers() {
               ["Mentorship", "Learn from engineers who ship and support live products."],
               ["Flexible hours around college", "Built for students who are still studying."],
             ].map(([t, x], i) => (
-              <Reveal key={t}>
-                <div className="card p-6 h-full">
+              <Reveal key={t} delay={i * 0.08}>
+                <div className="card card-static p-6 h-full">
                   <span className="font-mono" style={{ color: "#67D5E8" }}>0{i + 1}</span>
                   <h3 className="font-display text-lg font-bold mt-3">{t}</h3>
                   <p className="mt-2 text-sm leading-relaxed" style={{ color: "#8996A8" }}>{x}</p>
@@ -119,9 +119,9 @@ export default function Careers() {
             </Reveal>
           ) : (
             <div className="grid gap-5 md:grid-cols-2">
-              {jobs.map((j) => (
-                <Reveal key={j._id}>
-                  <div className="card p-6 h-full">
+              {jobs.map((j, i) => (
+                <Reveal key={j._id} delay={i * 0.1}>
+                  <div className="card card-static p-6 h-full">
                     <span className="badge">{j.type}</span>
                     <h3 className="font-display text-xl font-bold mt-3">{j.title}</h3>
                     <p className="mt-1 text-sm font-mono" style={{ color: "#A99AFB" }}>{[j.department, j.location].filter(Boolean).join(" · ")}</p>

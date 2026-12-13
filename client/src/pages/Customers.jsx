@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { PageHero, Reveal, Seo } from "../components/ui";
 
-function CaseStudy({ badge, title, number, challenge, solution, result }) {
+function CaseStudy({ badge, title, number, challenge, solution, result, delay = 0 }) {
   return (
-    <Reveal>
-      <article className="card p-7 md:p-10 h-full">
+    <Reveal delay={delay}>
+      <article className="card card-static p-7 md:p-10 h-full">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="badge badge-brand">{badge}</span>
           <span className="font-mono text-2xl font-bold" style={{ color: "#67D5E8" }}>{number}</span>
@@ -68,7 +68,7 @@ function CaseOpening() {
               {GALLERY.map((g, i) => (
                 <article
                   key={g.title}
-                  className="card shrink-0 p-6"
+                  className="card card-static shrink-0 p-6"
                   style={{ width: "min(72vw, 320px)", scrollSnapAlign: "start" }}
                  
                 >
@@ -108,6 +108,7 @@ export default function Customers() {
             result="Schools in Coimbatore can now screen a child in about five minutes, in English or Tamil."
           />
           <CaseStudy
+            delay={0.15}
             badge="DRAT & DRT · Chennai · Courts"
             title="Digital cause-list display boards"
             number="Daily hearings"

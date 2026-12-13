@@ -131,7 +131,7 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
 
         {/* POS TERMINAL */}
         <div
-          className={`pcs-terminal absolute z-10 ${compact ? "left-1/2 top-[10%] w-[64%] -translate-x-1/2" : "left-[8%] top-[7%] w-[84%] sm:left-[30%] sm:top-[14%] sm:w-[40%] max-w-[330px]"}`}
+          className={`pcs-terminal absolute z-10 ${compact ? "left-1/2 top-[10%] w-[76%] -translate-x-1/2 sm:w-[64%]" : "left-[8%] top-[7%] w-[84%] sm:left-[30%] sm:top-[14%] sm:w-[40%] max-w-[330px]"}`}
           style={{ filter: "drop-shadow(0 26px 34px rgba(0,0,0,0.6))" }}
         >
           <div className="rounded-[18px] border p-2" style={{ background: "#0c0d10", borderColor: "#3a3e47" }}>
@@ -140,20 +140,20 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
               <div className="pcs-screen-menu absolute inset-0 p-3">
                 <div className="flex items-center justify-between">
                   <p className="text-[0.72rem] font-black" style={{ color: "#101827" }}>Penny Perks POS</p>
-                  <span className="rounded-full px-2 py-0.5 text-[0.58rem] font-bold" style={{ background: "#101827", color: "#EAF0F8" }}>Offline · Live</span>
+                  <span className="hidden min-[480px]:inline-block rounded-full px-2 py-0.5 text-[0.58rem] font-bold" style={{ background: "#101827", color: "#EAF0F8" }}>Offline · Live</span>
                 </div>
                 <div className="mt-2.5 hidden gap-1.5 sm:flex" aria-hidden="true">
                   {["All", "Dosa", "Coffee", "Breakfast"].map((c, i) => (
                     <span key={c} className="rounded-full px-2 py-0.5 text-[0.6rem] font-bold" style={i === 0 ? { background: "#67D5E8", color: "#101827" } : { background: "#DEE7F2", color: "#55617A" }}>{c}</span>
                   ))}
                 </div>
-                <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+                <div className="mt-2.5 grid grid-cols-1 gap-1.5 min-[480px]:grid-cols-2">
                   <Dish icon={Croissant} name="Masala Dosa" price="₹120" highlight={finalState} />
                   <Dish icon={Coffee} name="Filter Coffee" price="₹40" />
                   <Dish icon={Soup} name="Pongal" price="₹90" />
                   <Dish icon={Croissant} name="Idly (2 pc)" price="₹60" />
                 </div>
-                <p className="mt-2 flex items-center gap-1.5 text-[0.62rem] font-semibold" style={{ color: "#55617A" }}>
+                <p className="mt-2 hidden min-[480px]:flex items-center gap-1.5 text-[0.62rem] font-semibold" style={{ color: "#55617A" }}>
                   <Bike size={11} style={{ color: "#67D5E8" }} aria-hidden /> Swiggy · Zomato orders in one screen
                 </p>
               </div>

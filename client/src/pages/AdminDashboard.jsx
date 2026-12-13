@@ -29,7 +29,7 @@ const money = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 function StatCard({ label, value, sub, index = 0 }) {
   return (
     <motion.div
-      className="card p-5"
+      className="card card-static p-5"
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
@@ -176,7 +176,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="card p-5">
+        <div className="card card-static p-5">
           <h3 className="font-display font-bold text-lg mb-3">Recent activity</h3>
           <ul className="space-y-2 text-sm" style={{ color: "#C9C6BF" }}>
             {(recent.notifications || []).slice(0, 6).map((n) => (
@@ -188,7 +188,7 @@ export default function AdminDashboard() {
             {(recent.notifications || []).length === 0 && <li style={{ color: "#8996A8" }}>No activity yet.</li>}
           </ul>
         </div>
-        <div className="card p-5">
+        <div className="card card-static p-5">
           <h3 className="font-display font-bold text-lg mb-3">Pipeline</h3>
           <div className="space-y-3 text-sm">
             {[
