@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import DemoForm from "../components/DemoForm";
-import { PageHero, PosMockup, Reveal, SectionHeading, Seo } from "../components/ui";
+import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
+import AnimatedPosStory from "../components/AnimatedPosStory";
 
 const PAINS = [
   { pain: "Long queues at the counter", fix: "Waiters take orders from their phones and bills close in seconds — even fully offline." },
@@ -35,7 +36,7 @@ export function RestaurantsPage() {
       </section>
       <section className="px-5 pb-20">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
-          <Reveal><PosMockup /></Reveal>
+          <Reveal><AnimatedPosStory /></Reveal>
           <Reveal>
             <h2 className="font-display text-3xl md:text-4xl font-black">Offline is not a feature. It&apos;s the point.</h2>
             <p className="mt-4 text-lg leading-relaxed" style={{ color: "#A3A09A" }}>

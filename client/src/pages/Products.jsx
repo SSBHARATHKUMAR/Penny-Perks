@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
-import PosShowcase from "../components/PosShowcase";
+import AnimatedPosStory from "../components/AnimatedPosStory";
 import { usePrefersReducedMotion } from "../motion/primitives";
 
 function FaqItem({ q, a }) {
@@ -299,7 +299,7 @@ export function PosPage() {
       />
       <section className="px-5 pb-20">
         <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-2">
-          <div ref={showcaseRef}><PosShowcase /></div>
+          <div ref={showcaseRef}><AnimatedPosStory /></div>
           <Reveal>
             <div className="card p-8">
               <p className="eyebrow">Pricing</p>

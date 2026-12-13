@@ -94,46 +94,6 @@ export function StatCounter({ value, suffix = "", label, footnote, tone = "dark"
   );
 }
 
-/* Stylised POS interface illustration (not a product screenshot). */
-export function PosMockup({ compact = false }) {
-  const rows = [
-    ["Masala Dosa", "₹120"],
-    ["Filter Coffee", "₹40"],
-    ["Idly (2 pc)", "₹60"],
-    ["Pongal", "₹90"],
-    ["Parcel charges", "₹10"],
-  ];
-  return (
-    <div>
-      <div className="mock-shell">
-        <div className="flex items-center justify-between px-4 py-3" style={{ borderBottom: "1px solid #262626" }}>
-          <span className="font-display font-bold">Penny Perks POS</span>
-          <span className="badge badge-brand">Offline · Live</span>
-        </div>
-        {!compact &&
-          rows.map(([n, p]) => (
-            <div className="mock-row" key={n}>
-              <span>{n}</span>
-              <span className="font-mono">{p}</span>
-            </div>
-          ))}
-        <div className="px-4 py-3 space-y-1 text-sm">
-          <div className="flex justify-between font-mono"><span>Subtotal</span><span>₹320</span></div>
-          <div className="flex justify-between font-mono" style={{ color: "#A3A09A" }}><span>GST (5%)</span><span>₹16</span></div>
-          <div className="flex justify-between font-mono font-bold text-base"><span>Total</span><span>₹336</span></div>
-        </div>
-        <div className="px-4 pb-4 flex gap-2">
-          <span className="btn-primary" style={{ padding: "0.5rem 1rem", pointerEvents: "none" }}>Print bill + KOT</span>
-          <span className="btn-ghost" style={{ padding: "0.5rem 1rem", pointerEvents: "none" }}>Waiter order</span>
-        </div>
-      </div>
-      <p className="mt-2 text-xs" style={{ color: "#A3A09A" }}>
-        Interface illustration. KOTs print to the kitchen automatically; Swiggy and Zomato orders arrive in one screen.
-      </p>
-    </div>
-  );
-}
-
 export function PageHero({ eyebrow, title, lead, serifLead }) {
   return (
     <section className="spotlight px-5 pt-36 pb-16 md:pt-44">
