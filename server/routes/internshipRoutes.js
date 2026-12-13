@@ -1,54 +1,42 @@
-const express =
-require("express");
-
-const router =
-express.Router();
-
-const auth =
-require("../middleware/auth");
-
+const express = require("express");
+const { body } = require("express-validator");
+const { auth, authorize } = require("../middleware/auth");
+const validate = require("../middleware/validate");
+const upload = require("../middleware/upload");
 const {
   createApplication,
   getApplications,
   getApplication,
   updateStatus,
-  deleteApplication
-} =
-require(
-"../controllers/internshipController"
-);
+  deleteApplication,
+  downloadResume,
+} = require("../controllers/internshipController");
 
-/* Public */
+const router = express.Router();
+const adminOnly = [auth, authorize("admin")];
 
 router.post(
   "/",
+  upload.single("resume"),
+  [
+    body("fullName").trim().notEmpty().withMessage("Full name is required"),
+    body("email").isEmail().withMessage("A valid email is required").normalizeEmail(),
+  ],
+  validate,
   createApplication
 );
 
-/* Admin */
-
-router.get(
-  "/",
-  auth,
-  getApplications
-);
-
-router.get(
-  "/:id",
-  auth,
-  getApplication
-);
-
-router.put(
+router.get("/", ...adminOnly, getApplications);
+router.get("/:id/resume", ...adminOnly, downloadResume);
+router.get("/:id", ...adminOnly, getApplication);
+router.patch(
   "/:id/status",
-  auth,
+  ...adminOnly,
+  [body("status").optional().isIn(["Applied", "Reviewed", "Shortlisted", "Interviewing", "Selected", "Rejected", "Withdrawn"])],
+  validate,
   updateStatus
 );
-
-router.delete(
-  "/:id",
-  auth,
-  deleteApplication
-);
+router.put("/:id/status", ...adminOnly, updateStatus);
+router.delete("/:id", ...adminOnly, deleteApplication);
 
 module.exports = router;
