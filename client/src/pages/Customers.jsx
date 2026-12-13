@@ -60,7 +60,7 @@ function CaseOpening() {
             </p>
             <div
               className="mt-10 flex gap-5 overflow-x-auto pb-3 work-track"
-              data-cursor="DRAG"
+             
               role="region"
               aria-label="psgvg.in feature gallery — drag to explore"
               tabIndex={0}
@@ -70,7 +70,7 @@ function CaseOpening() {
                   key={g.title}
                   className="card shrink-0 p-6"
                   style={{ width: "min(72vw, 320px)", scrollSnapAlign: "start" }}
-                  data-cursor="VIEW"
+                 
                 >
                   <p className="eyebrow" style={{ fontSize: "0.65rem" }}>{g.kicker}</p>
                   <p className="font-display text-3xl font-black mt-3" style={{ color: i === 0 ? "#FF7138" : "#F5F3EE" }}>{g.title}</p>

@@ -69,7 +69,7 @@ function LmsPreview() {
     ["#3d5a80", "#9c6644", "#b08968", "#6b705c", "#c96a2b", "#7f5539"],
   ];
   return (
-    <div className="card p-6 md:p-8" data-cursor="VIEW">
+    <div className="card p-6 md:p-8">
       <p className="eyebrow">Illustrative preview</p>
       <div className="mt-4 rounded-xl px-4 py-3 font-mono text-sm" style={{ background: "#101010", border: "1px solid #2c2c2c" }} aria-label={`Smart search example: ${phrase}`}>
         <span style={{ color: "#FFB18A" }}>⌕</span> {typed}

@@ -647,7 +647,7 @@ export default function AdminDashboard() {
                     layoutId="admin-active-tab"
                     className="absolute inset-0 rounded-xl"
                     style={{ background: "#FF7138" }}
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     aria-hidden="true"
                   />
                 )}

@@ -66,7 +66,7 @@ export default function AnimatedPosStory({ compact = false, delay = 0 }) {
 
       // 4 · Waiter takes the order (pulse travels menu → waiter)
       tl.fromTo(".aos-waiter", { x: -34, opacity: 0, scale: 0.94 }, { x: 0, opacity: 1, scale: 1, duration: 0.7 }, "-=0.25")
-        .fromTo(".aos-waiter-check", { scale: 0, rotate: -30 }, { scale: 1, rotate: 0, duration: 0.45, ease: "back.out(2.2)" }, "-=0.2");
+        .fromTo(".aos-waiter-check", { scale: 0, rotate: -30 }, { scale: 1, rotate: 0, duration: 0.45, ease: "power2.out" }, "-=0.2");
 
       // 5 · Order travels to the kitchen, ticket prints
       tl.fromTo(".aos-kitchen", { y: -22, opacity: 0, rotateX: 24, transformOrigin: "top center" },
@@ -76,7 +76,7 @@ export default function AnimatedPosStory({ compact = false, delay = 0 }) {
       if (!compact) {
         tl.fromTo(".aos-receipt", { clipPath: "inset(0 0 100% 0)", opacity: 0 },
           { clipPath: "inset(0 0 0% 0)", opacity: 1, duration: 0.85, ease: "power2.out" }, "-=0.2")
-          .fromTo(".aos-delivery", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }, "-=0.35");
+          .fromTo(".aos-delivery", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" }, "-=0.35");
       }
 
       // 7 · Travel pulses along every trail
@@ -141,7 +141,7 @@ export default function AnimatedPosStory({ compact = false, delay = 0 }) {
 
       {/* MENU */}
       <div className={`aos-node aos-menu ${nodeBase} ${compact ? "left-[3%] top-[10%] w-32" : "left-[3%] top-[13%] w-40 md:w-48"}`} style={cardStyle}>
-        <div className="float-slow p-3.5">
+        <div className="p-3.5">
           <p className="flex items-center gap-2 text-[0.65rem] font-semibold tracking-widest" style={{ color: "#FFB18A" }}>
             <UtensilsCrossed size={13} aria-hidden /> MENU
           </p>
@@ -155,7 +155,7 @@ export default function AnimatedPosStory({ compact = false, delay = 0 }) {
 
       {/* WAITER PHONE */}
       <div className={`aos-node aos-waiter ${nodeBase} ${compact ? "bottom-[8%] left-[14%] w-28" : "bottom-[21%] left-[13%] w-32 md:w-36"}`} style={{ ...cardStyle, borderRadius: 22 }}>
-        <div className="float-slow p-3 text-center" style={{ animationDelay: "-2s" }}>
+        <div className="p-3 text-center">
           <Smartphone className="mx-auto" size={20} style={{ color: "#FF7138" }} aria-hidden />
           <p className="mt-2 text-xs font-bold">Waiter app</p>
           <p className="text-[0.68rem] mt-0.5" style={{ color: "#A3A09A" }}>Table 4 · order sent</p>
@@ -167,7 +167,7 @@ export default function AnimatedPosStory({ compact = false, delay = 0 }) {
 
       {/* KITCHEN TICKET */}
       <div className={`aos-node aos-kitchen ${nodeBase} ${compact ? "right-[3%] top-[8%] w-32" : "right-[3%] top-[11%] w-40 md:w-48"}`} style={{ background: "#F7F6F2", color: "#17191E", transform: "rotate(-2deg)" }}>
-        <div className="float-slow p-3.5" style={{ animationDelay: "-4s" }}>
+        <div className="p-3.5">
           <p className="flex items-center gap-2 font-mono text-[0.68rem] font-bold tracking-widest">
             <Printer size={13} aria-hidden /> KOT · TABLE 4
           </p>
@@ -181,7 +181,7 @@ export default function AnimatedPosStory({ compact = false, delay = 0 }) {
       {!compact && (
         <>
           <div className="aos-node aos-receipt absolute bottom-[19%] right-[11%] w-36 md:w-44" style={cardStyle}>
-            <div className="float-slow rounded-2xl p-3.5" style={{ animationDelay: "-1s" }}>
+            <div className="rounded-2xl p-3.5">
               <p className="flex items-center gap-2 text-[0.65rem] font-semibold tracking-widest" style={{ color: "#FFB18A" }}>
                 <Receipt size={13} aria-hidden /> BILL GENERATED
               </p>

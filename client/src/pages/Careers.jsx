@@ -207,7 +207,7 @@ export default function Careers() {
                   const dropped = e.dataTransfer.files?.[0];
                   if (dropped) setFile(dropped);
                 }}
-                data-cursor="OPEN"
+               
                 style={{
                   borderRadius: 14,
                   border: dragOver ? "2px dashed #FF7138" : "1px dashed #3a3a3a",

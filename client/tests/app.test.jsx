@@ -59,6 +59,9 @@ describe("public site", () => {
     expect(await screen.findByRole("heading", { name: /Technology that moves your business forward/i })).toBeTruthy();
     expect(screen.getAllByText(/Book a free demo/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/restaurant outlets running Penny Perks POS/i)).toBeTruthy();
+    // No custom cursor system anywhere in the rendered tree.
+    expect(document.querySelector(".cursor-ring")).toBeNull();
+    expect(document.querySelector("[data-cursor]")).toBeNull();
   });
 
   it("renders the careers application form with resume upload", async () => {

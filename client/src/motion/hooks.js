@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { usePrefersReducedMotion, isFinePointer } from "./primitives";
+import { usePrefersReducedMotion } from "./primitives";
 
 /**
  * Scroll-linked parallax: translates the element by
@@ -63,19 +63,3 @@ export function useScrollProgress() {
   return progress;
 }
 
-/**
- * Mouse spotlight: attach handlers to a container; the target element's
- * --mx/--my CSS vars follow the pointer (see .spotlight-wrap in CSS).
- * Fine-pointer desktop only.
- */
-export function useSpotlight() {
-  const reduced = usePrefersReducedMotion();
-  const onMouseMove = (e) => {
-    if (reduced || !isFinePointer()) return;
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
-  };
-  return { onMouseMove };
-}

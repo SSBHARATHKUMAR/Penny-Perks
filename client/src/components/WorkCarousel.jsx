@@ -73,7 +73,7 @@ export default function WorkCarousel() {
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerLeave={endDrag}
-        data-cursor="DRAG"
+       
         className="work-track flex gap-5 overflow-x-auto pb-4 pt-2 px-1"
         role="region"
         aria-label="Featured customer stories carousel"
@@ -84,7 +84,7 @@ export default function WorkCarousel() {
             key={s.title}
             className="card group shrink-0 p-7 md:p-9"
             style={{ width: "min(78vw, 520px)", scrollSnapAlign: "start" }}
-            data-cursor="VIEW"
+           
           >
             <div className="flex items-center justify-between gap-3">
               <span className="badge">{s.tag}</span>
@@ -107,7 +107,7 @@ export default function WorkCarousel() {
           to="/customers"
           className="card shrink-0 p-7 md:p-9 flex flex-col justify-center items-start"
           style={{ width: "min(64vw, 360px)", scrollSnapAlign: "start" }}
-          data-cursor="VIEW"
+         
         >
           <p className="font-display text-2xl font-black">See all customer work</p>
           <span className="btn-primary mt-6" style={{ padding: "0.7rem 1.3rem" }}>Customers <ArrowRight size={16} aria-hidden /></span>

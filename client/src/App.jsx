@@ -5,7 +5,6 @@ import SiteLayout from "./components/SiteLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Career from "./pages/Career";
 import NotFound from "./pages/NotFound";
-import Cursor from "./motion/Cursor";
 import { usePrefersReducedMotion } from "./motion/primitives";
 import { useScrollProgress } from "./motion/hooks";
 
@@ -142,7 +141,6 @@ function App() {
 
   return (
     <>
-      <Cursor />
       <ScrollProgressBar />
       <div className="grain-overlay" aria-hidden="true" />
       <Routes>

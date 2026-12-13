@@ -42,7 +42,7 @@ const TRAILS = [
 function NodeShell({ className = "", style, children }) {
   return (
     <div className={`absolute ${className}`} style={style}>
-      <div className="float-slow h-full w-full" style={{ background: "#202127", border: "1px solid #333842", borderRadius: 18, padding: "0.8rem" }}>
+      <div className="h-full w-full" style={{ background: "#202127", border: "1px solid #333842", borderRadius: 18, padding: "0.8rem" }}>
         {children}
       </div>
     </div>
@@ -164,7 +164,7 @@ export default function PosScrollStory() {
         tl.to(".pss-kitchen", { x: -34, scale: 0.94, opacity: 0.55, duration: 0.5 }, 4.0)
           .fromTo(".pss-receipt", { clipPath: "inset(0 0 100% 0)", opacity: 0 }, { clipPath: "inset(0 0 0% 0)", opacity: 1, duration: 0.6 }, 4.1)
           .fromTo(".pss-line", { scaleX: 0 }, { scaleX: 1, stagger: 0.13, duration: 0.3, transformOrigin: "left" }, 4.4)
-          .fromTo(".pss-success", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 5.0)
+          .fromTo(".pss-success", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "power2.out" }, 5.0)
           .fromTo(".pss-report", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 5.0);
 
         // Chapter 5 — Connected Delivery Orders

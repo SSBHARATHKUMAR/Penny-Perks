@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAuth } from "../context/AuthContext";
-import { Magnetic, usePrefersReducedMotion } from "../motion/primitives";
+import { usePrefersReducedMotion } from "../motion/primitives";
 
 const LINKS = [
   { to: "/products/pos", label: "Penny Perks POS" },
@@ -76,7 +76,6 @@ export default function Navbar() {
             boxShadow: compact ? "0 12px 40px rgba(0,0,0,0.45)" : "none",
           }}
         >
-          <Magnetic strength={5}>
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
@@ -97,7 +96,6 @@ export default function Navbar() {
               </span>
               {open ? "CLOSE" : "MENU"}
             </button>
-          </Magnetic>
 
           <Link to="/" className="font-display text-lg md:text-xl font-black tracking-tight" aria-label="Penny Perks home">
             Penny<span style={{ color: "#FF7138" }}> Perks</span>
@@ -109,11 +107,9 @@ export default function Navbar() {
                 Dashboard
               </Link>
             )}
-            <Magnetic strength={6}>
-              <Link to="/contact" className="btn-primary" style={{ padding: "0.55rem 1.1rem" }}>
-                BOOK A DEMO <ArrowRight size={15} aria-hidden />
-              </Link>
-            </Magnetic>
+            <Link to="/contact" className="btn-primary" style={{ padding: "0.55rem 1.1rem" }}>
+              BOOK A DEMO <ArrowRight size={15} aria-hidden />
+            </Link>
           </div>
         </div>
       </motion.header>

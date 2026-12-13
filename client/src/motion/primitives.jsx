@@ -19,11 +19,6 @@ export function usePrefersReducedMotion() {
   return reduced;
 }
 
-export const isFinePointer = () =>
-  typeof window !== "undefined" &&
-  typeof window.matchMedia === "function" &&
-  window.matchMedia("(pointer: fine)").matches;
-
 /**
  * Word-by-word masked reveal. The full phrase stays available to
  * assistive tech via aria-label; inner spans are aria-hidden.
@@ -57,70 +52,6 @@ export function SplitWords({ text, className = "", delay = 0, once = true }) {
   );
 }
 
-/** Magnetic hover wrapper — desktop fine-pointer only, never on touch. */
-export function Magnetic({ children, strength = 3, className = "" }) {
-  const ref = useRef(null);
-  const reduced = usePrefersReducedMotion();
-
-  const onMove = (e) => {
-    const el = ref.current;
-    if (!el || reduced || !isFinePointer()) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - (r.left + r.width / 2)) / r.width;
-    const y = (e.clientY - (r.top + r.height / 2)) / r.height;
-    el.style.transform = `translate(${x * strength}px, ${y * strength}px)`;
-  };
-  const onLeave = () => {
-    const el = ref.current;
-    if (el) el.style.transform = "";
-  };
-
-  return (
-    <div
-      ref={ref}
-      className={className}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      style={{ display: "inline-block", transition: "transform 0.25s cubic-bezier(0.22,1,0.36,1)", willChange: "transform" }}
-    >
-      {children}
-    </div>
-  );
-}
-
-/** Subtle 3D tilt wrapper for cards (fine-pointer only). */
-export function Tilt({ children, max = 3, className = "" }) {
-  const ref = useRef(null);
-  const reduced = usePrefersReducedMotion();
-
-  const onMove = (e) => {
-    const el = ref.current;
-    if (!el || reduced || !isFinePointer()) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    const rx = ((e.clientY - r.top) / r.height - 0.5) * -max;
-    const ry = ((e.clientX - r.left) / r.width - 0.5) * max;
-    el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
-  };
-  const onLeave = () => {
-    const el = ref.current;
-    if (el) el.style.transform = "";
-  };
-
-  return (
-    <div
-      ref={ref}
-      className={`spotlight-wrap ${className}`}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      style={{ transition: "transform 0.3s cubic-bezier(0.22,1,0.36,1)", transformStyle: "preserve-3d", willChange: "transform" }}
-    >
-      {children}
-    </div>
-  );
-}
-
 /** Animated success check (SVG stroke draw) + pop. */
 export function AnimatedCheck({ size = 72 }) {
   const reduced = usePrefersReducedMotion();
@@ -141,7 +72,7 @@ export function AnimatedCheck({ size = 72 }) {
       className="mx-auto"
       initial={{ scale: 0.7, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      transition={{ type: "spring", stiffness: 260, damping: 18 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
     >
       <motion.circle
         cx="36" cy="36" r="32"

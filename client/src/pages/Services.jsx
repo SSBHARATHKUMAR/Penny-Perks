@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { PageHero, Reveal, Seo } from "../components/ui";
-import { Tilt, usePrefersReducedMotion } from "../motion/primitives";
+import { usePrefersReducedMotion } from "../motion/primitives";
 import { SERVICES } from "../lib/content";
 
 export default function Services() {
@@ -31,7 +31,7 @@ export default function Services() {
           />
           {SERVICES.map((s) => (
             <Reveal key={s.no}>
-              <Tilt>
+              
               <div className="card group grid gap-4 p-7 md:grid-cols-[80px_1fr_auto] md:items-center md:p-9">
                 <span className="font-mono text-2xl transition-all duration-500 group-hover:translate-x-2 group-hover:text-[#FFB18A]" style={{ color: "#FF7138" }}>{s.no}</span>
                 <div>
@@ -42,7 +42,7 @@ export default function Services() {
                   Talk to us <ArrowRight size={15} aria-hidden />
                 </Link>
               </div>
-              </Tilt>
+              
             </Reveal>
           ))}
         </div>

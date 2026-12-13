@@ -9,7 +9,7 @@ import { Reveal, SectionHeading, Seo, StatCounter } from "../components/ui";
 import AnimatedPosStory from "../components/AnimatedPosStory";
 import { FUTURE_PRODUCTS, LMS, POS, WHY } from "../lib/content";
 import WorkCarousel from "../components/WorkCarousel";
-import { Magnetic, Tilt, usePrefersReducedMotion } from "../motion/primitives";
+import { usePrefersReducedMotion } from "../motion/primitives";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -195,9 +195,7 @@ export default function Home() {
   const heroRef = useRef(null);
   const mockScrollRef = useRef(null);
   const mockRef = useRef(null);
-  const mockInnerRef = useRef(null);
   const headRef = useRef(null);
-  const spotRef = useRef(null);
 
   const finishIntro = () => {
     setIntroDone(true);
@@ -209,7 +207,7 @@ export default function Home() {
     if (!introDone || reduced) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.fromTo(".hero-word", { yPercent: 115 }, { yPercent: 0, duration: 0.9, stagger: 0.07, ease: "power4.out" })
+      tl.fromTo(".hero-word", { yPercent: 115 }, { yPercent: 0, duration: 0.9, stagger: 0.07, ease: "power3.out" })
         .fromTo(".hero-fade", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1 }, "-=0.45")
         .fromTo(".hero-sub", { opacity: 0, filter: "blur(10px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.8 }, "-=0.5")
         .fromTo(".hero-mock", { y: 70, opacity: 0, rotateX: 8 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.05, ease: "power3.out" }, "-=0.55")
@@ -250,48 +248,6 @@ export default function Home() {
     return () => ctx.revert();
   }, [reduced]);
 
-  /* Hero mouse layers: cursor spotlight + depth parallax (fine-pointer only). */
-  useEffect(() => {
-    if (!introDone || reduced) return;
-    const hero = heroRef.current;
-    if (!hero || !window.matchMedia?.("(pointer: fine)").matches) return;
-    const spot = spotRef.current;
-    if (spot) gsap.set(spot, { xPercent: -50, yPercent: -50, opacity: 0 });
-    const spotX = spot && gsap.quickTo(spot, "x", { duration: 0.7, ease: "power3" });
-    const spotY = spot && gsap.quickTo(spot, "y", { duration: 0.7, ease: "power3" });
-    const headX = headRef.current && gsap.quickTo(headRef.current, "x", { duration: 0.9, ease: "power3" });
-    const headY = headRef.current && gsap.quickTo(headRef.current, "y", { duration: 0.9, ease: "power3" });
-    const mockRX = mockInnerRef.current && gsap.quickTo(mockInnerRef.current, "rotationX", { duration: 0.8, ease: "power3" });
-    const mockRY = mockInnerRef.current && gsap.quickTo(mockInnerRef.current, "rotationY", { duration: 0.8, ease: "power3" });
-    const mockX = mockInnerRef.current && gsap.quickTo(mockInnerRef.current, "x", { duration: 0.9, ease: "power3" });
-
-    const onMove = (e) => {
-      const r = hero.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      if (spot) {
-        gsap.to(spot, { opacity: 1, duration: 0.4, overwrite: "auto" });
-        spotX?.(e.clientX - r.left);
-        spotY?.(e.clientY - r.top);
-      }
-      headX?.(nx * -7);
-      headY?.(ny * -5);
-      mockRY?.(nx * 4);
-      mockRX?.(ny * -3);
-      mockX?.(nx * 9);
-    };
-    const onLeave = () => {
-      if (spot) gsap.to(spot, { opacity: 0, duration: 0.5 });
-      headX?.(0); headY?.(0); mockRX?.(0); mockRY?.(0); mockX?.(0);
-    };
-    hero.addEventListener("mousemove", onMove);
-    hero.addEventListener("mouseleave", onLeave);
-    return () => {
-      hero.removeEventListener("mousemove", onMove);
-      hero.removeEventListener("mouseleave", onLeave);
-    };
-  }, [introDone, reduced]);
-
   const headlineWords = ["Technology", "that", "moves", "your", "business", "forward."];
 
   return (
@@ -304,16 +260,7 @@ export default function Home() {
 
       {/* HERO */}
       <section ref={heroRef} className="spotlight spotlight-animated relative overflow-hidden px-5 pt-36 pb-16 md:pt-44 md:pb-24">
-        {/* illumination layer (CSS gradient in .spotlight::before) + cursor spotlight */}
-        <div
-          ref={spotRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 rounded-full"
-          style={{
-            width: 640, height: 640, opacity: 0,
-            background: "radial-gradient(circle, rgba(255,113,56,0.13) 0%, rgba(255,113,56,0.05) 42%, transparent 68%)",
-          }}
-        />
+        {/* illumination layer (CSS gradient in .spotlight::before) */}
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <div ref={headRef} style={{ willChange: "transform" }}>
             <span className="badge badge-brand hero-fade inline-block">StartupTN-registered startup</span>
@@ -339,22 +286,18 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <span className="hero-cta inline-block">
-                <Magnetic>
-                  <Link to="/products" className="btn-primary">
-                    Explore our products <ArrowRight size={16} aria-hidden />
-                  </Link>
-                </Magnetic>
+                <Link to="/products" className="btn-primary">
+                  Explore our products <ArrowRight size={16} aria-hidden />
+                </Link>
               </span>
               <span className="hero-cta inline-block">
-                <Magnetic>
-                  <Link to="/contact" className="btn-ghost">Book a free demo</Link>
-                </Magnetic>
+                <Link to="/contact" className="btn-ghost">Book a free demo</Link>
               </span>
             </div>
           </div>
           <div ref={mockRef} className="hero-mock relative" style={{ perspective: 1200 }}>
             <div ref={mockScrollRef} style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
-              <div ref={mockInnerRef} style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
+              <div style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
                 <AnimatedPosStory delay={1.2} />
               </div>
             </div>
@@ -412,8 +355,8 @@ export default function Home() {
           <div className="grid gap-6 lg:grid-cols-2">
             <Reveal>
               <div className="h-full">
-              <Tilt>
-                <Link to="/products/pos" className="card block p-8 h-full" data-cursor="VIEW">
+              
+                <Link to="/products/pos" className="card block p-8 h-full">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-sm" style={{ color: "#FF7138" }}>01</span>
                     <span className="badge badge-brand">{POS.badge}</span>
@@ -426,13 +369,13 @@ export default function Home() {
                     See it in action <ArrowRight size={16} aria-hidden />
                   </span>
                 </Link>
-              </Tilt>
+              
               </div>
             </Reveal>
             <Reveal>
               <div className="h-full">
-              <Tilt>
-                <Link to="/products/lms" className="card block p-8 h-full" data-cursor="VIEW">
+              
+                <Link to="/products/lms" className="card block p-8 h-full">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-sm" style={{ color: "#FF7138" }}>02</span>
                     <span className="badge">{LMS.badge}</span>
@@ -448,7 +391,7 @@ export default function Home() {
                     Join the early access list <ArrowRight size={16} aria-hidden />
                   </span>
                 </Link>
-              </Tilt>
+              
               </div>
             </Reveal>
           </div>
@@ -484,13 +427,13 @@ export default function Home() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w, i) => (
               <Reveal key={w.title}>
-                <Tilt>
+                
                   <div className="card p-6 h-full" style={{ background: "#FFFFFF", borderColor: "#E8E5DD" }}>
                     <span className="font-mono" style={{ color: "#FF7138" }}>0{i + 1}</span>
                     <h3 className="font-display text-xl font-bold mt-3" style={{ color: "#17191E" }}>{w.title}</h3>
                     <p className="mt-2 leading-relaxed" style={{ color: "#777982" }}>{w.text}</p>
                   </div>
-                </Tilt>
+                
               </Reveal>
             ))}
           </div>
@@ -544,7 +487,7 @@ export default function Home() {
           <p className="mt-4 text-lg" style={{ color: "#4A2A18" }}>
             Book a 20-minute demo, free, at your outlet or online.
           </p>
-          <Magnetic className="mt-8 inline-block">
+          <span className="mt-8 inline-block">
             <Link
               to="/contact"
               className="btn-primary"
@@ -552,7 +495,7 @@ export default function Home() {
             >
               Book a free demo <ArrowRight size={18} aria-hidden />
             </Link>
-          </Magnetic>
+          </span>
         </Reveal>
       </section>
     </>

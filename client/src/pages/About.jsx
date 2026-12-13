@@ -89,7 +89,7 @@ export default function About() {
             role="list"
             aria-label="Company milestones timeline"
             tabIndex={0}
-            data-cursor="DRAG"
+           
           >
             {/* Connecting line draws itself left → right as the journey enters */}
             <motion.div

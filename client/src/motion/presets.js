@@ -16,8 +16,7 @@ export const STAGGER = {
   loose: 0.12,
 };
 
-export const SPRING = { type: "spring", stiffness: 320, damping: 26, mass: 0.9 };
-export const SPRING_SOFT = { type: "spring", stiffness: 180, damping: 22 };
+// No spring/bounce presets — the system deliberately uses tween easings only.
 
 export const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },

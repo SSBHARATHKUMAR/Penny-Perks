@@ -238,25 +238,6 @@ a {
 
 /* ---------- Motion design system ---------- */
 
-/* Custom cursor ring (native pointer stays visible) */
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 100;
-  pointer-events: none;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(255, 106, 26, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: width 0.25s ease, height 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-  will-change: transform;
-}
-@media (pointer: coarse) {
-  .cursor-ring { display: none; }
-}
-
 /* Loading skeleton shimmer */
 .skeleton {
   border-radius: 14px;
@@ -300,18 +281,6 @@ a {
 }
 .spotlight-animated::before {
   animation: spotlight-pulse 9s ease-in-out infinite;
-}
-
-/* Gentle float for hero product imagery */
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-.float-slow {
-  animation: float-slow 7s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .float-slow { animation: none !important; }
 }
 
 /* Fine film grain — barely-there texture over the dark background */
@@ -407,25 +376,6 @@ a {
   .gradient-word, .scroll-dot, .skeleton, .spotlight-animated::before, .marquee {
     animation: none !important;
   }
-}
-
-/* Pointer-tracking spotlight glow on cards (vars set by Tilt/useSpotlight) */
-.spotlight-wrap {
-  position: relative;
-}
-.spotlight-wrap::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 106, 26, 0.16), transparent 55%);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-  z-index: 2;
-}
-.spotlight-wrap:hover::before {
-  opacity: 1;
 }
 
 /* Marquee pause on hover */
