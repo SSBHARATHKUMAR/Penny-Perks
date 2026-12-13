@@ -20,11 +20,11 @@ const CHAPTERS = [
 function Dish({ icon: Icon, name, price, highlight = false }) {
   return (
     <div
-      className="pcs-dish flex items-center gap-2.5 rounded-xl px-2 py-1.5"
+      className="pcs-dish flex items-center gap-2 rounded-xl px-1.5 py-1"
       style={highlight ? { background: "rgba(255,113,56,0.16)" } : undefined}
     >
       <span
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full"
         style={{
           background: "radial-gradient(circle at 35% 30%, #ffffff 0%, #f3ead9 55%, #e3d5bd 100%)",
           border: "1px solid #ddd2bd",
@@ -135,7 +135,7 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
           style={{ filter: "drop-shadow(0 26px 34px rgba(0,0,0,0.6))" }}
         >
           <div className="rounded-[18px] border p-2" style={{ background: "#0c0d10", borderColor: "#3a3e47" }}>
-            <div className="relative overflow-hidden rounded-[12px]" style={{ background: "#F7F6F2", aspectRatio: compact ? "4 / 3.1" : "4 / 3" }}>
+            <div className="relative overflow-hidden rounded-[12px]" style={{ background: "#F7F6F2", aspectRatio: compact ? "4 / 3.3" : "4 / 3.35" }}>
               {/* Menu screen */}
               <div className="pcs-screen-menu absolute inset-0 p-3">
                 <div className="flex items-center justify-between">
