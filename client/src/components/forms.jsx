@@ -5,7 +5,7 @@ export function Field({ label, error, children, hint }) {
     <div>
       <label className="field-label">{label}</label>
       {children}
-      {hint && !error && <p className="text-xs mt-1" style={{ color: "#A3A09A" }}>{hint}</p>}
+      {hint && !error && <p className="text-xs mt-1" style={{ color: "#8996A8" }}>{hint}</p>}
       {error && <p className="field-error" role="alert">{error}</p>}
     </div>
   );

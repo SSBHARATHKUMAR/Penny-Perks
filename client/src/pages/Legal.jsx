@@ -28,7 +28,7 @@ function LegalShell({ title, eyebrow, updated, children }) {
 }
 
 const H = ({ children }) => (
-  <h2 className="font-display text-2xl font-black pt-4" style={{ color: "#F5F3EE" }}>{children}</h2>
+  <h2 className="font-display text-2xl font-black pt-4" style={{ color: "#EAF0F8" }}>{children}</h2>
 );
 
 export function PrivacyPage() {
@@ -41,11 +41,11 @@ export function PrivacyPage() {
       </p>
       <H>1. What we collect</H>
       <p>
-        <strong style={{ color: "#F5F3EE" }}>Enquiry &amp; demo forms:</strong> name, business name, email,
-        phone, city, business type and your message. <strong style={{ color: "#F5F3EE" }}>Internship
+        <strong style={{ color: "#EAF0F8" }}>Enquiry &amp; demo forms:</strong> name, business name, email,
+        phone, city, business type and your message. <strong style={{ color: "#EAF0F8" }}>Internship
         applications:</strong> the details you submit, including your resume if you upload one.{" "}
-        <strong style={{ color: "#F5F3EE" }}>Client accounts:</strong> name, email, company and account
-        activity needed to run your dashboard. <strong style={{ color: "#F5F3EE" }}>Product data (POS):</strong>{" "}
+        <strong style={{ color: "#EAF0F8" }}>Client accounts:</strong> name, email, company and account
+        activity needed to run your dashboard. <strong style={{ color: "#EAF0F8" }}>Product data (POS):</strong>{" "}
         billing data for Penny Perks POS is stored on your outlet&apos;s own PC and synced securely; it
         remains your data.
       </p>
@@ -59,7 +59,7 @@ export function PrivacyPage() {
       <p>
         You may request access to, correction of, or erasure of your personal data, and you may
         withdraw consent for optional communications. Write to{" "}
-        <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>{" "}
+        <a className="font-semibold hover:text-[#A99AFB]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>{" "}
         and we will respond within a reasonable period. Where required, you may also approach the
         Data Protection Board of India.
       </p>
@@ -136,7 +136,7 @@ export function TermsPage() {
       <p>These terms are governed by the laws of India.</p>
       <H>8. Contact</H>
       <p>
-        Questions: <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>
+        Questions: <a className="font-semibold hover:text-[#A99AFB]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>
       </p>
     </LegalShell>
   );
@@ -169,7 +169,7 @@ export function RefundsPage() {
       </p>
       <H>4. How to request</H>
       <p>
-        Email <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.emails.sales}`}>{COMPANY.emails.sales}</a>{" "}
+        Email <a className="font-semibold hover:text-[#A99AFB]" href={`mailto:${COMPANY.emails.sales}`}>{COMPANY.emails.sales}</a>{" "}
         with your business name, invoice/order details and the reason. We will confirm the outcome by email.
       </p>
       <H>5. Chargebacks &amp; disputes</H>

@@ -19,12 +19,12 @@ export default function Contact() {
               <div className="card p-6">
                 <p className="eyebrow">Email us</p>
                 <ul className="mt-4 space-y-2 text-sm">
-                  <li>General — <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a></li>
-                  <li>Sales &amp; demos — <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.emails.sales}`}>{COMPANY.emails.sales}</a></li>
-                  <li>Careers — <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a></li>
-                  <li>Support — <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a></li>
+                  <li>General — <a className="font-semibold hover:text-[#A99AFB]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a></li>
+                  <li>Sales &amp; demos — <a className="font-semibold hover:text-[#A99AFB]" href={`mailto:${COMPANY.emails.sales}`}>{COMPANY.emails.sales}</a></li>
+                  <li>Careers — <a className="font-semibold hover:text-[#A99AFB]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a></li>
+                  <li>Support — <a className="font-semibold hover:text-[#A99AFB]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a></li>
                 </ul>
-                <p className="mt-4 flex items-center gap-2 text-sm" style={{ color: "#A3A09A" }}>
+                <p className="mt-4 flex items-center gap-2 text-sm" style={{ color: "#8996A8" }}>
                   <Mail size={15} aria-hidden /> We usually reply within one business day.
                 </p>
               </div>
@@ -35,7 +35,7 @@ export default function Contact() {
                 <ul className="mt-4 space-y-2 text-sm" style={{ color: "#C9C6BF" }}>
                   <li>Based in {COMPANY.location}.</li>
                   <li>WhatsApp business number — to be announced here once confirmed.</li>
-                  <li>Client login — <a href="/client/login" className="font-semibold hover:text-[#FFB18A]">sign in to your dashboard</a></li>
+                  <li>Client login — <a href="/client/login" className="font-semibold hover:text-[#A99AFB]">sign in to your dashboard</a></li>
                 </ul>
               </div>
             </Reveal>

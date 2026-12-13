@@ -21,9 +21,9 @@ function Stat({ label, value, sub, index = 0 }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
     >
-      <p className="font-mono text-3xl font-bold" style={{ color: "#FF7138" }}>{value}</p>
+      <p className="font-mono text-3xl font-bold" style={{ color: "#67D5E8" }}>{value}</p>
       <p className="mt-1 font-semibold">{label}</p>
-      {sub && <p className="text-xs mt-1" style={{ color: "#A3A09A" }}>{sub}</p>}
+      {sub && <p className="text-xs mt-1" style={{ color: "#8996A8" }}>{sub}</p>}
     </motion.div>
   );
 }
@@ -72,16 +72,16 @@ export default function ClientDashboard() {
   const notifications = data?.notifications || [];
 
   return (
-    <div className="min-h-screen" style={{ background: "#111216", color: "#F5F3EE" }}>
+    <div className="min-h-screen" style={{ background: "#101827", color: "#EAF0F8" }}>
       <Seo title="Your dashboard" />
       <main className="mx-auto max-w-6xl px-5 py-8">
         <header className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <div>
-            <Link to="/" className="font-display text-xl font-black">Penny<span style={{ color: "#FF7138" }}> Perks</span></Link>
+            <Link to="/" className="font-display text-xl font-black">Penny<span style={{ color: "#67D5E8" }}> Perks</span></Link>
             <h1 className="font-display text-3xl md:text-4xl font-black mt-3">
               Welcome{client?.name ? `, ${client.name.split(" ")[0]}` : ""} 👋
             </h1>
-            <p className="mt-1 text-sm" style={{ color: "#A3A09A" }}>
+            <p className="mt-1 text-sm" style={{ color: "#8996A8" }}>
               {client?.company ? `${client.company} · ` : ""}{client?.email} · Client ID {client?.clientId || "—"}
             </p>
           </div>
@@ -114,22 +114,22 @@ export default function ClientDashboard() {
                 transition={{ duration: 0.45, delay: 0.21, ease: [0.22, 1, 0.36, 1] }}
               >
                 <svg width="76" height="76" viewBox="0 0 76 76" role="img" aria-label={`Average progress ${stats?.averageProgress ?? 0}%`}>
-                  <circle cx="38" cy="38" r="32" fill="none" stroke="#262626" strokeWidth="7" />
+                  <circle cx="38" cy="38" r="32" fill="none" stroke="#2A3547" strokeWidth="7" />
                   <motion.circle
-                    cx="38" cy="38" r="32" fill="none" stroke="#FF7138" strokeWidth="7" strokeLinecap="round"
+                    cx="38" cy="38" r="32" fill="none" stroke="#67D5E8" strokeWidth="7" strokeLinecap="round"
                     strokeDasharray={2 * Math.PI * 32}
                     initial={{ strokeDashoffset: 2 * Math.PI * 32 }}
                     animate={{ strokeDashoffset: 2 * Math.PI * 32 * (1 - (stats?.averageProgress ?? 0) / 100) }}
                     transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
                     transform="rotate(-90 38 38)"
                   />
-                  <text x="38" y="43" textAnchor="middle" fill="#F5F3EE" fontSize="15" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                  <text x="38" y="43" textAnchor="middle" fill="#EAF0F8" fontSize="15" fontWeight="700" fontFamily="JetBrains Mono, monospace">
                     {stats?.averageProgress ?? 0}%
                   </text>
                 </svg>
                 <div>
                   <p className="font-semibold">Average progress</p>
-                  <p className="text-xs mt-1" style={{ color: "#A3A09A" }}>Across your {stats?.totalProjects ?? 0} project{(stats?.totalProjects ?? 0) === 1 ? "" : "s"}</p>
+                  <p className="text-xs mt-1" style={{ color: "#8996A8" }}>Across your {stats?.totalProjects ?? 0} project{(stats?.totalProjects ?? 0) === 1 ? "" : "s"}</p>
                 </div>
               </motion.div>
             </section>
@@ -137,9 +137,9 @@ export default function ClientDashboard() {
             {projects.length === 0 ? (
               <div className="card p-8 text-center mb-6">
                 <h2 className="font-display text-2xl font-black">No projects yet</h2>
-                <p className="mt-3 mx-auto max-w-xl text-sm leading-relaxed" style={{ color: "#A3A09A" }}>
+                <p className="mt-3 mx-auto max-w-xl text-sm leading-relaxed" style={{ color: "#8996A8" }}>
                   Your project will appear here as soon as our team creates it. Questions about your order?
-                  Email <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.support}`}>{COMPANY.support}</a>.
+                  Email <a className="font-semibold hover:text-[#A99AFB]" href={`mailto:${COMPANY.support}`}>{COMPANY.support}</a>.
                 </p>
               </div>
             ) : (
@@ -149,7 +149,7 @@ export default function ClientDashboard() {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <h2 className="font-display text-2xl font-black">{p.name}</h2>
-                        <p className="text-sm mt-1" style={{ color: "#A3A09A" }}>
+                        <p className="text-sm mt-1" style={{ color: "#8996A8" }}>
                           {p.projectType || "Project"} · Started {fmtDate(p.startDate)} · Expected {fmtDate(p.expectedCompletion)}
                         </p>
                       </div>
@@ -160,7 +160,7 @@ export default function ClientDashboard() {
                     <div className="mt-5">
                       <div className="flex justify-between text-sm mb-1">
                         <span className="font-semibold">Progress</span>
-                        <span className="font-mono" style={{ color: "#FFB18A" }}>{p.progress || 0}%</span>
+                        <span className="font-mono" style={{ color: "#A99AFB" }}>{p.progress || 0}%</span>
                       </div>
                       <div className="progress-track"><motion.div className="progress-bar" initial={{ width: 0 }} animate={{ width: `${p.progress || 0}%` }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }} /></div>
                     </div>
@@ -168,12 +168,12 @@ export default function ClientDashboard() {
                     <div className="grid gap-5 md:grid-cols-3 mt-6 text-sm">
                       <div>
                         <h3 className="font-display font-bold mb-2">Milestones</h3>
-                        {(p.milestones || []).length === 0 ? <p style={{ color: "#A3A09A" }}>No milestones yet.</p> : (
+                        {(p.milestones || []).length === 0 ? <p style={{ color: "#8996A8" }}>No milestones yet.</p> : (
                           <ul className="space-y-2">
                             {(p.milestones || []).map((m) => (
                               <li key={m._id} className="flex items-start justify-between gap-2">
                                 <span>{m.status === "Completed" ? "✓ " : "○ "}{m.title}</span>
-                                <span className="font-mono text-xs shrink-0" style={{ color: "#A3A09A" }}>{fmtDate(m.dueDate)} · {m.status}</span>
+                                <span className="font-mono text-xs shrink-0" style={{ color: "#8996A8" }}>{fmtDate(m.dueDate)} · {m.status}</span>
                               </li>
                             ))}
                           </ul>
@@ -181,14 +181,14 @@ export default function ClientDashboard() {
                       </div>
                       <div>
                         <h3 className="font-display font-bold mb-2">Deliverables</h3>
-                        {(p.deliverables || []).length === 0 ? <p style={{ color: "#A3A09A" }}>Nothing delivered yet.</p> : (
+                        {(p.deliverables || []).length === 0 ? <p style={{ color: "#8996A8" }}>Nothing delivered yet.</p> : (
                           <ul className="space-y-2">
                             {(p.deliverables || []).map((d) => (
                               <li key={d._id}>
                                 {d.url ? (
-                                  <a href={d.url} target="_blank" rel="noreferrer" className="font-semibold hover:text-[#FFB18A]">{d.title} ↗</a>
+                                  <a href={d.url} target="_blank" rel="noreferrer" className="font-semibold hover:text-[#A99AFB]">{d.title} ↗</a>
                                 ) : <span>{d.title}</span>}
-                                <span className="block text-xs" style={{ color: "#A3A09A" }}>{d.status}</span>
+                                <span className="block text-xs" style={{ color: "#8996A8" }}>{d.status}</span>
                               </li>
                             ))}
                           </ul>
@@ -198,7 +198,7 @@ export default function ClientDashboard() {
                         <h3 className="font-display font-bold mb-2">Payment</h3>
                         <p><span className="badge badge-brand">{p.paymentStatus}</span></p>
                         <p className="mt-2 font-mono">{money(p.amountPaid)} paid of {money(p.budget)}</p>
-                        <p className="text-xs mt-1" style={{ color: "#A3A09A" }}>Questions about billing? {COMPANY.emails.sales}</p>
+                        <p className="text-xs mt-1" style={{ color: "#8996A8" }}>Questions about billing? {COMPANY.emails.sales}</p>
                       </div>
                     </div>
                   </article>
@@ -210,13 +210,13 @@ export default function ClientDashboard() {
               <section className="card p-6" aria-label="Upcoming milestones">
                 <h2 className="font-display text-xl font-black mb-4">Upcoming milestones</h2>
                 {milestones.length === 0 ? (
-                  <p className="text-sm" style={{ color: "#A3A09A" }}>No upcoming milestones right now.</p>
+                  <p className="text-sm" style={{ color: "#8996A8" }}>No upcoming milestones right now.</p>
                 ) : (
                   <ul className="space-y-3 text-sm">
                     {milestones.map((m, i) => (
                       <li key={i} className="flex justify-between gap-3">
-                        <span>{m.title}<span className="block text-xs" style={{ color: "#A3A09A" }}>{m.projectName}</span></span>
-                        <span className="font-mono text-xs shrink-0" style={{ color: "#FFB18A" }}>{fmtDate(m.dueDate)}</span>
+                        <span>{m.title}<span className="block text-xs" style={{ color: "#8996A8" }}>{m.projectName}</span></span>
+                        <span className="font-mono text-xs shrink-0" style={{ color: "#A99AFB" }}>{fmtDate(m.dueDate)}</span>
                       </li>
                     ))}
                   </ul>
@@ -226,14 +226,14 @@ export default function ClientDashboard() {
               <section className="card p-6" aria-label="Notifications">
                 <h2 className="font-display text-xl font-black mb-4 flex items-center gap-2"><Bell size={18} aria-hidden /> Notifications</h2>
                 {notifications.length === 0 ? (
-                  <p className="text-sm" style={{ color: "#A3A09A" }}>You&apos;re all caught up.</p>
+                  <p className="text-sm" style={{ color: "#8996A8" }}>You&apos;re all caught up.</p>
                 ) : (
                   <ul className="space-y-3 text-sm">
                     {notifications.slice(0, 6).map((n) => (
                       <li key={n._id} className="flex items-start justify-between gap-3">
                         <span>
                           <strong>{n.title}</strong>
-                          <span className="block" style={{ color: "#A3A09A" }}>{n.message}</span>
+                          <span className="block" style={{ color: "#8996A8" }}>{n.message}</span>
                         </span>
                         {!n.isRead && (
                           <button className="btn-ghost shrink-0" style={{ padding: "0.3rem 0.7rem" }}
@@ -265,8 +265,8 @@ export default function ClientDashboard() {
                   <Field label="New password (min. 8 characters)"><TextInput type="password" required value={pw.newPassword} onChange={(e) => setPw({ ...pw, newPassword: e.target.value })} autoComplete="new-password" /></Field>
                   <button className="btn-primary" type="submit" style={{ padding: "0.6rem 1.2rem" }}>Change password</button>
                 </form>
-                <div className="mt-6 pt-5 text-sm" style={{ borderTop: "1px solid #262626", color: "#A3A09A" }}>
-                  <p className="flex items-center gap-2"><Mail size={15} aria-hidden /> Support: <a className="font-semibold hover:text-[#FFB18A]" href={`mailto:${COMPANY.support}`}>{COMPANY.support}</a></p>
+                <div className="mt-6 pt-5 text-sm" style={{ borderTop: "1px solid #2A3547", color: "#8996A8" }}>
+                  <p className="flex items-center gap-2"><Mail size={15} aria-hidden /> Support: <a className="font-semibold hover:text-[#A99AFB]" href={`mailto:${COMPANY.support}`}>{COMPANY.support}</a></p>
                   <p className="mt-1">Sales &amp; billing: {COMPANY.emails.sales} · General: {COMPANY.emails.general}</p>
                   <p className="mt-1">Signed in as {user?.account?.email}</p>
                 </div>

@@ -17,8 +17,8 @@ function ScrollProgressBar() {
       className="fixed left-0 top-0 z-[80] h-[3px]"
       style={{
         width: `${progress * 100}%`,
-        background: "linear-gradient(90deg,#FF7138,#FFB18A)",
-        boxShadow: "0 0 8px rgba(255,113,56,0.35)",
+        background: "linear-gradient(90deg,#67D5E8,#A99AFB)",
+        boxShadow: "0 0 8px rgba(103,213,232,0.35)",
       }}
     />
   );
@@ -58,7 +58,7 @@ const ForgotPassword = React.lazy(() => import("./pages/ForgotPassword"));
 function Fallback() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center px-5">
-      <p className="text-sm" style={{ color: "#A3A09A" }}>Loading…</p>
+      <p className="text-sm" style={{ color: "#8996A8" }}>Loading…</p>
     </div>
   );
 }

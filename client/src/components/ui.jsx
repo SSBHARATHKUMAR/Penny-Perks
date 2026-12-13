@@ -75,21 +75,21 @@ export function StatCounter({ value, suffix = "", label, footnote, tone = "dark"
   }, [value]);
   return (
     <div ref={ref}>
-      <div className="font-mono text-5xl font-bold" style={{ color: "#FF7138" }}>
+      <div className="font-mono text-5xl font-bold" style={{ color: "#67D5E8" }}>
         {display}
         {suffix}
       </div>
-      <p className="mt-2 text-base" style={{ color: light ? "#17191E" : "#F5F3EE" }}>{label}</p>
+      <p className="mt-2 text-base" style={{ color: light ? "#101827" : "#EAF0F8" }}>{label}</p>
       <div
         aria-hidden="true"
         style={{
           height: 3, width: 64, marginTop: 12, borderRadius: 999,
-          background: "linear-gradient(90deg,#FF7138,#FFB18A)", transformOrigin: "left",
-          boxShadow: "0 0 14px rgba(255,113,56,0.45)",
+          background: "linear-gradient(90deg,#67D5E8,#A99AFB)", transformOrigin: "left",
+          boxShadow: "0 0 14px rgba(103,213,232,0.45)",
           transform: `scaleX(${value ? Math.min(1, display / value) : 1})`,
         }}
       />
-      {footnote && <p className="mt-2 text-xs" style={{ color: light ? "#777982" : "#A3A09A" }}>{footnote}</p>}
+      {footnote && <p className="mt-2 text-xs" style={{ color: light ? "#55617A" : "#8996A8" }}>{footnote}</p>}
     </div>
   );
 }
@@ -99,14 +99,14 @@ export function PageHero({ eyebrow, title, lead, serifLead }) {
     <section className="spotlight px-5 pt-36 pb-16 md:pt-44">
       <div className="mx-auto max-w-7xl">
         {serifLead && (
-          <p className="font-serif italic text-2xl md:text-3xl" style={{ color: "#FFB18A" }}>{serifLead}</p>
+          <p className="font-serif italic text-2xl md:text-3xl" style={{ color: "#A99AFB" }}>{serifLead}</p>
         )}
         <h1 className="font-display font-black leading-[0.95] tracking-tight mt-2" style={{ fontSize: "clamp(2.6rem, 6vw, 4.6rem)" }}>
           <SplitWords text={title} />
         </h1>
         {eyebrow && <p className="eyebrow mt-5">{eyebrow}</p>}
         {lead && (
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#A3A09A" }}>{lead}</p>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#8996A8" }}>{lead}</p>
         )}
       </div>
     </section>
@@ -116,7 +116,7 @@ export function PageHero({ eyebrow, title, lead, serifLead }) {
 export function SectionHeading({ eyebrow, title, serifLead }) {
   return (
     <div className="mb-10">
-      {serifLead && <p className="font-serif italic text-xl md:text-2xl" style={{ color: "#FFB18A" }}>{serifLead}</p>}
+      {serifLead && <p className="font-serif italic text-xl md:text-2xl" style={{ color: "#A99AFB" }}>{serifLead}</p>}
       <h2 className="font-display font-black tracking-tight mt-1" style={{ fontSize: "clamp(1.9rem, 4vw, 3.2rem)", lineHeight: 1.05 }}>{title}</h2>
       {eyebrow && <p className="eyebrow mt-3">{eyebrow}</p>}
     </div>

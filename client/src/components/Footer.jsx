@@ -57,14 +57,14 @@ export default function Footer() {
   const wordInView = useInView(wordRef, { once: true, amount: 0.4 });
   const toTop = () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   return (
-    <footer className="mt-24" style={{ borderTop: "1px solid #262626", background: "#0B0B0B" }}>
+    <footer className="mt-24" style={{ borderTop: "1px solid #2A3547", background: "#0D1420" }}>
       <div className="mx-auto max-w-7xl px-5 pt-16 pb-8">
         <div className="grid gap-10 md:grid-cols-6">
           <div className="md:col-span-1">
             <p className="font-display text-xl font-black">
-              Penny<span style={{ color: "#FF7138" }}> Perks</span>
+              Penny<span style={{ color: "#67D5E8" }}> Perks</span>
             </p>
-            <p className="mt-3 text-sm leading-relaxed" style={{ color: "#A3A09A" }}>
+            <p className="mt-3 text-sm leading-relaxed" style={{ color: "#8996A8" }}>
               Simple, affordable software for Indian restaurants and campuses.
             </p>
             <div className="mt-4 flex gap-3">
@@ -87,7 +87,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-4 text-sm">
-              <a href={`mailto:${COMPANY.emails.general}`} className="hover:text-[#FFB18A]">
+              <a href={`mailto:${COMPANY.emails.general}`} className="hover:text-[#A99AFB]">
                 {COMPANY.emails.general}
               </a>
             </p>
@@ -99,7 +99,7 @@ export default function Footer() {
               <ul className="mt-3 space-y-2 text-sm">
                 {col.links.map((l) => (
                   <li key={l.to}>
-                    <Link to={l.to} className="hover:text-[#FFB18A]" style={{ color: "#C9C6BF" }}>
+                    <Link to={l.to} className="hover:text-[#A99AFB]" style={{ color: "#C9C6BF" }}>
                       {l.label}
                     </Link>
                   </li>
@@ -109,9 +109,9 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center" style={{ borderTop: "1px solid #262626", paddingTop: 28 }}>
+        <div className="mt-14 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center" style={{ borderTop: "1px solid #2A3547", paddingTop: 28 }}>
           <div>
-            <p className="font-serif italic text-xl" style={{ color: "#FFB18A" }}>Running a restaurant or a campus?</p>
+            <p className="font-serif italic text-xl" style={{ color: "#A99AFB" }}>Running a restaurant or a campus?</p>
             <p className="font-display text-2xl font-black mt-1">Let&apos;s talk.</p>
           </div>
           <Link to="/contact" className="btn-primary">
@@ -121,8 +121,8 @@ export default function Footer() {
 
         <div className="overflow-hidden mt-10" ref={wordRef}>
           <motion.p
-            className="font-display font-black leading-none select-none gradient-word"
-            style={{ fontSize: "clamp(3rem, 11vw, 9rem)", letterSpacing: "-0.03em" }}
+            className="font-display font-black leading-none select-none"
+            style={{ fontSize: "clamp(3rem, 11vw, 9rem)", letterSpacing: "-0.03em", color: "#2E3D57" }}
             initial={reduced ? { y: 0, opacity: 1 } : { y: "55%", opacity: 0.4 }}
             animate={wordInView || reduced ? { y: 0, opacity: 1 } : { y: "55%", opacity: 0.4 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -147,7 +147,7 @@ export default function Footer() {
 
         <div
           className="mt-6 flex flex-col gap-2 border-t pt-6 text-xs md:flex-row md:items-center md:justify-between"
-          style={{ borderColor: "#262626", color: "#A3A09A" }}
+          style={{ borderColor: "#2A3547", color: "#8996A8" }}
         >
           <p>
             © {new Date().getFullYear()} Penny Perks. Udyam-registered MSME ({COMPANY.udyam}) · StartupTN{" "}

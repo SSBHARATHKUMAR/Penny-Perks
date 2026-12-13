@@ -24,7 +24,7 @@ export default function Services() {
           <motion.div
             aria-hidden="true"
             className="absolute bottom-8 left-3 top-8 w-[2px] rounded-full md:left-5"
-            style={{ background: "linear-gradient(180deg,#FF7138,#FFB18A)", transformOrigin: "top", boxShadow: "0 0 10px rgba(255,113,56,0.4)" }}
+            style={{ background: "linear-gradient(180deg,#67D5E8,#A99AFB)", transformOrigin: "top", boxShadow: "0 0 10px rgba(103,213,232,0.4)" }}
             initial={{ scaleY: reduced ? 1 : 0 }}
             animate={{ scaleY: listInView || reduced ? 1 : 0 }}
             transition={{ duration: reduced ? 0.01 : 1.6, ease: [0.22, 1, 0.36, 1] }}
@@ -33,10 +33,10 @@ export default function Services() {
             <Reveal key={s.no}>
               
               <div className="card group grid gap-4 p-7 md:grid-cols-[80px_1fr_auto] md:items-center md:p-9">
-                <span className="font-mono text-2xl transition-all duration-500 group-hover:translate-x-2 group-hover:text-[#FFB18A]" style={{ color: "#FF7138" }}>{s.no}</span>
+                <span className="font-mono text-2xl transition-all duration-500 group-hover:translate-x-2 group-hover:text-[#A99AFB]" style={{ color: "#67D5E8" }}>{s.no}</span>
                 <div>
                   <h2 className="font-display text-2xl md:text-3xl font-black">{s.title}</h2>
-                  <p className="mt-2 max-w-2xl leading-relaxed" style={{ color: "#A3A09A" }}>{s.text}</p>
+                  <p className="mt-2 max-w-2xl leading-relaxed" style={{ color: "#8996A8" }}>{s.text}</p>
                 </div>
                 <Link to="/contact" className="btn-ghost" aria-label={`Discuss ${s.title}`}>
                   Talk to us <ArrowRight size={15} aria-hidden />
@@ -48,7 +48,7 @@ export default function Services() {
         </div>
       </section>
       <section className="px-5 pb-10 text-center">
-        <p className="text-lg" style={{ color: "#A3A09A" }}>Have a workflow on paper or spreadsheets right now?</p>
+        <p className="text-lg" style={{ color: "#8996A8" }}>Have a workflow on paper or spreadsheets right now?</p>
         <Link to="/pricing" className="btn-primary mt-5">Request a quote <ArrowRight size={16} aria-hidden /></Link>
       </section>
     </>

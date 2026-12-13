@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #111216;
-  --color-card: #202127;
-  --color-line: #262626;
-  --color-cream: #f5f3ee;
-  --color-muted: #a3a09a;
-  --color-brand: #ff7138;
-  --color-brand-soft: #ffb18a;
+  --color-ink: #101827;
+  --color-card: #1B2635;
+  --color-line: #2A3547;
+  --color-cream: #eaf0f8;
+  --color-muted: #8996a8;
+  --color-brand: #67d5e8;
+  --color-brand-soft: #a99afb;
   --font-display: "Satoshi", "Clash Display", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
@@ -27,8 +27,8 @@ body {
 }
 
 ::selection {
-  background: #ff7138;
-  color: #111216;
+  background: #67d5e8;
+  color: #101827;
 }
 
 a {
@@ -36,7 +36,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid #ff7138;
+  outline: 2px solid #67d5e8;
   outline-offset: 2px;
 }
 
@@ -50,8 +50,8 @@ a {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(60rem 30rem at 70% -10%, rgba(255, 113, 56, 0.16), transparent 60%),
-    radial-gradient(40rem 24rem at 10% 10%, rgba(255, 113, 56, 0.07), transparent 60%);
+    radial-gradient(60rem 30rem at 70% -10%, rgba(103, 213, 232, 0.09), transparent 60%),
+    radial-gradient(40rem 24rem at 10% 10%, rgba(169, 154, 251, 0.05), transparent 60%);
 }
 
 /* ---------- Reveal on scroll (disabled with reduced motion) ---------- */
@@ -117,31 +117,31 @@ a {
   border-radius: 999px;
 }
 .btn-primary {
-  background: #ff7138;
+  background: #67d5e8;
   color: #ffffff;
-  border-color: #ff7138;
-  box-shadow: 0 4px 14px rgba(255, 113, 56, 0.28);
+  border-color: #67d5e8;
+  box-shadow: 0 4px 14px rgba(103, 213, 232, 0.28);
 }
 .btn-primary:hover {
-  background: #f4632a;
-  border-color: #f4632a;
+  background: #4fbcd8;
+  border-color: #4fbcd8;
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(255, 113, 56, 0.38);
+  box-shadow: 0 10px 24px rgba(103, 213, 232, 0.38);
 }
 .btn-ghost {
   background: transparent;
   color: var(--color-cream);
-  border-color: #3a3a3a;
+  border-color: #3D4A61;
 }
 .btn-ghost:hover {
-  border-color: #ff7138;
+  border-color: #67d5e8;
   background: rgba(255, 255, 255, 0.05);
   transform: translateY(-1px);
 }
 .btn-dark {
-  background: #111216;
-  color: #f7f6f2;
-  border-color: #111216;
+  background: #101827;
+  color: #eaf0f8;
+  border-color: #101827;
   box-shadow: 0 4px 14px rgba(17, 18, 22, 0.35);
 }
 .btn-dark:hover {
@@ -152,11 +152,11 @@ a {
 }
 .btn-secondary {
   background: #ffffff;
-  color: #17191e;
+  color: #101827;
   border-color: #d9d4c7;
 }
 .btn-secondary:hover {
-  border-color: #ff7138;
+  border-color: #67d5e8;
   transform: translateY(-1px);
   box-shadow: 0 8px 20px rgba(17, 18, 22, 0.1);
 }
@@ -176,7 +176,7 @@ a {
   gap: 0.45rem;
   background: none;
   border: none;
-  color: #ffb18a;
+  color: #a99afb;
   font-weight: 600;
   font-size: 0.95rem;
   line-height: 1.25;
@@ -192,13 +192,13 @@ a {
   bottom: 0;
   height: 1px;
   width: 100%;
-  background: #ff7138;
+  background: #67d5e8;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-text:hover {
-  color: #ff7138;
+  color: #67d5e8;
 }
 .btn-text:hover::after {
   transform: scaleX(1);
@@ -231,7 +231,7 @@ a {
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 .card:hover {
-  border-color: rgba(255, 113, 56, 0.55);
+  border-color: rgba(103, 213, 232, 0.55);
   transform: translateY(-2px);
 }
 
@@ -240,7 +240,7 @@ a {
   font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #ff7138;
+  color: #67d5e8;
 }
 
 .field-label {
@@ -265,7 +265,7 @@ a {
 .field-input:focus,
 .field-select:focus,
 .field-textarea:focus {
-  border-color: #ff7138;
+  border-color: #67d5e8;
   outline: none;
 }
 .field-error {
@@ -302,24 +302,24 @@ a {
   letter-spacing: 0.06em;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  border: 1px solid #3a3a3a;
+  border: 1px solid #3D4A61;
   color: var(--color-muted);
   text-transform: uppercase;
 }
 .badge-brand {
-  border-color: rgba(255, 113, 56, 0.6);
-  color: #ffb18a;
+  border-color: rgba(103, 213, 232, 0.6);
+  color: #a99afb;
 }
 
 .progress-track {
   height: 8px;
   border-radius: 999px;
-  background: #262626;
+  background: #2A3547;
   overflow: hidden;
 }
 .progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, #ff7138, #ffb18a);
+  background: linear-gradient(90deg, #67d5e8, #a99afb);
   border-radius: 999px;
 }
 
@@ -340,27 +340,13 @@ a {
 /* Loading skeleton shimmer */
 .skeleton {
   border-radius: 14px;
-  background: linear-gradient(100deg, #202127 40%, #222222 50%, #202127 60%);
+  background: linear-gradient(100deg, #1B2635 40%, #222222 50%, #1B2635 60%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.4s ease-in-out infinite;
 }
 @keyframes skeleton-shimmer {
   from { background-position: 120% 0; }
   to { background-position: -80% 0; }
-}
-
-/* Animated orange gradient text (footer wordmark) */
-.gradient-word {
-  background: linear-gradient(100deg, #2a2a2a 20%, #ff7138 45%, #ffb37a 55%, #2a2a2a 80%);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradient-slide 7s ease-in-out infinite alternate;
-}
-@keyframes gradient-slide {
-  from { background-position: 0% 0; }
-  to { background-position: 100% 0; }
 }
 
 /* Scroll indicator dot travelling down a pill track */
@@ -457,9 +443,9 @@ a {
 .field-input:focus,
 .field-select:focus,
 .field-textarea:focus {
-  border-color: #ff7138;
+  border-color: #67d5e8;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(255, 113, 56, 0.18), 0 0 18px rgba(255, 113, 56, 0.12);
+  box-shadow: 0 0 0 3px rgba(103, 213, 232, 0.18), 0 0 18px rgba(103, 213, 232, 0.12);
 }
 
 /* Link underline sweep */
@@ -473,7 +459,7 @@ a {
   bottom: -2px;
   height: 1px;
   width: 100%;
-  background: #ff7138;
+  background: #67d5e8;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -486,7 +472,7 @@ a {
 /* Reduced motion already kills most of the above via the global block;
    make sure continuous decorative loops also stop. */
 @media (prefers-reduced-motion: reduce) {
-  .gradient-word, .scroll-dot, .skeleton, .spotlight-animated::before, .marquee, .btn-spinner {
+  .scroll-dot, .skeleton, .spotlight-animated::before, .marquee, .btn-spinner {
     animation: none !important;
   }
 }
