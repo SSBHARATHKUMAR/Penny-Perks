@@ -60,11 +60,11 @@ export default function Navbar() {
         initial={reduced ? false : { y: -18, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
-        className="fixed inset-x-0 top-0 z-50 px-3 md:px-6"
+        className="fixed inset-x-0 top-0 z-50 px-2 sm:px-3 md:px-6"
         style={{ paddingTop: compact ? 8 : 14, transition: "padding 0.35s cubic-bezier(0.22,1,0.36,1)" }}
       >
         <div
-          className="mx-auto flex max-w-7xl items-center justify-between rounded-full px-3"
+          className="mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full px-2 sm:px-3"
           style={{
             background: compact ? "rgba(14,14,14,0.88)" : "rgba(14,14,14,0.66)",
             border: "1px solid rgba(255,255,255,0.09)",
@@ -81,8 +81,8 @@ export default function Navbar() {
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="inline-flex items-center gap-2.5 rounded-full px-4 font-semibold text-sm"
-              style={{ background: "#FF7138", color: "#14100c", height: 40 }}
+              className="inline-flex shrink-0 items-center gap-2 rounded-full font-semibold whitespace-nowrap"
+              style={{ background: "#FF7138", color: "#14100c", height: 40, paddingLeft: "clamp(0.55rem, 2.6vw, 1rem)", paddingRight: "clamp(0.55rem, 2.6vw, 1rem)", fontSize: "clamp(0.7rem, 3vw, 0.875rem)" }}
             >
               <span aria-hidden="true" className="relative block" style={{ width: 18, height: 12 }}>
                 <span style={{
@@ -97,7 +97,7 @@ export default function Navbar() {
               {open ? "CLOSE" : "MENU"}
             </button>
 
-          <Link to="/" className="font-display text-lg md:text-xl font-black tracking-tight" aria-label="Penny Perks home">
+          <Link to="/" className="font-display font-black tracking-tight whitespace-nowrap leading-none shrink-0" style={{ fontSize: "clamp(0.8rem, 4.2vw, 1.35rem)" }} aria-label="Penny Perks home">
             Penny<span style={{ color: "#FF7138" }}> Perks</span>
           </Link>
 
@@ -107,7 +107,7 @@ export default function Navbar() {
                 Dashboard
               </Link>
             )}
-            <Link to="/contact" className="btn-primary" style={{ padding: "0.55rem 1.1rem" }}>
+            <Link to="/contact" className="btn-primary shrink-0 whitespace-nowrap" style={{ padding: "0.55rem clamp(0.55rem, 2.6vw, 1.1rem)", fontSize: "clamp(0.68rem, 3vw, 1rem)" }}>
               BOOK A DEMO <ArrowRight size={15} aria-hidden />
             </Link>
           </div>

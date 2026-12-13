@@ -307,7 +307,7 @@ export default function Home() {
           <div ref={mockRef} className="hero-mock relative" style={{ perspective: 1200 }}>
             <div ref={mockScrollRef} style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
               <div style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
-                <div className="h-[540px]"><PosCinematicScene finalState /></div>
+                <div className="h-[430px] sm:h-[500px] lg:h-[540px]"><PosCinematicScene finalState /></div>
               </div>
             </div>
           </div>

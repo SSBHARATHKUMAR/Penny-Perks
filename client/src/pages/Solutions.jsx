@@ -36,7 +36,7 @@ export function RestaurantsPage() {
       </section>
       <section className="px-5 pb-20">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
-          <Reveal><div className="h-[540px]"><PosCinematicScene finalState /></div></Reveal>
+          <Reveal><div className="h-[430px] sm:h-[500px] lg:h-[540px]"><PosCinematicScene finalState /></div></Reveal>
           <Reveal>
             <h2 className="font-display text-3xl md:text-4xl font-black">Offline is not a feature. It&apos;s the point.</h2>
             <p className="mt-4 text-lg leading-relaxed" style={{ color: "#A3A09A" }}>

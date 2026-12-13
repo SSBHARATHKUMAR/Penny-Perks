@@ -228,7 +228,7 @@ export function PosPage() {
       />
       <section className="px-5 pb-20">
         <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-2">
-          <div ref={showcaseRef}><div className="h-[540px]"><PosCinematicScene finalState /></div></div>
+          <div ref={showcaseRef}><div className="h-[430px] sm:h-[500px] lg:h-[540px]"><PosCinematicScene finalState /></div></div>
           <Reveal>
             <div className="card p-8">
               <p className="eyebrow">Pricing</p>
