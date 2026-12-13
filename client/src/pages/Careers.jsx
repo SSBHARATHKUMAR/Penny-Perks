@@ -145,6 +145,21 @@ export default function Careers() {
         <div className="mx-auto max-w-3xl">
           <SectionHeading serifLead="apply now —" title="Application form" />
           <form onSubmit={submit} noValidate className="card space-y-4 p-6 md:p-8" aria-label="Internship application form">
+            <div>
+              <div className="flex items-center justify-between text-xs font-mono" style={{ color: "#A3A09A" }}>
+                <span>APPLICATION PROGRESS</span>
+                <span style={{ color: "#FFB18A" }}>{Math.round(([form.fullName, form.email, form.phone, form.college].filter((v) => v.trim()).length / 4) * 100)}%</span>
+              </div>
+              <div className="progress-track mt-2" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(([form.fullName, form.email, form.phone, form.college].filter((v) => v.trim()).length / 4) * 100)} aria-label="Application completion">
+                <div
+                  className="progress-bar"
+                  style={{
+                    width: `${([form.fullName, form.email, form.phone, form.college].filter((v) => v.trim()).length / 4) * 100}%`,
+                    transition: "width 0.45s cubic-bezier(0.22,1,0.36,1)",
+                  }}
+                />
+              </div>
+            </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Full name *" error={errors.fullName}>
                 <TextInput value={form.fullName} onChange={set("fullName")} placeholder="Your full name" autoComplete="name" required />

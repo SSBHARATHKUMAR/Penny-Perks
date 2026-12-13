@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
 import AnimatedPosStory from "../components/AnimatedPosStory";
+import PosScrollStory from "../components/PosScrollStory";
 import { usePrefersReducedMotion } from "../motion/primitives";
 
 function FaqItem({ q, a }) {
@@ -198,77 +199,6 @@ export function ProductsIndex() {
   );
 }
 
-const STEP_EXTRAS = [
-  "Installed on the outlet's own PC — billing keeps working even with no internet at all.",
-  "Waiters take orders from their phones; kitchen order tickets print automatically.",
-  "Swiggy and Zomato orders arrive in one screen, with GST-ready reports at day close.",
-];
-
-/** Sticky storytelling: the panel stays pinned (desktop) while steps scroll past. */
-function PosStickyStory() {
-  const [active, setActive] = useState(0);
-  const blockRefs = useRef([]);
-
-  useEffect(() => {
-    const blocks = blockRefs.current.filter(Boolean);
-    if (!blocks.length || typeof IntersectionObserver === "undefined") return undefined;
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(blocks.indexOf(e.target)); }),
-      { rootMargin: "-38% 0px -38% 0px", threshold: 0 }
-    );
-    blocks.forEach((b) => io.observe(b));
-    return () => io.disconnect();
-  }, []);
-
-  const step = POS.steps[active];
-  return (
-    <div className="grid gap-10 lg:grid-cols-2">
-      <div className="self-start lg:sticky lg:top-28">
-        <div className="card flex min-h-[320px] flex-col p-8">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={active}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <span className="font-mono text-6xl font-bold" style={{ color: "#FF7138" }}>0{active + 1}</span>
-              <h3 className="font-display text-3xl font-black mt-4">{step.title}</h3>
-              <p className="mt-3 leading-relaxed" style={{ color: "#A3A09A" }}>{step.text}</p>
-              <p className="mt-3 text-sm leading-relaxed">{STEP_EXTRAS[active]}</p>
-            </motion.div>
-          </AnimatePresence>
-          <div className="mt-auto flex gap-2 pt-8" aria-hidden="true">
-            {POS.steps.map((s, i) => (
-              <span key={s.title} className="h-1.5 flex-1 rounded-full transition-colors duration-500" style={{ background: i <= active ? "#FF7138" : "#262626" }} />
-            ))}
-          </div>
-        </div>
-        <p className="mt-3 text-xs" style={{ color: "#A3A09A" }}>Illustrative walkthrough of the real setup flow.</p>
-      </div>
-      <div>
-        {POS.steps.map((s, i) => (
-          <div
-            key={s.title}
-            ref={(el) => { blockRefs.current[i] = el; }}
-            className="flex min-h-[46vh] items-center py-6 lg:min-h-[72vh]"
-          >
-            <div
-              className="card w-full p-7 transition-colors duration-500"
-              style={{ borderColor: i === active ? "rgba(255,113,56,0.7)" : undefined }}
-            >
-              <span className="font-mono text-2xl" style={{ color: "#FF7138" }}>0{i + 1}</span>
-              <h3 className="font-display text-2xl font-bold mt-3">{s.title}</h3>
-              <p className="mt-2 leading-relaxed" style={{ color: "#A3A09A" }}>{s.text}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function PosPage() {
   const reduced = usePrefersReducedMotion();
   const showcaseRef = useRef(null);
@@ -331,12 +261,7 @@ export function PosPage() {
         </div>
       </section>
 
-      <section className="px-5 pb-20">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading serifLead="from install to first bill — scroll through it" title="How it works" />
-          <PosStickyStory />
-        </div>
-      </section>
+      <PosScrollStory />
 
       <section className="px-5 pb-20">
         <div className="mx-auto max-w-4xl">

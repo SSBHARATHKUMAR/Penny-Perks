@@ -1,4 +1,7 @@
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { Reveal, SectionHeading, Seo, PageHero } from "../components/ui";
+import { usePrefersReducedMotion } from "../motion/primitives";
 
 const BLOCKS = [
   {
@@ -16,6 +19,9 @@ const BLOCKS = [
 ];
 
 export default function Technology() {
+  const reduced = usePrefersReducedMotion();
+  const diagramRef = useRef(null);
+  const diagramInView = useInView(diagramRef, { once: true, amount: 0.4 });
   return (
     <>
       <Seo title="Technology and AI" description="Offline-first software that syncs to the cloud when it can, secured with industry-standard authentication — and our AI roadmap." />
@@ -69,12 +75,37 @@ export default function Technology() {
           <Reveal>
             <div className="card p-8">
               <h2 className="font-display text-2xl font-black">How a typical setup looks</h2>
-              <ol className="mt-5 grid gap-4 md:grid-cols-4 text-sm" style={{ color: "#A3A09A" }}>
-                <li><span className="font-mono block text-base" style={{ color: "#FF7138" }}>1 · Outlet PC</span>POS installed on your own computer; billing works fully offline.</li>
-                <li><span className="font-mono block text-base" style={{ color: "#FF7138" }}>2 · Counter & kitchen</span>Waiter phones send orders; KOTs print automatically.</li>
-                <li><span className="font-mono block text-base" style={{ color: "#FF7138" }}>3 · Secure sync</span>When internet is available, records sync to the cloud over HTTPS.</li>
-                <li><span className="font-mono block text-base" style={{ color: "#FF7138" }}>4 · Reports</span>GST-ready sales reports for the owner, backed up by our support team.</li>
-              </ol>
+              <div ref={diagramRef} className="relative mt-6">
+                {/* Flow line draws left → right through the architecture */}
+                <motion.div
+                  aria-hidden="true"
+                  className="absolute left-0 right-0 top-[15px] hidden h-[2px] rounded-full md:block"
+                  style={{ background: "linear-gradient(90deg,#FF7138,#FFB18A)", transformOrigin: "left", boxShadow: "0 0 10px rgba(255,113,56,0.4)" }}
+                  initial={{ scaleX: reduced ? 1 : 0 }}
+                  animate={{ scaleX: diagramInView || reduced ? 1 : 0 }}
+                  transition={{ duration: reduced ? 0.01 : 1.6, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <ol className="relative grid gap-6 text-sm md:grid-cols-4" style={{ color: "#A3A09A" }}>
+                  {[
+                    ["Outlet PC", "POS installed on your own computer; billing works fully offline."],
+                    ["Counter & kitchen", "Waiter phones send orders; KOTs print automatically."],
+                    ["Secure sync", "When internet is available, records sync to the cloud over HTTPS."],
+                    ["Reports", "GST-ready sales reports for the owner, backed up by our support team."],
+                  ].map(([t, d], i) => (
+                    <li key={t}>
+                      <span
+                        aria-hidden="true"
+                        className="relative z-10 mb-4 flex h-[30px] w-[30px] items-center justify-center rounded-full font-mono text-sm font-bold"
+                        style={{ background: "#111216", border: "2px solid #FF7138", color: "#FFB18A" }}
+                      >
+                        {i + 1}
+                      </span>
+                      <span className="font-display block text-base font-bold" style={{ color: "#F5F3EE" }}>{t}</span>
+                      <span className="mt-1 block leading-relaxed">{d}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
           </Reveal>
         </div>

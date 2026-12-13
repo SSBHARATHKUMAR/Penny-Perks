@@ -239,6 +239,13 @@ export default function Home() {
           scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.7 },
         });
       }
+      if (headRef.current) {
+        // Hero copy gracefully recedes as the story takes over.
+        gsap.to(headRef.current, {
+          opacity: 0.3, ease: "none",
+          scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.7 },
+        });
+      }
     });
     return () => ctx.revert();
   }, [reduced]);
