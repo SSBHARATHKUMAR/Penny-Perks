@@ -97,11 +97,11 @@ export function StatCounter({ value, suffix = "", label, footnote, tone = "dark"
 export function PageHero({ eyebrow, title, lead, serifLead }) {
   return (
     <section className="spotlight px-5 pt-36 pb-16 md:pt-44">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         {serifLead && (
           <p className="font-serif italic text-2xl md:text-3xl" style={{ color: "#FFB18A" }}>{serifLead}</p>
         )}
-        <h1 className="font-display font-black leading-[0.95] tracking-tight text-5xl md:text-7xl mt-2">
+        <h1 className="font-display font-black leading-[0.95] tracking-tight mt-2" style={{ fontSize: "clamp(2.6rem, 6vw, 4.6rem)" }}>
           <SplitWords text={title} />
         </h1>
         {eyebrow && <p className="eyebrow mt-5">{eyebrow}</p>}
@@ -117,7 +117,7 @@ export function SectionHeading({ eyebrow, title, serifLead }) {
   return (
     <div className="mb-10">
       {serifLead && <p className="font-serif italic text-xl md:text-2xl" style={{ color: "#FFB18A" }}>{serifLead}</p>}
-      <h2 className="font-display font-black tracking-tight text-3xl md:text-5xl mt-1">{title}</h2>
+      <h2 className="font-display font-black tracking-tight mt-1" style={{ fontSize: "clamp(1.9rem, 4vw, 3.2rem)", lineHeight: 1.05 }}>{title}</h2>
       {eyebrow && <p className="eyebrow mt-3">{eyebrow}</p>}
     </div>
   );

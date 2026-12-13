@@ -163,6 +163,9 @@ export function ProductsIndex() {
               <h2 className="font-display text-3xl font-black mt-4">{POS.name}</h2>
               <p className="mt-2 text-lg" style={{ color: "#A3A09A" }}>{POS.tagline}</p>
               <p className="mt-4 font-mono text-sm" style={{ color: "#FFB18A" }}>{POS.keywords}</p>
+              <div className="mt-6 h-[240px]">
+                <PosCinematicScene compact finalState />
+              </div>
               <span className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#FFB18A" }}>
                 See it in action <ArrowRight size={16} aria-hidden />
               </span>
@@ -173,6 +176,21 @@ export function ProductsIndex() {
               <span className="badge">{LMS.badge}</span>
               <h2 className="font-display text-3xl font-black mt-4">{LMS.name}</h2>
               <p className="mt-2 text-lg" style={{ color: "#A3A09A" }}>{LMS.tagline}</p>
+              <div className="mt-6" aria-hidden="true">
+                {[
+                  ["#8a4b1f", "#c96a2b", "#3d5a80", "#6b705c", "#9c6644", "#54442f"],
+                  ["#3d5a80", "#9c6644", "#b08968", "#6b705c", "#c96a2b", "#7f5539"],
+                ].map((row, si) => (
+                  <div key={si} className={si === 0 ? "" : "mt-5"}>
+                    <div className="flex items-end gap-1.5 px-1">
+                      {row.map((c, bi) => (
+                        <span key={bi} className="book-spine block rounded-t-sm" style={{ background: c, width: 26 + ((bi * 7 + si * 3) % 3) * 6, height: 84 + ((bi * 11) % 4) * 8 }} />
+                      ))}
+                    </div>
+                    <div style={{ height: 8, background: "#54442f", borderRadius: 3, marginTop: 2 }} />
+                  </div>
+                ))}
+              </div>
               <span className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#FFB18A" }}>
                 Join early access <ArrowRight size={16} aria-hidden />
               </span>

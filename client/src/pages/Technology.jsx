@@ -106,6 +106,11 @@ export default function Technology() {
                   ))}
                 </ol>
               </div>
+              <div className="mt-8 flex flex-wrap gap-2" aria-label="Technology stack">
+                {["React + Vite", "Node + Express", "MongoDB + Mongoose", "JWT authentication", "Offline-first sync", "HTTPS in transit"].map((t) => (
+                  <span key={t} className="badge" style={{ fontSize: "0.78rem", padding: "0.45rem 0.85rem", textTransform: "none", letterSpacing: "0.02em" }}>{t}</span>
+                ))}
+              </div>
             </div>
           </Reveal>
         </div>

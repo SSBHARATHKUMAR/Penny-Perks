@@ -50,8 +50,8 @@ a {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(60rem 30rem at 70% -10%, rgba(255, 106, 26, 0.16), transparent 60%),
-    radial-gradient(40rem 24rem at 10% 10%, rgba(255, 106, 26, 0.07), transparent 60%);
+    radial-gradient(60rem 30rem at 70% -10%, rgba(255, 113, 56, 0.16), transparent 60%),
+    radial-gradient(40rem 24rem at 10% 10%, rgba(255, 113, 56, 0.07), transparent 60%);
 }
 
 /* ---------- Reveal on scroll (disabled with reduced motion) ---------- */
@@ -231,8 +231,8 @@ a {
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 .card:hover {
-  border-color: rgba(255, 106, 26, 0.7);
-  transform: translateY(-4px);
+  border-color: rgba(255, 113, 56, 0.55);
+  transform: translateY(-2px);
 }
 
 .eyebrow {
@@ -307,7 +307,7 @@ a {
   text-transform: uppercase;
 }
 .badge-brand {
-  border-color: rgba(255, 106, 26, 0.6);
+  border-color: rgba(255, 113, 56, 0.6);
   color: #ffb18a;
 }
 
@@ -459,7 +459,7 @@ a {
 .field-textarea:focus {
   border-color: #ff7138;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(255, 106, 26, 0.18), 0 0 18px rgba(255, 106, 26, 0.12);
+  box-shadow: 0 0 0 3px rgba(255, 113, 56, 0.18), 0 0 18px rgba(255, 113, 56, 0.12);
 }
 
 /* Link underline sweep */

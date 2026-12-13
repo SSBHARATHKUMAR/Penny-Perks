@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAuth } from "../context/AuthContext";
 import { usePrefersReducedMotion } from "../motion/primitives";
@@ -19,6 +19,40 @@ const LINKS = [
   { to: "/news", label: "Newsroom" },
   { to: "/blog", label: "Blog" },
   { to: "/contact", label: "Contact" },
+];
+
+const DESKTOP_NAV = [
+  {
+    label: "Products",
+    to: "/products",
+    children: [
+      { to: "/products/pos", label: "Penny Perks POS", desc: "Fast, offline-first billing — live in 5 outlets" },
+      { to: "/products/lms", label: "Penny Perks LMS", desc: "Library system for campuses — coming 2027" },
+      { to: "/products", label: "All products", desc: "Including what's next" },
+    ],
+  },
+  {
+    label: "Solutions",
+    to: "/solutions/restaurants",
+    children: [
+      { to: "/solutions/restaurants", label: "Restaurants", desc: "Counter to kitchen to delivery apps" },
+      { to: "/solutions/education", label: "Education", desc: "Campus software, starting with libraries" },
+    ],
+  },
+  { label: "Services", to: "/services" },
+  { label: "Customers", to: "/customers" },
+  {
+    label: "Company",
+    to: "/about",
+    children: [
+      { to: "/about", label: "About", desc: "Our story, mission and values" },
+      { to: "/team", label: "Team", desc: "The engineers behind the products" },
+      { to: "/careers", label: "Careers", desc: "Internships and open roles" },
+      { to: "/news", label: "Newsroom", desc: "Company announcements" },
+      { to: "/blog", label: "Blog", desc: "Notes from the team" },
+      { to: "/trust", label: "Trust & security", desc: "How we protect your data" },
+    ],
+  },
 ];
 
 const menuList = {
@@ -81,7 +115,7 @@ export default function Navbar() {
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full font-semibold whitespace-nowrap"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full font-semibold whitespace-nowrap lg:hidden"
               style={{ background: "#FF7138", color: "#FFFFFF", height: 40, paddingLeft: "clamp(0.55rem, 2.6vw, 1rem)", paddingRight: "clamp(0.55rem, 2.6vw, 1rem)", fontSize: "clamp(0.7rem, 3vw, 0.875rem)" }}
             >
               <span aria-hidden="true" className="relative block" style={{ width: 18, height: 12 }}>
@@ -100,6 +134,39 @@ export default function Navbar() {
           <Link to="/" className="font-display font-black tracking-tight whitespace-nowrap leading-none shrink-0" style={{ fontSize: "clamp(0.8rem, 4.2vw, 1.35rem)" }} aria-label="Penny Perks home">
             Penny<span style={{ color: "#FF7138" }}> Perks</span>
           </Link>
+
+          {/* Desktop inline navigation with dropdowns (mobile uses the MENU overlay) */}
+          <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex" aria-label="Primary desktop">
+            {DESKTOP_NAV.map((item) => (
+              <div key={item.label} className="group relative">
+                <NavLink
+                  to={item.to}
+                  aria-haspopup={item.children ? "true" : undefined}
+                  className={({ isActive }) =>
+                    `inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-200 hover:text-white ${isActive ? "bg-white/10 text-white" : ""}`
+                  }
+                  style={{ color: "#C9C6BF" }}
+                >
+                  {item.label}
+                  {item.children && (
+                    <ChevronDown size={14} aria-hidden className="transition-transform duration-300 group-hover:rotate-180" />
+                  )}
+                </NavLink>
+                {item.children && (
+                  <div className="invisible absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 translate-y-1 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                    <div className="rounded-2xl border border-white/10 p-2 shadow-2xl" style={{ background: "rgba(23,25,30,0.97)", backdropFilter: "blur(16px)" }}>
+                      {item.children.map((c) => (
+                        <Link key={c.to} to={c.to} className="block rounded-xl px-3 py-2.5 transition-colors hover:bg-white/5">
+                          <span className="block text-sm font-semibold text-white">{c.label}</span>
+                          {c.desc && <span className="mt-0.5 block text-xs" style={{ color: "#777982" }}>{c.desc}</span>}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </nav>
 
           <div className="flex items-center gap-2">
             {dashboardLink && (

@@ -19,7 +19,7 @@ export default function Services() {
         lead="Alongside our products, we design and build custom software for institutions and businesses."
       />
       <section className="px-5 pb-16">
-        <div ref={listRef} className="relative mx-auto max-w-6xl space-y-5 pl-8 md:pl-14">
+        <div ref={listRef} className="relative mx-auto max-w-7xl space-y-5 pl-8 md:pl-14">
           {/* Connecting line draws through the service sequence */}
           <motion.div
             aria-hidden="true"

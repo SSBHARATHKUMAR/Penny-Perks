@@ -127,6 +127,7 @@ export default function Careers() {
                     <p className="mt-1 text-sm font-mono" style={{ color: "#FFB18A" }}>{[j.department, j.location].filter(Boolean).join(" · ")}</p>
                     {j.description && <p className="mt-3 text-sm leading-relaxed" style={{ color: "#A3A09A" }}>{j.description}</p>}
                     {j.requirements && <p className="mt-2 text-sm leading-relaxed" style={{ color: "#A3A09A" }}>You&apos;ll need: {j.requirements}</p>}
+                    <a href="#apply" className="btn-text mt-4">Apply for this role <span aria-hidden="true">→</span></a>
                   </div>
                 </Reveal>
               ))}
@@ -141,7 +142,7 @@ export default function Careers() {
         </div>
       </section>
 
-      <section className="px-5 pb-10">
+      <section id="apply" className="scroll-mt-28 px-5 pb-10">
         <div className="mx-auto max-w-3xl">
           <SectionHeading serifLead="apply now —" title="Application form" />
           <form onSubmit={submit} noValidate className="card space-y-4 p-6 md:p-8" aria-label="Internship application form">

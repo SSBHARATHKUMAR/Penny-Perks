@@ -20,10 +20,10 @@ export default function About() {
       />
 
       <section className="px-5 pb-16">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-7xl">
           <SectionHeading title="Our story" />
           <Reveal>
-            <div className="space-y-5 text-lg leading-relaxed" style={{ color: "#C9C6BF" }}>
+            <div className="max-w-3xl space-y-5 text-lg leading-relaxed" style={{ color: "#C9C6BF" }}>
               <p>
                 Penny Perks started with a simple observation: the small restaurants, schools and
                 institutions around us were running on paper, spreadsheets, or software built for
