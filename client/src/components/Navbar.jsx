@@ -82,7 +82,7 @@ export default function Navbar() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               className="inline-flex shrink-0 items-center gap-2 rounded-full font-semibold whitespace-nowrap"
-              style={{ background: "#FF7138", color: "#14100c", height: 40, paddingLeft: "clamp(0.55rem, 2.6vw, 1rem)", paddingRight: "clamp(0.55rem, 2.6vw, 1rem)", fontSize: "clamp(0.7rem, 3vw, 0.875rem)" }}
+              style={{ background: "#FF7138", color: "#FFFFFF", height: 40, paddingLeft: "clamp(0.55rem, 2.6vw, 1rem)", paddingRight: "clamp(0.55rem, 2.6vw, 1rem)", fontSize: "clamp(0.7rem, 3vw, 0.875rem)" }}
             >
               <span aria-hidden="true" className="relative block" style={{ width: 18, height: 12 }}>
                 <span style={{
@@ -103,11 +103,11 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2">
             {dashboardLink && (
-              <Link to={dashboardLink} className="hidden sm:inline-flex btn-ghost" style={{ padding: "0.5rem 1rem" }}>
+              <Link to={dashboardLink} className="hidden sm:inline-flex btn-ghost btn-pill" style={{ padding: "0.5rem 1rem" }}>
                 Dashboard
               </Link>
             )}
-            <Link to="/contact" className="btn-primary shrink-0 whitespace-nowrap" style={{ padding: "0.55rem clamp(0.55rem, 2.6vw, 1.1rem)", fontSize: "clamp(0.68rem, 3vw, 1rem)" }}>
+            <Link to="/contact" className="btn-primary btn-pill shrink-0 whitespace-nowrap" style={{ padding: "0.55rem clamp(0.55rem, 2.6vw, 1.1rem)", fontSize: "clamp(0.68rem, 3vw, 1rem)" }}>
               BOOK A DEMO <ArrowRight size={15} aria-hidden />
             </Link>
           </div>

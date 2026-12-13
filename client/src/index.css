@@ -83,46 +83,145 @@ a {
 }
 
 /* ---------- Shared components ---------- */
-.btn-primary {
+/* Button system — one shared base, four variants (primary / ghost / dark /
+   secondary), plus an optional pill shape for inside pill containers. */
+.btn-primary,
+.btn-ghost,
+.btn-dark,
+.btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: #ff7138;
-  color: #14100c;
   font-weight: 600;
-  border-radius: 999px;
-  padding: 0.85rem 1.6rem;
-  border: 1px solid #ff7138;
-  transition: transform 0.2s ease, background 0.2s ease;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  border-radius: 12px;
+  padding: 0.8rem 1.5rem;
+  min-height: 44px;
+  border: 1px solid transparent;
   cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.22s ease;
+}
+.btn-primary.btn-pill,
+.btn-ghost.btn-pill,
+.btn-dark.btn-pill,
+.btn-secondary.btn-pill {
+  border-radius: 999px;
+}
+.btn-primary {
+  background: #ff7138;
+  color: #ffffff;
+  border-color: #ff7138;
+  box-shadow: 0 4px 14px rgba(255, 113, 56, 0.28);
 }
 .btn-primary:hover {
-  background: #ffb18a;
-  transform: translateY(-2px);
-}
-.btn-primary:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
+  background: #f4632a;
+  border-color: #f4632a;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(255, 113, 56, 0.38);
 }
 .btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
   background: transparent;
   color: var(--color-cream);
-  font-weight: 600;
-  border-radius: 999px;
-  padding: 0.85rem 1.6rem;
-  border: 1px solid #3a3a3a;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-  cursor: pointer;
+  border-color: #3a3a3a;
 }
 .btn-ghost:hover {
   border-color: #ff7138;
-  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-1px);
+}
+.btn-dark {
+  background: #111216;
+  color: #f7f6f2;
+  border-color: #111216;
+  box-shadow: 0 4px 14px rgba(17, 18, 22, 0.35);
+}
+.btn-dark:hover {
+  background: #23262e;
+  border-color: #23262e;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(17, 18, 22, 0.4);
+}
+.btn-secondary {
+  background: #ffffff;
+  color: #17191e;
+  border-color: #d9d4c7;
+}
+.btn-secondary:hover {
+  border-color: #ff7138;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(17, 18, 22, 0.1);
+}
+.btn-primary:disabled,
+.btn-ghost:disabled,
+.btn-dark:disabled,
+.btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+/* Tertiary text button with animated underline */
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: none;
+  color: #ffb18a;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  padding: 0.2rem 0;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.22s ease;
+}
+.btn-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: #ff7138;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-text:hover {
+  color: #ff7138;
+}
+.btn-text:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.btn-text svg {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-text:hover svg {
+  transform: translateX(3px);
+}
+/* Loading spinner (paired with busy label text) */
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(127, 127, 127, 0.35);
+  border-top-color: currentColor;
+  animation: btn-spin 0.7s linear infinite;
+}
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
 }
 
 .card {
@@ -295,17 +394,23 @@ a {
 
 /* Button refinement: highlight sweep, arrow nudge, pressed state */
 .btn-primary,
-.btn-ghost {
+.btn-ghost,
+.btn-dark,
+.btn-secondary {
   position: relative;
   overflow: hidden;
 }
-/* Absolutely-positioned ghost buttons (e.g. intro Skip) keep their placement */
+/* Absolutely-positioned buttons (e.g. intro Skip) keep their placement */
 .btn-ghost.absolute,
-.btn-primary.absolute {
+.btn-primary.absolute,
+.btn-dark.absolute,
+.btn-secondary.absolute {
   position: absolute;
 }
 .btn-primary::after,
-.btn-ghost::after {
+.btn-ghost::after,
+.btn-dark::after,
+.btn-secondary::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -315,20 +420,28 @@ a {
   pointer-events: none;
 }
 .btn-primary:hover::after,
-.btn-ghost:hover::after {
+.btn-ghost:hover::after,
+.btn-dark:hover::after,
+.btn-secondary:hover::after {
   transform: translateX(120%);
 }
 .btn-primary svg,
-.btn-ghost svg {
+.btn-ghost svg,
+.btn-dark svg,
+.btn-secondary svg {
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-primary:hover svg,
-.btn-ghost:hover svg {
+.btn-ghost:hover svg,
+.btn-dark:hover svg,
+.btn-secondary:hover svg {
   transform: translateX(3px);
 }
 .btn-primary:active,
-.btn-ghost:active {
-  transform: translateY(1px) scale(0.99);
+.btn-ghost:active,
+.btn-dark:active,
+.btn-secondary:active {
+  transform: translateY(1px);
 }
 
 /* Work carousel: hide scrollbar, snap */
@@ -373,7 +486,7 @@ a {
 /* Reduced motion already kills most of the above via the global block;
    make sure continuous decorative loops also stop. */
 @media (prefers-reduced-motion: reduce) {
-  .gradient-word, .scroll-dot, .skeleton, .spotlight-animated::before, .marquee {
+  .gradient-word, .scroll-dot, .skeleton, .spotlight-animated::before, .marquee, .btn-spinner {
     animation: none !important;
   }
 }

@@ -155,6 +155,7 @@ export default function DemoForm({ variant = "demo", fixedProjectType }) {
       </Field>
       <FormStatus error={errors.form || apiError} />
       <button type="submit" className="btn-primary w-full sm:w-auto" disabled={status === "sending"}>
+        {status === "sending" && <span className="btn-spinner" aria-hidden="true" />}
         {status === "sending" ? "Sending…" : variant === "lms" ? "Join the early access list" : "Book a free demo"}
       </button>
     </form>

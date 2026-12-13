@@ -118,7 +118,7 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
                   </li>
                 </ul>
                 <div className="relative mt-3 h-6">
-                  <span className="pcs-phone-cta absolute inset-0 inline-flex items-center justify-center rounded-full text-[0.62rem] font-bold whitespace-nowrap" style={{ background: "#FF7138", color: "#14100c", opacity: finalState ? 0 : undefined }}>Send order</span>
+                  <span className="pcs-phone-cta absolute inset-0 inline-flex items-center justify-center rounded-full text-[0.62rem] font-bold whitespace-nowrap" style={{ background: "#FF7138", color: "#FFFFFF", opacity: finalState ? 0 : undefined }}>Send order</span>
                   <span className="pcs-phone-sent absolute inset-0 inline-flex items-center justify-center gap-1 rounded-full text-[0.62rem] font-bold whitespace-nowrap" style={{ background: "rgba(255,113,56,0.18)", color: "#FFB18A", border: "1px solid rgba(255,113,56,0.5)", ...statusStyle(true) }}>
                     <Check size={12} strokeWidth={3} aria-hidden /> Order sent
                   </span>

@@ -233,6 +233,7 @@ export default function Careers() {
             </Field>
             <FormStatus error={apiError} success={successMsg} />
             <button type="submit" className="btn-primary w-full sm:w-auto" disabled={status === "sending"}>
+              {status === "sending" && <span className="btn-spinner" aria-hidden="true" />}
               {status === "sending" ? "Submitting…" : "Submit application"}
             </button>
           </form>

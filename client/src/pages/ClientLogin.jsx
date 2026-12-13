@@ -62,6 +62,7 @@ export default function ClientLogin() {
           </Field>
           <FormStatus error={error} />
           <button type="submit" className="btn-primary w-full" disabled={busy}>
+            {busy && <span className="btn-spinner" aria-hidden="true" />}
             {busy ? "Signing in…" : "Sign in"}
           </button>
           <div className="flex items-center justify-between text-sm" style={{ color: "#A3A09A" }}>

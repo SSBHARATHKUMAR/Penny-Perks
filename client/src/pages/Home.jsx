@@ -456,7 +456,7 @@ export default function Home() {
           <WorkCarousel />
           <p className="mt-6 text-sm" style={{ color: "#A3A09A" }}>
             Restaurant owner stories and logos are published with written permission —{" "}
-            <Link to="/customers" className="font-semibold link-sweep hover:text-[#FFB18A]">see our customer work</Link>.
+            <Link to="/customers" className="btn-text">see our customer work</Link>.
           </p>
         </div>
       </section>
@@ -477,7 +477,7 @@ export default function Home() {
               <Reveal key={s.no}><ServiceRow s={s} index={i} /></Reveal>
             ))}
           </div>
-          <Link to="/services" className="mt-6 inline-flex items-center gap-2 font-semibold hover:text-[#FF7138]" style={{ color: "#17191E" }}>
+          <Link to="/services" className="btn-secondary mt-6">
             All services <ArrowRight size={16} aria-hidden />
           </Link>
         </div>
@@ -499,8 +499,8 @@ export default function Home() {
           <span className="mt-8 inline-block">
             <Link
               to="/contact"
-              className="btn-primary"
-              style={{ fontSize: "1.05rem", padding: "1rem 2rem", background: "#111216", borderColor: "#111216", color: "#F7F6F2" }}
+              className="btn-dark"
+              style={{ fontSize: "1.05rem", padding: "1rem 2rem" }}
             >
               Book a free demo <ArrowRight size={18} aria-hidden />
             </Link>

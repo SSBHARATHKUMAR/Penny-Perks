@@ -681,7 +681,7 @@ export default function AdminDashboard() {
           {/* Mobile tab bar */}
           <nav className="lg:hidden flex gap-2 overflow-x-auto pb-4" aria-label="Admin sections">
             {TABS.map(({ id, label }) => (
-              <button key={id} onClick={() => switchTab(id)} className="btn-ghost shrink-0" style={tab === id ? { background: "#FF7138", color: "#14100c", borderColor: "#FF7138", padding: "0.45rem 0.9rem" } : { padding: "0.45rem 0.9rem" }}>
+              <button key={id} onClick={() => switchTab(id)} className="btn-ghost shrink-0" style={tab === id ? { background: "#FF7138", color: "#FFFFFF", borderColor: "#FF7138", padding: "0.45rem 0.9rem" } : { padding: "0.45rem 0.9rem" }}>
                 {label}
               </button>
             ))}

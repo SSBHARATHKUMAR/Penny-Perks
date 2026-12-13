@@ -75,6 +75,7 @@ export default function SetPassword() {
             </Field>
             <FormStatus error={error} />
             <button type="submit" className="btn-primary w-full" disabled={busy}>
+              {busy && <span className="btn-spinner" aria-hidden="true" />}
               {busy ? "Setting password…" : "Set password"}
             </button>
             <p className="text-center text-sm" style={{ color: "#A3A09A" }}>
