@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { PageHero, Reveal, Seo } from "../components/ui";
+import { Tilt } from "../motion/primitives";
 import { SERVICES } from "../lib/content";
 
 export default function Services() {
@@ -16,8 +17,9 @@ export default function Services() {
         <div className="mx-auto max-w-6xl space-y-5">
           {SERVICES.map((s) => (
             <Reveal key={s.no}>
-              <div className="card grid gap-4 p-7 md:grid-cols-[80px_1fr_auto] md:items-center md:p-9">
-                <span className="font-mono text-2xl" style={{ color: "#FF6A1A" }}>{s.no}</span>
+              <Tilt>
+              <div className="card group grid gap-4 p-7 md:grid-cols-[80px_1fr_auto] md:items-center md:p-9" data-cursor="OPEN">
+                <span className="font-mono text-2xl transition-all duration-500 group-hover:translate-x-2 group-hover:text-[#FF8A4A]" style={{ color: "#FF6A1A" }}>{s.no}</span>
                 <div>
                   <h2 className="font-display text-2xl md:text-3xl font-black">{s.title}</h2>
                   <p className="mt-2 max-w-2xl leading-relaxed" style={{ color: "#A3A09A" }}>{s.text}</p>
@@ -26,6 +28,7 @@ export default function Services() {
                   Talk to us <ArrowRight size={15} aria-hidden />
                 </Link>
               </div>
+              </Tilt>
             </Reveal>
           ))}
         </div>

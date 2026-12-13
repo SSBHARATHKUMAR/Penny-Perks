@@ -1,7 +1,149 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Lock } from "lucide-react";
 import DemoForm from "../components/DemoForm";
-import { PageHero, PosMockup, Reveal, SectionHeading, Seo } from "../components/ui";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
+import PosShowcase from "../components/PosShowcase";
+import { usePrefersReducedMotion } from "../motion/primitives";
+
+function FaqItem({ q, a }) {
+  const [open, setOpen] = useState(false);
+  const reduced = usePrefersReducedMotion();
+  return (
+    <div className="card overflow-hidden">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="flex w-full items-center justify-between gap-4 p-5 text-left"
+      >
+        <span className="font-display font-bold">{q}</span>
+        <ChevronDown size={18} aria-hidden style={{ color: "#FF6A1A", flexShrink: 0, transition: "transform 0.35s cubic-bezier(0.22,1,0.36,1)", transform: open ? "rotate(180deg)" : "none" }} />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: reduced ? 0.01 : 0.4, ease: [0.22, 1, 0.36, 1] }}
+            style={{ overflow: "hidden" }}
+          >
+            <p className="px-5 pb-5 leading-relaxed" style={{ color: "#A3A09A" }}>{a}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/** Illustrative LMS preview: books slide into shelves, search types itself. */
+function LmsPreview() {
+  const reduced = usePrefersReducedMotion();
+  const [issued, setIssued] = useState(false);
+  const phrase = "books on thermodynamics for 2nd year";
+  const [typed, setTyped] = useState(reduced ? phrase : "");
+  useEffect(() => {
+    if (reduced) return;
+    let i = 0;
+    let timeout;
+    const type = () => {
+      i += 1;
+      setTyped(phrase.slice(0, i));
+      if (i < phrase.length) timeout = setTimeout(type, 55);
+      else timeout = setTimeout(() => { i = 0; setTyped(""); type(); }, 3400);
+    };
+    timeout = setTimeout(type, 500);
+    return () => clearTimeout(timeout);
+  }, [reduced]);
+
+  const shelves = [
+    ["#8a4b1f", "#c96a2b", "#3d5a80", "#6b705c", "#9c6644", "#54442f"],
+    ["#3d5a80", "#9c6644", "#b08968", "#6b705c", "#c96a2b", "#7f5539"],
+  ];
+  return (
+    <div className="card p-6 md:p-8" data-cursor="VIEW">
+      <p className="eyebrow">Illustrative preview</p>
+      <div className="mt-4 rounded-xl px-4 py-3 font-mono text-sm" style={{ background: "#101010", border: "1px solid #2c2c2c" }} aria-label={`Smart search example: ${phrase}`}>
+        <span style={{ color: "#FF8A4A" }}>⌕</span> {typed}
+        <span aria-hidden="true" style={{ color: "#FF6A1A" }}>|</span>
+      </div>
+      <p className="mt-2 text-xs" style={{ color: "#A3A09A" }}>Natural-language smart search is in development for Penny Perks LMS (Coming 2027).</p>
+      <AnimatePresence>
+        {typed === phrase && (
+          <motion.ul
+            className="mt-4 space-y-2"
+            initial="hidden"
+            animate="show"
+            exit={{ opacity: 0, height: 0 }}
+            variants={{ show: { transition: { staggerChildren: 0.12 } } }}
+            aria-label="Illustrative search results"
+          >
+            {["Thermodynamics — Cengel & Boles", "Engineering Thermodynamics — R.K. Rajput", "Fundamentals of Thermodynamics — Moran & Shapiro"].map((t) => (
+              <motion.li
+                key={t}
+                variants={{ hidden: { opacity: 0, y: 14, scale: 0.98 }, show: { opacity: 1, y: 0, scale: 1 } }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="rounded-xl px-4 py-3 text-sm flex items-center justify-between gap-3"
+                style={{ background: "#171717", border: "1px solid #262626" }}
+              >
+                <span><strong>{t}</strong><span className="block text-xs" style={{ color: "#A3A09A" }}>Available · Library shelf 4</span></span>
+                <span className="badge badge-brand shrink-0">Found</span>
+              </motion.li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <button type="button" className="btn-ghost" style={{ padding: "0.55rem 1.1rem" }} onClick={() => setIssued((v) => !v)} aria-pressed={issued}>
+          {issued ? "Return book" : "Issue a book"}
+        </button>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={issued ? "issued" : "available"}
+            role="status"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="badge badge-brand"
+            style={{ fontSize: "0.8rem", padding: "0.4rem 0.8rem" }}
+          >
+            {issued ? "Issued · due in 14 days" : "Available on shelf"}
+          </motion.span>
+        </AnimatePresence>
+      </div>
+      {shelves.map((row, si) => (
+        <div key={si} className="mt-6">
+          <div className="flex items-end gap-1.5 px-2">
+            {row.map((c, bi) => (
+              <motion.div
+                key={bi}
+                initial={reduced ? false : { y: -18, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ delay: bi * 0.08 + si * 0.12, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="book-spine rounded-t-sm"
+                style={{ background: c, width: 26 + ((bi * 7 + si * 3) % 3) * 6, height: 84 + ((bi * 11) % 4) * 8 }}
+                aria-hidden="true"
+              />
+            ))}
+          </div>
+          <div style={{ height: 8, background: "#54442f", borderRadius: 3, marginTop: 2 }} aria-hidden="true" />
+        </div>
+      ))}
+      <p className="mt-5 text-sm" style={{ color: "#A3A09A" }}>
+        Cataloguing, issue &amp; return with fines, student/staff logins and librarian reports — arriving 2027.
+      </p>
+    </div>
+  );
+}
 import { FUTURE_PRODUCTS, LMS, POS } from "../lib/content";
 
 export function ProductsIndex() {
@@ -57,6 +199,32 @@ export function ProductsIndex() {
 }
 
 export function PosPage() {
+  const reduced = usePrefersReducedMotion();
+  const showcaseRef = useRef(null);
+  useEffect(() => {
+    if (reduced) return;
+    const ctx = gsap.context(() => {
+      if (showcaseRef.current) {
+        gsap.fromTo(
+          showcaseRef.current,
+          { clipPath: "inset(0 0 100% 0)", y: 48 },
+          {
+            clipPath: "inset(0 0 0% 0)", y: 0, duration: 1.1, ease: "power3.out",
+            scrollTrigger: { trigger: showcaseRef.current, start: "top 82%", once: true },
+          }
+        );
+      }
+      gsap.fromTo(
+        ".pos-step",
+        { y: 36, opacity: 0 },
+        {
+          y: 0, opacity: 1, duration: 0.7, stagger: 0.16, ease: "power3.out",
+          scrollTrigger: { trigger: ".pos-steps", start: "top 78%", once: true },
+        }
+      );
+    });
+    return () => ctx.revert();
+  }, [reduced]);
   return (
     <>
       <Seo title="Penny Perks POS — Fast, offline-first billing" description="Offline billing on your outlet PC, waiter phone ordering, automatic KOTs, Swiggy & Zomato in one screen, GST-ready reports. ₹12,000/outlet/year." />
@@ -68,7 +236,7 @@ export function PosPage() {
       />
       <section className="px-5 pb-20">
         <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-2">
-          <Reveal><PosMockup /></Reveal>
+          <div ref={showcaseRef}><PosShowcase /></div>
           <Reveal>
             <div className="card p-8">
               <p className="eyebrow">Pricing</p>
@@ -103,10 +271,10 @@ export function PosPage() {
       <section className="px-5 pb-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading title="How it works" />
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="pos-steps grid gap-5 md:grid-cols-3">
             {POS.steps.map((s, i) => (
               <Reveal key={s.title}>
-                <div className="card p-6 h-full">
+                <div className="pos-step card p-6 h-full">
                   <span className="font-mono text-2xl" style={{ color: "#FF6A1A" }}>0{i + 1}</span>
                   <h3 className="font-display text-xl font-bold mt-3">{s.title}</h3>
                   <p className="mt-2 leading-relaxed" style={{ color: "#A3A09A" }}>{s.text}</p>
@@ -122,10 +290,7 @@ export function PosPage() {
           <SectionHeading title="Questions, answered" />
           <div className="space-y-4">
             {POS.faqs.map((f) => (
-              <details key={f.q} className="card p-5">
-                <summary className="font-display font-bold cursor-pointer">{f.q}</summary>
-                <p className="mt-3 leading-relaxed" style={{ color: "#A3A09A" }}>{f.a}</p>
-              </details>
+              <FaqItem key={f.q} q={f.q} a={f.a} />
             ))}
           </div>
         </div>
@@ -151,6 +316,11 @@ export function LmsPage() {
         title="Penny Perks LMS"
         lead={LMS.tagline}
       />
+      <section className="px-5 pb-20">
+        <div className="mx-auto max-w-7xl">
+          <Reveal><LmsPreview /></Reveal>
+        </div>
+      </section>
       <section className="px-5 pb-20">
         <div className="mx-auto max-w-7xl grid gap-10 lg:grid-cols-2">
           <Reveal>

@@ -1,9 +1,15 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
+import { motion, useInView } from "framer-motion";
+import { usePrefersReducedMotion } from "../motion/primitives";
 import { ArrowRight } from "lucide-react";
 import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
 import { MILESTONES, SUPPORTED_BY, VALUES } from "../lib/content";
 
 export default function About() {
+  const reduced = usePrefersReducedMotion();
+  const timelineRef = useRef(null);
+  const timelineInView = useInView(timelineRef, { once: true, amount: 0.25 });
   return (
     <>
       <Seo title="About" description="Penny Perks builds simple, affordable software for the small restaurants, schools and institutions that big software forgot." />
@@ -77,23 +83,39 @@ export default function About() {
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-5xl">
           <SectionHeading title="Milestones" />
-          <Reveal>
-            <div className="card overflow-hidden">
-              <table className="table-base">
-                <thead>
-                  <tr><th scope="col">When</th><th scope="col">Milestone</th></tr>
-                </thead>
-                <tbody>
-                  {MILESTONES.map((m) => (
-                    <tr key={m.what}>
-                      <td className="font-mono whitespace-nowrap" style={{ color: "#FF8A4A" }}>{m.when}</td>
-                      <td>{m.what}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          <div ref={timelineRef} className="relative" role="list" aria-label="Company milestones timeline">
+            {/* Connecting line draws itself as the timeline enters */}
+            <motion.div
+              aria-hidden="true"
+              className="absolute bottom-2 left-[7px] top-2 w-[2px] rounded-full"
+              style={{ background: "linear-gradient(180deg,#FF6A1A,#FF9A5A)", transformOrigin: "top", boxShadow: "0 0 12px rgba(255,106,26,0.5)" }}
+              initial={{ scaleY: reduced ? 1 : 0 }}
+              animate={{ scaleY: timelineInView || reduced ? 1 : 0 }}
+              transition={{ duration: reduced ? 0.01 : 1.8, ease: [0.22, 1, 0.36, 1] }}
+            />
+            <div className="space-y-6">
+              {MILESTONES.map((m, i) => (
+                <motion.div
+                  key={m.what}
+                  role="listitem"
+                  className="relative flex gap-5 pl-0"
+                  initial={reduced ? { opacity: 1, x: 0 } : { opacity: 0, x: 28 }}
+                  animate={timelineInView || reduced ? { opacity: 1, x: 0 } : { opacity: 0, x: 28 }}
+                  transition={{ duration: 0.55, delay: reduced ? 0 : i * 0.16, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="relative z-10 mt-1.5 h-4 w-4 shrink-0 rounded-full"
+                    style={{ background: "#0E0E0E", border: "2px solid #FF6A1A", boxShadow: "0 0 10px rgba(255,106,26,0.65)" }}
+                  />
+                  <div className="card flex-1 px-5 py-4">
+                    <p className="font-mono text-sm" style={{ color: "#FF8A4A" }}>{m.when}</p>
+                    <p className="mt-1 font-display font-bold text-lg">{m.what}</p>
+                  </div>
+                </motion.div>
+              ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 

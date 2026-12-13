@@ -62,6 +62,8 @@ app.use(
     max: 30,
     standardHeaders: true,
     legacyHeaders: false,
+    // Session checks (GET /me) run on every page load — only throttle credential endpoints.
+    skip: (req) => req.method === "GET",
     message: { success: false, message: "Too many authentication attempts. Try again later." },
   })
 );

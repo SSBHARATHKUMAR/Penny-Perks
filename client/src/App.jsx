@@ -1,9 +1,51 @@
-import React, { Suspense } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import React, { Suspense, useEffect, useRef } from "react";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { motion } from "framer-motion";
 import SiteLayout from "./components/SiteLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Career from "./pages/Career";
 import NotFound from "./pages/NotFound";
+import Cursor from "./motion/Cursor";
+import { usePrefersReducedMotion } from "./motion/primitives";
+import { useScrollProgress } from "./motion/hooks";
+
+/** Thin orange scroll-progress bar pinned to the very top. */
+function ScrollProgressBar() {
+  const progress = useScrollProgress();
+  return (
+    <div
+      aria-hidden="true"
+      className="fixed left-0 top-0 z-[80] h-[3px]"
+      style={{
+        width: `${progress * 100}%`,
+        background: "linear-gradient(90deg,#FF6A1A,#FF9A5A)",
+        boxShadow: "0 0 12px rgba(255,106,26,0.7)",
+      }}
+    />
+  );
+}
+
+/** Orange light sweep that crosses the screen on every route change. */
+function RouteSweep() {
+  const location = useLocation();
+  const reduced = usePrefersReducedMotion();
+  if (reduced) return null;
+  return (
+    <motion.div
+      key={location.pathname}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-y-0 z-[70] w-[45vw]"
+      style={{
+        left: 0,
+        background: "linear-gradient(100deg, transparent, rgba(255,106,26,0.20) 45%, rgba(255,160,90,0.30) 55%, transparent)",
+        filter: "blur(2px)",
+      }}
+      initial={{ x: "-120%" }}
+      animate={{ x: "280%" }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    />
+  );
+}
 
 // Route-level code splitting for everything except the homepage shell.
 const Home = React.lazy(() => import("./pages/Home"));
@@ -42,17 +84,88 @@ function Fallback() {
   );
 }
 
+/** Cinematic page-enter transition (enter-only: refresh/direct URLs stay instant). */
+function PageShell({ children }) {
+  const location = useLocation();
+  const reduced = usePrefersReducedMotion();
+  return (
+    <motion.div
+      key={location.pathname}
+      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 18, filter: "blur(6px)" }}
+      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      transition={{ duration: reduced ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 const publicRoute = (element) => (
   <SiteLayout>
-    <Suspense fallback={<Fallback />}>{element}</Suspense>
+    <PageShell>
+      <Suspense fallback={<Fallback />}>{element}</Suspense>
+    </PageShell>
   </SiteLayout>
 );
 
-const portalRoute = (element) => <Suspense fallback={<Fallback />}>{element}</Suspense>;
+const portalRoute = (element) => (
+  <PageShell>
+    <Suspense fallback={<Fallback />}>{element}</Suspense>
+  </PageShell>
+);
 
 function App() {
+  const location = useLocation();
+  const reduced = usePrefersReducedMotion();
+  const lenisRef = useRef(null);
+
+  /* Lenis smooth scrolling — lazily loaded, skipped for reduced motion
+     and whenever the environment can't support it (e.g. test DOMs). */
+  useEffect(() => {
+    if (reduced) return;
+    let disposed = false;
+    let raf = 0;
+    let lenis = null;
+    (async () => {
+      try {
+        const { default: LenisCtor } = await import("lenis");
+        if (disposed) return;
+        lenis = new LenisCtor({ duration: 1.15, smoothWheel: true });
+        lenisRef.current = lenis;
+        const loop = (time) => {
+          lenis.raf(time);
+          raf = requestAnimationFrame(loop);
+        };
+        raf = requestAnimationFrame(loop);
+      } catch {
+        lenis = null; // native scrolling remains fully usable
+      }
+    })();
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(raf);
+      try { lenis?.destroy(); } catch { /* already gone */ }
+      lenisRef.current = null;
+    };
+  }, [reduced]);
+
+  /* SPA owns scroll position (no browser restoration fighting Lenis/intro). */
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+  }, []);
+
+  /* New page → start at the top (instant, no animated jump). */
+  useEffect(() => {
+    if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   return (
-    <Routes>
+    <>
+      <Cursor />
+      <ScrollProgressBar />
+      <RouteSweep />
+      <Routes>
       {/* Public site */}
       <Route path="/" element={publicRoute(<Home />)} />
       <Route path="/products" element={publicRoute(<ProductsIndex />)} />
@@ -105,7 +218,8 @@ function App() {
       <Route path="/dashboard" element={<Navigate to="/client/dashboard" replace />} />
 
       <Route path="*" element={publicRoute(<NotFound />)} />
-    </Routes>
+      </Routes>
+    </>
   );
 }
 

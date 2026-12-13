@@ -52,6 +52,18 @@ npm start                       npm run build   # production build → client/di
                                 npm run lint    # ESLint (0 errors/warnings expected)
 ```
 
+## Motion system
+
+A reusable motion layer lives in `client/src/motion/` (presets, hooks,
+`Magnetic`/`Tilt`/`SplitWords`/`AnimatedCheck`, custom cursor,
+`ParticleBackground`) plus `Hero3D` (lazy Three.js rings/particles with a
+CSS fallback). GSAP ScrollTrigger drives the hero timeline, pinned
+horizontal product story (desktop), statement/kinetic-text scrubs and POS
+choreography; Framer Motion handles page enters, menu/dashboard
+micro-motion; Lenis smooth-scrolls (lazily loaded). Everything respects
+`prefers-reduced-motion`, pauses off-screen, cleans up timelines/WebGL
+resources, and disables cursor/magnetic/tilt effects on touch devices.
+
 ## Key workflows
 
 - **Internships** — public applies at `/careers` (with resume upload) →

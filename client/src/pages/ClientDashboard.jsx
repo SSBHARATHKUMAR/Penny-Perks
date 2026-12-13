@@ -7,17 +7,24 @@ import { Field, FormStatus, TextInput } from "../components/forms";
 import { apiErrorMessage } from "../lib/validate";
 import { Seo } from "../components/ui";
 import { COMPANY } from "../lib/content";
+import { motion } from "framer-motion";
+import { Skeleton } from "../motion/primitives";
 
 const fmtDate = (d) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—");
 const money = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
-function Stat({ label, value, sub }) {
+function Stat({ label, value, sub, index = 0 }) {
   return (
-    <div className="card p-5">
+    <motion.div
+      className="card p-5"
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+    >
       <p className="font-mono text-3xl font-bold" style={{ color: "#FF6A1A" }}>{value}</p>
       <p className="mt-1 font-semibold">{label}</p>
       {sub && <p className="text-xs mt-1" style={{ color: "#A3A09A" }}>{sub}</p>}
-    </div>
+    </motion.div>
   );
 }
 
@@ -87,14 +94,44 @@ export default function ClientDashboard() {
         {notice && <p role="status" className="rounded-xl px-4 py-3 text-sm mb-4" style={{ border: "1px solid #2e5a3a", color: "#a7e8bc", background: "#0f2417" }}>{notice}</p>}
 
         {!data ? (
-          <p style={{ color: "#A3A09A" }}>Loading your dashboard…</p>
+          <div className="space-y-4" aria-label="Loading dashboard">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[0, 1, 2, 3].map((i) => <Skeleton key={i} style={{ height: 104 }} />)}
+            </div>
+            <Skeleton style={{ height: 240 }} />
+            <Skeleton style={{ height: 180 }} />
+          </div>
         ) : (
           <>
             <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6" aria-label="Project overview">
-              <Stat label="Total projects" value={stats?.totalProjects ?? 0} />
-              <Stat label="Active projects" value={stats?.activeProjects ?? 0} />
-              <Stat label="Completed projects" value={stats?.completedProjects ?? 0} />
-              <Stat label="Average progress" value={`${stats?.averageProgress ?? 0}%`} />
+              <Stat index={0} label="Total projects" value={stats?.totalProjects ?? 0} />
+              <Stat index={1} label="Active projects" value={stats?.activeProjects ?? 0} />
+              <Stat index={2} label="Completed projects" value={stats?.completedProjects ?? 0} />
+              <motion.div
+                className="card p-5 flex items-center gap-4"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.21, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <svg width="76" height="76" viewBox="0 0 76 76" role="img" aria-label={`Average progress ${stats?.averageProgress ?? 0}%`}>
+                  <circle cx="38" cy="38" r="32" fill="none" stroke="#262626" strokeWidth="7" />
+                  <motion.circle
+                    cx="38" cy="38" r="32" fill="none" stroke="#FF6A1A" strokeWidth="7" strokeLinecap="round"
+                    strokeDasharray={2 * Math.PI * 32}
+                    initial={{ strokeDashoffset: 2 * Math.PI * 32 }}
+                    animate={{ strokeDashoffset: 2 * Math.PI * 32 * (1 - (stats?.averageProgress ?? 0) / 100) }}
+                    transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+                    transform="rotate(-90 38 38)"
+                  />
+                  <text x="38" y="43" textAnchor="middle" fill="#F5F3EE" fontSize="15" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                    {stats?.averageProgress ?? 0}%
+                  </text>
+                </svg>
+                <div>
+                  <p className="font-semibold">Average progress</p>
+                  <p className="text-xs mt-1" style={{ color: "#A3A09A" }}>Across your {stats?.totalProjects ?? 0} project{(stats?.totalProjects ?? 0) === 1 ? "" : "s"}</p>
+                </div>
+              </motion.div>
             </section>
 
             {projects.length === 0 ? (
@@ -125,7 +162,7 @@ export default function ClientDashboard() {
                         <span className="font-semibold">Progress</span>
                         <span className="font-mono" style={{ color: "#FF8A4A" }}>{p.progress || 0}%</span>
                       </div>
-                      <div className="progress-track"><div className="progress-bar" style={{ width: `${p.progress || 0}%` }} /></div>
+                      <div className="progress-track"><motion.div className="progress-bar" initial={{ width: 0 }} animate={{ width: `${p.progress || 0}%` }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }} /></div>
                     </div>
 
                     <div className="grid gap-5 md:grid-cols-3 mt-6 text-sm">

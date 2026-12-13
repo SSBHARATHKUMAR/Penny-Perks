@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { SplitWords } from "../motion/primitives";
 
 /* Sets document title/meta description per page (lightweight SEO). */
 export function Seo({ title, description }) {
@@ -78,7 +79,16 @@ export function StatCounter({ value, suffix = "", label, footnote }) {
         {suffix}
       </div>
       <p className="mt-2 text-base" style={{ color: "#F5F3EE" }}>{label}</p>
-      {footnote && <p className="mt-1 text-xs" style={{ color: "#A3A09A" }}>{footnote}</p>}
+      <div
+        aria-hidden="true"
+        style={{
+          height: 3, width: 64, marginTop: 12, borderRadius: 999,
+          background: "linear-gradient(90deg,#FF6A1A,#FF9A5A)", transformOrigin: "left",
+          boxShadow: "0 0 14px rgba(255,106,26,0.45)",
+          transform: `scaleX(${value ? Math.min(1, display / value) : 1})`,
+        }}
+      />
+      {footnote && <p className="mt-2 text-xs" style={{ color: "#A3A09A" }}>{footnote}</p>}
     </div>
   );
 }
@@ -130,7 +140,9 @@ export function PageHero({ eyebrow, title, lead, serifLead }) {
         {serifLead && (
           <p className="font-serif italic text-2xl md:text-3xl" style={{ color: "#FF8A4A" }}>{serifLead}</p>
         )}
-        <h1 className="font-display font-black leading-[0.95] tracking-tight text-5xl md:text-7xl mt-2">{title}</h1>
+        <h1 className="font-display font-black leading-[0.95] tracking-tight text-5xl md:text-7xl mt-2">
+          <SplitWords text={title} />
+        </h1>
         {eyebrow && <p className="eyebrow mt-5">{eyebrow}</p>}
         {lead && (
           <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#A3A09A" }}>{lead}</p>

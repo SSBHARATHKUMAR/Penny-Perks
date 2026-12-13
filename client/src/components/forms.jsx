@@ -1,3 +1,4 @@
+import { motion, AnimatePresence } from "framer-motion";
 
 export function Field({ label, error, children, hint }) {
   return (
@@ -27,17 +28,35 @@ export function Textarea(props) {
 }
 
 export function FormStatus({ error, success }) {
-  if (error)
-    return (
-      <p role="alert" className="rounded-xl px-4 py-3 text-sm" style={{ border: "1px solid #7a2e22", color: "#ffb4a2", background: "#2a140f" }}>
-        {error}
-      </p>
-    );
-  if (success)
-    return (
-      <p role="status" className="rounded-xl px-4 py-3 text-sm" style={{ border: "1px solid #2e5a3a", color: "#a7e8bc", background: "#0f2417" }}>
-        {success}
-      </p>
-    );
-  return null;
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      {error ? (
+        <motion.p
+          key="error"
+          role="alert"
+          initial={{ opacity: 0, y: -6, scale: 0.99 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 4 }}
+          transition={{ duration: 0.25 }}
+          className="rounded-xl px-4 py-3 text-sm"
+          style={{ border: "1px solid #7a2e22", color: "#ffb4a2", background: "#2a140f" }}
+        >
+          {error}
+        </motion.p>
+      ) : success ? (
+        <motion.p
+          key="success"
+          role="status"
+          initial={{ opacity: 0, y: -6, scale: 0.99 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 4 }}
+          transition={{ duration: 0.25 }}
+          className="rounded-xl px-4 py-3 text-sm"
+          style={{ border: "1px solid #2e5a3a", color: "#a7e8bc", background: "#0f2417" }}
+        >
+          {success}
+        </motion.p>
+      ) : null}
+    </AnimatePresence>
+  );
 }

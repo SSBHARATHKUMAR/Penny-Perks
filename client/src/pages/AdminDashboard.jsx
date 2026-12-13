@@ -9,6 +9,8 @@ import { useAuth } from "../context/AuthContext";
 import { Field, FormStatus, Select, TextInput, Textarea } from "../components/forms";
 import { apiErrorMessage } from "../lib/validate";
 import { Seo } from "../components/ui";
+import { motion } from "framer-motion";
+import { Skeleton } from "../motion/primitives";
 
 const TABS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -24,13 +26,18 @@ const TABS = [
 const fmtDate = (d) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—");
 const money = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
-function StatCard({ label, value, sub }) {
+function StatCard({ label, value, sub, index = 0 }) {
   return (
-    <div className="card p-5">
+    <motion.div
+      className="card p-5"
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+    >
       <p className="font-mono text-3xl font-bold" style={{ color: "#FF6A1A" }}>{value}</p>
       <p className="mt-1 font-semibold">{label}</p>
       {sub && <p className="text-xs mt-1" style={{ color: "#A3A09A" }}>{sub}</p>}
-    </div>
+    </motion.div>
   );
 }
 
@@ -161,11 +168,11 @@ export default function AdminDashboard() {
   const renderOverview = () => (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Total clients" value={stats?.totalClients ?? "—"} sub={`${stats?.activeClients ?? 0} active`} />
-        <StatCard label="Total projects" value={stats?.totalProjects ?? "—"} sub={`${stats?.activeProjects ?? 0} active`} />
-        <StatCard label="New internship applications (30d)" value={stats?.newInternships30d ?? "—"} />
-        <StatCard label="Pending pricing requests" value={stats?.pendingPricingRequests ?? "—"} sub={`${stats?.approvedPricingRequests ?? 0} approved · ${stats?.rejectedPricingRequests ?? 0} rejected`} />
-        <StatCard label="Recorded project payments" value={money(stats?.recordedPaidTotal)} sub={`of ${money(stats?.recordedBudgetTotal)} budgeted (project records)`} />
+        <StatCard index={0} label="Total clients" value={stats?.totalClients ?? "—"} sub={`${stats?.activeClients ?? 0} active`} />
+        <StatCard index={1} label="Total projects" value={stats?.totalProjects ?? "—"} sub={`${stats?.activeProjects ?? 0} active`} />
+        <StatCard index={2} label="New internship applications (30d)" value={stats?.newInternships30d ?? "—"} />
+        <StatCard index={3} label="Pending pricing requests" value={stats?.pendingPricingRequests ?? "—"} sub={`${stats?.approvedPricingRequests ?? 0} approved · ${stats?.rejectedPricingRequests ?? 0} rejected`} />
+        <StatCard index={4} label="Recorded project payments" value={money(stats?.recordedPaidTotal)} sub={`of ${money(stats?.recordedBudgetTotal)} budgeted (project records)`} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -194,7 +201,7 @@ export default function AdminDashboard() {
               return (
                 <div key={label}>
                   <div className="flex justify-between mb-1"><span>{label}</span><span className="font-mono">{v}</span></div>
-                  <div className="progress-track"><div className="progress-bar" style={{ width: `${Math.round((v / max) * 100)}%` }} /></div>
+                  <div className="progress-track"><motion.div className="progress-bar" initial={{ width: 0 }} animate={{ width: `${Math.round((v / max) * 100)}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.15 }} /></div>
                 </div>
               );
             })}
@@ -633,9 +640,18 @@ export default function AdminDashboard() {
           <nav className="space-y-1">
             {TABS.map(({ id, label, icon: Icon }) => (
               <button key={id} onClick={() => switchTab(id)} aria-current={tab === id ? "page" : undefined}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold"
-                style={tab === id ? { background: "#FF6A1A", color: "#14100c" } : { color: "#C9C6BF" }}>
-                <Icon size={17} aria-hidden /> {label}
+                className="relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold overflow-hidden"
+                style={tab === id ? { color: "#14100c" } : { color: "#C9C6BF" }}>
+                {tab === id && (
+                  <motion.span
+                    layoutId="admin-active-tab"
+                    className="absolute inset-0 rounded-xl"
+                    style={{ background: "#FF6A1A" }}
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative flex items-center gap-3"><Icon size={17} aria-hidden /> {label}</span>
                 {id === "notifications" && unread > 0 && (
                   <span className="ml-auto rounded-full px-2 py-0.5 text-xs font-mono" style={{ background: "#14100c", color: "#FF8A4A" }}>{unread}</span>
                 )}
@@ -675,7 +691,14 @@ export default function AdminDashboard() {
           {notice && <p role="status" className="rounded-xl px-4 py-3 text-sm mb-4" style={{ border: "1px solid #2e5a3a", color: "#a7e8bc", background: "#0f2417" }}>{notice}</p>}
           {pwMsg && <p role="status" className="rounded-xl px-4 py-3 text-sm mb-4" style={{ border: "1px solid #2e5a3a", color: "#a7e8bc", background: "#0f2417" }}>{pwMsg}</p>}
 
-          {loading ? <p style={{ color: "#A3A09A" }}>Loading your workspace…</p> : renderTab()}
+          {loading ? (
+            <div className="space-y-4" aria-label="Loading workspace">
+              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                {[0, 1, 2, 3].map((i) => <Skeleton key={i} style={{ height: 110 }} />)}
+              </div>
+              <Skeleton style={{ height: 260 }} />
+            </div>
+          ) : renderTab()}
         </main>
       </div>
     </div>

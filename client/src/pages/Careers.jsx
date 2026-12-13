@@ -19,6 +19,8 @@ export default function Careers() {
     degree: "", experience: "", skills: "", github: "", linkedin: "", coverLetter: "",
   });
   const [file, setFile] = useState(null);
+  const [dragOver, setDragOver] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [apiError, setApiError] = useState("");
@@ -49,8 +51,12 @@ export default function Careers() {
       Object.entries(form).forEach(([k, v]) => fd.append(k, v));
       fd.append("internshipRole", form.position);
       if (file) fd.append("resume", file);
+      setProgress(0);
       const { data } = await api.post("/internships", fd, {
         headers: { "Content-Type": "multipart/form-data" },
+        onUploadProgress: (ev) => {
+          if (ev.total) setProgress(Math.round((ev.loaded / ev.total) * 100));
+        },
       });
       setStatus("idle");
       setSuccessMsg(`Application submitted${data.application?.applicationId ? ` (${data.application.applicationId})` : ""}. We'll be in touch.`);
@@ -176,14 +182,39 @@ export default function Careers() {
             <Field label="Cover letter">
               <Textarea value={form.coverLetter} onChange={set("coverLetter")} rows={5} placeholder="Why Penny Perks? What would you like to build?" />
             </Field>
-            <Field label="Resume (PDF/DOC/PNG/JPG/ZIP, max 5 MB)" error={errors.resume} hint={file ? `Selected: ${file.name}` : "Optional, but encouraged."}>
-              <input
-                id="resume-input"
-                type="file"
-                accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip"
-                className="field-input"
-                onChange={(e) => setFile(e.target.files?.[0] || null)}
-              />
+            <Field label="Resume (PDF/DOC/PNG/JPG/ZIP, max 5 MB)" error={errors.resume} hint={file ? `Selected: ${file.name}` : "Optional, but encouraged. Drag & drop or click to choose."}>
+              <div
+                onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+                onDragLeave={() => setDragOver(false)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setDragOver(false);
+                  const dropped = e.dataTransfer.files?.[0];
+                  if (dropped) setFile(dropped);
+                }}
+                data-cursor="OPEN"
+                style={{
+                  borderRadius: 14,
+                  border: dragOver ? "2px dashed #FF6A1A" : "1px dashed #3a3a3a",
+                  background: dragOver ? "rgba(255,106,26,0.08)" : "transparent",
+                  padding: 6,
+                  transition: "all 0.25s ease",
+                  transform: dragOver ? "scale(1.01)" : "none",
+                }}
+              >
+                <input
+                  id="resume-input"
+                  type="file"
+                  accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip"
+                  className="field-input"
+                  onChange={(e) => setFile(e.target.files?.[0] || null)}
+                />
+              </div>
+              {status === "sending" && (
+                <div className="progress-track mt-3" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Upload progress">
+                  <div className="progress-bar" style={{ width: `${progress}%`, transition: "width 0.2s ease" }} />
+                </div>
+              )}
             </Field>
             <FormStatus error={apiError} success={successMsg} />
             <button type="submit" className="btn-primary w-full sm:w-auto" disabled={status === "sending"}>

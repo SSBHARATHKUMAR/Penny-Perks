@@ -22,7 +22,7 @@ export default function Team() {
   const team = (members || []).filter((m) => m.category !== "Leadership");
 
   const Card = ({ m, large }) => (
-    <div className="card p-6 h-full">
+    <div className="card group p-6 h-full transition-all duration-500 hover:-translate-y-1.5 hover:border-[#FF6A1A]">
       <div
         className="mx-auto flex items-center justify-center rounded-full font-display font-black"
         style={{
@@ -36,7 +36,7 @@ export default function Team() {
         }}
       >
         {m.photoUrl ? (
-          <img src={m.photoUrl} alt={m.name} className="h-full w-full object-cover" loading="lazy" />
+          <img src={m.photoUrl} alt={m.name} className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" loading="lazy" />
         ) : (
           m.name.split(/\s+/).slice(0, 2).map((n) => n[0]).join("")
         )}

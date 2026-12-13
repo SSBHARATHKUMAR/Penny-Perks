@@ -2,6 +2,8 @@ import { useState } from "react";
 import api from "../services/api";
 import { Field, TextInput, Select, Textarea, FormStatus } from "./forms";
 import { isEmail, isNonEmpty, apiErrorMessage } from "../lib/validate";
+import { AnimatedCheck } from "../motion/primitives";
+import { motion } from "framer-motion";
 
 /**
  * Book-a-demo / pricing / early-access form.
@@ -72,12 +74,19 @@ export default function DemoForm({ variant = "demo", fixedProjectType }) {
 
   if (status === "sent") {
     return (
-      <div className="card p-8 text-center" role="status">
-        <p className="font-display text-2xl font-bold">Thank you — request received.</p>
+      <motion.div
+        className="card p-8 text-center"
+        role="status"
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <AnimatedCheck />
+        <p className="font-display text-2xl font-bold mt-4">Thank you — request received.</p>
         <p className="mt-3 text-sm" style={{ color: "#A3A09A" }}>
           Our team will review it and get back to you. A confirmation email is on its way to {form.email}.
         </p>
-      </div>
+      </motion.div>
     );
   }
 

@@ -236,6 +236,166 @@ a {
   }
 }
 
+/* ---------- Motion design system ---------- */
+
+/* Custom cursor ring (native pointer stays visible) */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 106, 26, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.25s ease, height 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+@media (pointer: coarse) {
+  .cursor-ring { display: none; }
+}
+
+/* Loading skeleton shimmer */
+.skeleton {
+  border-radius: 14px;
+  background: linear-gradient(100deg, #171717 40%, #222222 50%, #171717 60%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
+}
+
+/* Animated orange gradient text (footer wordmark) */
+.gradient-word {
+  background: linear-gradient(100deg, #2a2a2a 20%, #ff6a1a 45%, #ffb37a 55%, #2a2a2a 80%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-slide 7s ease-in-out infinite alternate;
+}
+@keyframes gradient-slide {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+
+/* Scroll indicator dot travelling down a pill track */
+.scroll-dot {
+  animation: scroll-dot 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(16px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* Pulsing orange spotlight behind heroes */
+@keyframes spotlight-pulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.spotlight-animated::before {
+  animation: spotlight-pulse 6s ease-in-out infinite;
+}
+
+/* Work carousel: hide scrollbar, snap */
+.work-track {
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  cursor: grab;
+}
+.work-track::-webkit-scrollbar { display: none; }
+.work-track:active { cursor: grabbing; }
+
+/* Inputs: orange focus glow */
+.field-input:focus,
+.field-select:focus,
+.field-textarea:focus {
+  border-color: #ff6a1a;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 106, 26, 0.18), 0 0 18px rgba(255, 106, 26, 0.12);
+}
+
+/* Link underline sweep */
+.link-sweep {
+  position: relative;
+}
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: #ff6a1a;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-sweep:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Reduced motion already kills most of the above via the global block;
+   make sure continuous decorative loops also stop. */
+@media (prefers-reduced-motion: reduce) {
+  .gradient-word, .scroll-dot, .skeleton, .spotlight-animated::before, .marquee {
+    animation: none !important;
+  }
+}
+
+/* Pointer-tracking spotlight glow on cards (vars set by Tilt/useSpotlight) */
+.spotlight-wrap {
+  position: relative;
+}
+.spotlight-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 106, 26, 0.16), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.spotlight-wrap:hover::before {
+  opacity: 1;
+}
+
+/* Marquee pause on hover */
+.marquee-slow {
+  animation-duration: 46s;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-hover:hover .marquee {
+  animation-play-state: paused;
+}
+
+/* Giant kinetic outline typography */
+.kinetic-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 243, 238, 0.14);
+  user-select: none;
+}
+
+/* LMS book page-turn hover */
+.book-spine {
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.book-spine:hover {
+  transform: rotateY(26deg) translateY(-4px);
+}
+
 /* Product interface mockup (illustration, not a screenshot) */
 .mock-shell {
   background: #101010;

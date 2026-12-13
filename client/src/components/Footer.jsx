@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
-import { Mail } from "lucide-react";
+import { Mail, ArrowUp } from "lucide-react";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import { usePrefersReducedMotion } from "../motion/primitives";
 import LinkedinIcon from "./linkedin";
 import { COMPANY } from "../lib/content";
 
@@ -49,6 +52,10 @@ const COLUMNS = [
 ];
 
 export default function Footer() {
+  const reduced = usePrefersReducedMotion();
+  const wordRef = useRef(null);
+  const wordInView = useInView(wordRef, { once: true, amount: 0.4 });
+  const toTop = () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   return (
     <footer className="mt-24" style={{ borderTop: "1px solid #262626", background: "#0B0B0B" }}>
       <div className="mx-auto max-w-7xl px-5 pt-16 pb-8">
@@ -102,13 +109,31 @@ export default function Footer() {
           ))}
         </div>
 
-        <p
-          className="font-display font-black leading-none mt-16 select-none"
-          style={{ fontSize: "clamp(3rem, 11vw, 9rem)", color: "#1C1C1C", letterSpacing: "-0.03em" }}
-          aria-hidden="true"
-        >
-          Penny Perks
-        </p>
+        <div className="overflow-hidden mt-16" ref={wordRef}>
+          <motion.p
+            className="font-display font-black leading-none select-none gradient-word"
+            style={{ fontSize: "clamp(3rem, 11vw, 9rem)", letterSpacing: "-0.03em" }}
+            initial={reduced ? { y: 0, opacity: 1 } : { y: "55%", opacity: 0.4 }}
+            animate={wordInView || reduced ? { y: 0, opacity: 1 } : { y: "55%", opacity: 0.4 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            aria-hidden="true"
+          >
+            Penny Perks
+          </motion.p>
+        </div>
+        <div className="mt-4 flex justify-end">
+          <motion.button
+            type="button"
+            onClick={toTop}
+            whileHover={reduced ? undefined : { y: -3 }}
+            whileTap={{ scale: 0.94 }}
+            className="btn-ghost"
+            style={{ padding: "0.55rem 1rem" }}
+            aria-label="Back to top"
+          >
+            <ArrowUp size={15} aria-hidden /> Back to top
+          </motion.button>
+        </div>
 
         <div
           className="mt-6 flex flex-col gap-2 border-t pt-6 text-xs md:flex-row md:items-center md:justify-between"
