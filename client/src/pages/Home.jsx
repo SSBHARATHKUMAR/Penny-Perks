@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal, SectionHeading, Seo, StatCounter } from "../components/ui";
-import AnimatedPosStory from "../components/AnimatedPosStory";
+import { PosCinematicScene } from "../components/PosCinematicStory";
 import { FUTURE_PRODUCTS, LMS, POS, WHY } from "../lib/content";
 import WorkCarousel from "../components/WorkCarousel";
 import { usePrefersReducedMotion } from "../motion/primitives";
@@ -298,7 +298,7 @@ export default function Home() {
           <div ref={mockRef} className="hero-mock relative" style={{ perspective: 1200 }}>
             <div ref={mockScrollRef} style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
               <div style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
-                <AnimatedPosStory delay={1.2} />
+                <div className="h-[540px]"><PosCinematicScene finalState /></div>
               </div>
             </div>
           </div>
@@ -364,7 +364,7 @@ export default function Home() {
                   <h3 className="font-display text-3xl md:text-4xl font-black mt-5">{POS.name}</h3>
                   <p className="mt-2 text-lg" style={{ color: "#A3A09A" }}>{POS.tagline}</p>
                   <p className="mt-4 text-sm font-mono" style={{ color: "#FFB18A" }}>{POS.keywords}</p>
-                  <div className="mt-6"><AnimatedPosStory compact /></div>
+                  <div className="mt-6 h-[260px]"><PosCinematicScene compact finalState /></div>
                   <span className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#FFB18A" }}>
                     See it in action <ArrowRight size={16} aria-hidden />
                   </span>

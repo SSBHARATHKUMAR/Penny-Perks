@@ -405,18 +405,3 @@ a {
 .book-spine:hover {
   transform: rotateY(26deg) translateY(-4px);
 }
-
-/* Product interface mockup (illustration, not a screenshot) */
-.mock-shell {
-  background: #101010;
-  border: 1px solid #2b2b2b;
-  border-radius: 20px;
-  overflow: hidden;
-}
-.mock-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.5rem 0.9rem;
-  border-bottom: 1px dashed #262626;
-  font-size: 0.85rem;
-}
