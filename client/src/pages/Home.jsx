@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal, SectionHeading, Seo, StatCounter } from "../components/ui";
 import { PosCinematicScene } from "../components/PosCinematicStory";
+import { LmsConceptVisual, PosBillingVisual } from "../components/ProductVisuals";
 import { Card, ProductCard } from "../components/Card";
 import { FUTURE_PRODUCTS, LMS, POS, WHY } from "../lib/content";
 import WorkCarousel from "../components/WorkCarousel";
@@ -371,7 +372,7 @@ export default function Home() {
               meta={POS.keywords}
               cta="See it in action"
               delay={0}
-              visual={<div className="h-[240px]"><PosCinematicScene compact finalState /></div>}
+              visual={<PosBillingVisual />}
             />
             <ProductCard
               to="/products/lms"
@@ -383,14 +384,7 @@ export default function Home() {
               delay={0.1}
               visual={(
                 <div>
-                  <div aria-hidden="true">
-                    <div className="flex items-end gap-1.5 px-1">
-                      {["#8a4b1f", "#c96a2b", "#3d5a80", "#6b705c", "#9c6644", "#54442f"].map((c, bi) => (
-                        <span key={bi} className="book-spine block rounded-t-sm" style={{ background: c, width: 26 + ((bi * 7) % 3) * 6, height: 84 + ((bi * 11) % 4) * 8 }} />
-                      ))}
-                    </div>
-                    <div style={{ height: 8, background: "#54442f", borderRadius: 3, marginTop: 2 }} />
-                  </div>
+                  <LmsConceptVisual />
                   <ul className="mt-4 space-y-1.5 text-sm" style={{ color: "#C7D2E4" }}>
                     {LMS.features.slice(0, 4).map((f) => (
                       <li key={f}>— {f}</li>

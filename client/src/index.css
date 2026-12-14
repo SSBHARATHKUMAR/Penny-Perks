@@ -261,6 +261,20 @@ a.card:active {
 .card-visual-scale {
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* Clip-path image reveal (toggled by IntersectionObserver in ProductCard) */
+.clip-reveal {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.clip-reveal.is-visible {
+  clip-path: inset(0 0 0% 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .clip-reveal {
+    clip-path: none;
+    transition: none;
+  }
+}
 .card:hover .card-visual-scale {
   transform: scale(1.02);
 }

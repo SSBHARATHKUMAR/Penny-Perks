@@ -11,6 +11,7 @@ import { ChevronDown } from "lucide-react";
 import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
 import PosCinematicStory, { PosCinematicScene } from "../components/PosCinematicStory";
 import { Card, ProductCard } from "../components/Card";
+import { LmsConceptVisual, PosBillingVisual } from "../components/ProductVisuals";
 import { usePrefersReducedMotion } from "../motion/primitives";
 
 function FaqItem({ q, a }) {
@@ -166,7 +167,7 @@ export function ProductsIndex() {
             tagline={POS.tagline}
             meta={POS.keywords}
             cta="See it in action"
-            visual={<div className="h-[240px]"><PosCinematicScene compact finalState /></div>}
+            visual={<PosBillingVisual />}
           />
           <ProductCard
             to="/products/lms"
@@ -177,23 +178,7 @@ export function ProductsIndex() {
             tagline={LMS.tagline}
             cta="Join early access"
             delay={0.1}
-            visual={(
-              <div aria-hidden="true">
-                {[
-                  ["#8a4b1f", "#c96a2b", "#3d5a80", "#6b705c", "#9c6644", "#54442f"],
-                  ["#3d5a80", "#9c6644", "#b08968", "#6b705c", "#c96a2b", "#7f5539"],
-                ].map((row, si) => (
-                  <div key={si} className={si === 0 ? "" : "mt-5"}>
-                    <div className="flex items-end gap-1.5 px-1">
-                      {row.map((c, bi) => (
-                        <span key={bi} className="book-spine block rounded-t-sm" style={{ background: c, width: 26 + ((bi * 7 + si * 3) % 3) * 6, height: 84 + ((bi * 11) % 4) * 8 }} />
-                      ))}
-                    </div>
-                    <div style={{ height: 8, background: "#54442f", borderRadius: 3, marginTop: 2 }} />
-                  </div>
-                ))}
-              </div>
-            )}
+            visual={<LmsConceptVisual />}
           />
         </div>
 

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -47,6 +47,28 @@ export function ProductCard({ to, badge, badgeBrand = true, title, titleAs: Titl
   const reduced = usePrefersReducedMotion();
   const visualRef = useRef(null);
   const cardRef = useRef(null);
+  const clipRef = useRef(null);
+
+  // Clip-path reveal via IntersectionObserver (deterministic; no JS interpolation)
+  useEffect(() => {
+    const el = clipRef.current;
+    if (!el) return undefined;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      el.classList.add("is-visible");
+      return undefined;
+    }
+    // Observe the unclipped parent: an element clipped 100% by its own
+    // clip-path reports intersectionRatio 0 forever (would deadlock).
+    const target = el.parentElement || el;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { el.classList.add("is-visible"); io.disconnect(); }
+      }),
+      { threshold: 0.25 }
+    );
+    io.observe(target);
+    return () => io.disconnect();
+  }, [reduced]);
 
   const onMove = (e) => {
     if (reduced || !window.matchMedia?.("(pointer: fine)").matches) return;
@@ -93,14 +115,9 @@ export function ProductCard({ to, badge, badgeBrand = true, title, titleAs: Titl
         <div className="card-visual-scale relative mt-6 overflow-hidden rounded-2xl">
           <div className="card-visual-bg" aria-hidden="true" />
           <div ref={visualRef} className="card-visual relative">
-            <motion.div
-              initial={reduced ? false : { clipPath: "inset(0 0 100% 0)" }}
-              whileInView={{ clipPath: "inset(0 0 0% 0)" }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.85, delay: delay + 0.15, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <div ref={clipRef} className="clip-reveal" style={{ transitionDelay: reduced ? undefined : `${delay + 0.15}s` }}>
               {visual}
-            </motion.div>
+            </div>
           </div>
         </div>
         <span className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold" style={{ color: "#A99AFB" }}>
