@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "./primitives";
 
 /**
@@ -35,31 +35,5 @@ export function useParallax(speed = 0.12) {
     };
   }, [reduced, speed]);
   return ref;
-}
-
-/** Page scroll progress 0..1 (drives the top progress bar / panels). */
-export function useScrollProgress() {
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
-    let raf = 0;
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
-    };
-    const onScroll = () => {
-      if (!ticking) { ticking = true; raf = requestAnimationFrame(update); }
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-  return progress;
 }
 

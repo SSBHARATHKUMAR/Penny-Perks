@@ -6,25 +6,6 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Career from "./pages/Career";
 import NotFound from "./pages/NotFound";
 import { usePrefersReducedMotion } from "./motion/primitives";
-import { useScrollProgress } from "./motion/hooks";
-
-/** Thin orange scroll-progress bar pinned to the very top. */
-function ScrollProgressBar() {
-  const progress = useScrollProgress();
-  return (
-    <div
-      aria-hidden="true"
-      className="fixed left-0 top-0 z-[80] h-[3px]"
-      style={{
-        width: `${progress * 100}%`,
-        background: "linear-gradient(90deg,#67D5E8,#A99AFB)",
-        boxShadow: "0 0 8px rgba(103,213,232,0.35)",
-      }}
-    />
-  );
-}
-
-
 
 // Route-level code splitting for everything except the homepage shell.
 const Home = React.lazy(() => import("./pages/Home"));
@@ -141,7 +122,6 @@ function App() {
 
   return (
     <>
-      <ScrollProgressBar />
       <div className="grain-overlay" aria-hidden="true" />
       <Routes>
       {/* Public site */}
