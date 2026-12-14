@@ -115,7 +115,7 @@ export default function Footer() {
             <p className="font-display text-2xl font-black mt-1">Let&apos;s talk.</p>
           </div>
           <Link to="/contact" className="btn-primary">
-            Book a free demo <span aria-hidden="true">→</span>
+            Start a conversation <span aria-hidden="true">→</span>
           </Link>
         </div>
 

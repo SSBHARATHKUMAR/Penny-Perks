@@ -65,12 +65,13 @@ const DESKTOP_NAV = [
     children: [
       { to: "/about", label: "About", desc: "Our story, mission and values", icon: "about" },
       { to: "/team", label: "Team", desc: "The engineers behind the products", icon: "team" },
-      { to: "/careers", label: "Careers", desc: "Internships and open roles", icon: "careers" },
+      { to: "/customers", label: "Customers", desc: "Work we're proud of", icon: "team" },
       { to: "/news", label: "Newsroom", desc: "Company announcements", icon: "news" },
       { to: "/blog", label: "Blog", desc: "Notes from the team", icon: "blog" },
       { to: "/trust", label: "Trust & security", desc: "How we protect your data", icon: "trust" },
     ],
   },
+  { label: "Careers", to: "/careers" },
 ];
 
 const menuList = {
@@ -228,7 +229,7 @@ export default function Navbar() {
                 </Link>
               )}
               <Link to="/contact" className="btn-primary btn-pill shrink-0 whitespace-nowrap" style={{ padding: "0.55rem clamp(0.55rem, 2.6vw, 1.1rem)", fontSize: "clamp(0.68rem, 3vw, 1rem)" }}>
-                BOOK A DEMO <ArrowRight size={15} aria-hidden />
+                Let&apos;s Talk <ArrowRight size={15} aria-hidden />
               </Link>
             </div>
           </div>
@@ -298,7 +299,7 @@ export default function Navbar() {
                   <Link to="/trust" className="link-sweep" style={{ color: "#EAF0F8" }}>Trust &amp; security</Link>
                 </div>
                 <Link to="/contact" className="btn-primary mt-8 w-full sm:w-auto">
-                  Book a free demo <ArrowRight size={16} aria-hidden />
+                  Let&apos;s Talk <ArrowRight size={16} aria-hidden />
                 </Link>
               </div>
             </div>
