@@ -36,9 +36,9 @@ export default function Technology() {
         <div className="mx-auto max-w-7xl grid gap-5 md:grid-cols-3">
           {BLOCKS.map((b, i) => (
             <Card key={b.title} delay={i * 0.09} direction={i % 2 === 0 ? "left" : "right"} staticCard className="p-6">
-              <span className="font-mono" style={{ color: "#67D5E8" }}>0{i + 1}</span>
+              <span className="font-mono" style={{ color: "#D58A80" }}>0{i + 1}</span>
               <h2 className="font-display text-xl font-bold mt-3">{b.title}</h2>
-              <p className="mt-2 leading-relaxed" style={{ color: "#8996A8" }}>{b.text}</p>
+              <p className="mt-2 leading-relaxed" style={{ color: "#C4A094" }}>{b.text}</p>
             </Card>
           ))}
         </div>
@@ -62,9 +62,9 @@ export default function Technology() {
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-7xl">
           <SectionHeading serifLead="next up —" title="AI roadmap" />
-          <p className="mb-6 max-w-3xl leading-relaxed" style={{ color: "#8996A8" }}>
+          <p className="mb-6 max-w-3xl leading-relaxed" style={{ color: "#C4A094" }}>
             Next, we&apos;re bringing AI into the tools our customers already use. The items below are{" "}
-            <strong style={{ color: "#EAF0F8" }}>in development</strong> — they are not live features today.
+            <strong style={{ color: "#F7F0E8" }}>in development</strong> — they are not live features today.
           </p>
           <div className="grid gap-5 md:grid-cols-3">
             {[
@@ -76,7 +76,7 @@ export default function Technology() {
                 <div className="card p-6 h-full">
                   <span className="badge badge-brand">In development</span>
                   <h3 className="font-display text-xl font-bold mt-4">{r.title}</h3>
-                  <p className="mt-2 leading-relaxed" style={{ color: "#8996A8" }}>{r.text}</p>
+                  <p className="mt-2 leading-relaxed" style={{ color: "#C4A094" }}>{r.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -108,12 +108,12 @@ export default function Technology() {
                 <motion.div
                   aria-hidden="true"
                   className="absolute left-0 right-0 top-[15px] hidden h-[2px] rounded-full md:block"
-                  style={{ background: "linear-gradient(90deg,#67D5E8,#A99AFB)", transformOrigin: "left", boxShadow: "0 0 10px rgba(103,213,232,0.4)" }}
+                  style={{ background: "linear-gradient(90deg,#D58A80,#C58B83)", transformOrigin: "left", boxShadow: "0 0 10px rgba(213, 138, 128,0.4)" }}
                   initial={{ scaleX: reduced ? 1 : 0 }}
                   animate={{ scaleX: diagramInView || reduced ? 1 : 0 }}
                   transition={{ duration: reduced ? 0.01 : 1.6, ease: [0.22, 1, 0.36, 1] }}
                 />
-                <ol className="relative grid gap-6 text-sm grid-cols-2" style={{ color: "#8996A8" }}>
+                <ol className="relative grid gap-6 text-sm grid-cols-2" style={{ color: "#C4A094" }}>
                   {[
                     ["Outlet PC", "POS installed on your own computer; billing works fully offline."],
                     ["Counter & kitchen", "Waiter phones send orders; KOTs print automatically."],
@@ -124,11 +124,11 @@ export default function Technology() {
                       <span
                         aria-hidden="true"
                         className="relative z-10 mb-4 flex h-[30px] w-[30px] items-center justify-center rounded-full font-mono text-sm font-bold"
-                        style={{ background: "#101827", border: "2px solid #67D5E8", color: "#A99AFB" }}
+                        style={{ background: "#35152F", border: "2px solid #D58A80", color: "#C58B83" }}
                       >
                         {i + 1}
                       </span>
-                      <span className="font-display block text-base font-bold" style={{ color: "#EAF0F8" }}>{t}</span>
+                      <span className="font-display block text-base font-bold" style={{ color: "#F7F0E8" }}>{t}</span>
                       <span className="mt-1 block leading-relaxed">{d}</span>
                     </li>
                   ))}

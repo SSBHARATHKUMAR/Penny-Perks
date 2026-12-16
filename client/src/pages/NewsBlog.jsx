@@ -19,12 +19,12 @@ function PostList({ type, title, serifLead, intro }) {
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-7xl">
           {posts === null ? (
-            <p style={{ color: "#8996A8" }}>Loading…</p>
+            <p style={{ color: "#C4A094" }}>Loading…</p>
           ) : posts.length === 0 ? (
             <Reveal>
               <div className="card p-8 text-center">
                 <h2 className="font-display text-2xl font-black">Nothing published yet</h2>
-                <p className="mt-3 mx-auto max-w-xl" style={{ color: "#8996A8" }}>
+                <p className="mt-3 mx-auto max-w-xl" style={{ color: "#C4A094" }}>
                   {type === "News"
                     ? "Company news will appear here once published through our newsroom."
                     : "Engineering and product stories will appear here once published."}
@@ -39,19 +39,19 @@ function PostList({ type, title, serifLead, intro }) {
                     <span className="badge badge-brand">{p.type}</span>
                     <h2 className="font-display text-xl font-bold mt-3">{p.title}</h2>
                     {p.publishedAt && (
-                      <p className="mt-1 text-xs font-mono" style={{ color: "#8996A8" }}>
+                      <p className="mt-1 text-xs font-mono" style={{ color: "#C4A094" }}>
                         {new Date(p.publishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                       </p>
                     )}
-                    <p className="mt-3 text-sm leading-relaxed" style={{ color: "#8996A8" }}>{p.excerpt}</p>
+                    <p className="mt-3 text-sm leading-relaxed" style={{ color: "#C4A094" }}>{p.excerpt}</p>
                     {p.body && <p className="mt-3 text-sm leading-relaxed whitespace-pre-line">{p.body}</p>}
                   </article>
                 </Reveal>
               ))}
             </div>
           )}
-          <p className="mt-10 text-sm" style={{ color: "#8996A8" }}>
-            Press enquiries: <Link to="/contact" className="font-semibold hover:text-[#A99AFB]">get in touch</Link>.
+          <p className="mt-10 text-sm" style={{ color: "#C4A094" }}>
+            Press enquiries: <Link to="/contact" className="font-semibold hover:text-[#C58B83]">get in touch</Link>.
             A press kit (logos, brand colours and company descriptions) will be available here once published.
           </p>
         </div>

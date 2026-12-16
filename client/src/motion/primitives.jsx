@@ -58,7 +58,7 @@ export function AnimatedCheck({ size = 72 }) {
   const reduced = usePrefersReducedMotion();
   if (reduced) {
     return (
-      <div aria-hidden="true" className="mx-auto flex items-center justify-center rounded-full" style={{ width: size, height: size, background: "#67D5E8", color: "#101827", fontSize: size * 0.5, fontWeight: 900 }}>
+      <div aria-hidden="true" className="mx-auto flex items-center justify-center rounded-full" style={{ width: size, height: size, background: "#D58A80", color: "#35152F", fontSize: size * 0.5, fontWeight: 900 }}>
         ✓
       </div>
     );
@@ -77,14 +77,14 @@ export function AnimatedCheck({ size = 72 }) {
     >
       <motion.circle
         cx="36" cy="36" r="32"
-        stroke="#67D5E8" strokeWidth="3"
+        stroke="#D58A80" strokeWidth="3"
         initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       />
       <motion.path
         d="M22 37.5 L32 47 L50 27"
-        stroke="#67D5E8" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"
+        stroke="#D58A80" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"
         initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
         transition={{ duration: 0.45, delay: 0.35, ease: "easeOut" }}

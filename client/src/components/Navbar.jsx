@@ -71,7 +71,7 @@ function LogoMark() {
     <span
       aria-hidden="true"
       className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] font-display text-lg font-black"
-      style={{ background: "#67D5E8", color: "#101827" }}
+      style={{ background: "#D58A80", color: "#35152F" }}
     >
       P
     </span>
@@ -123,7 +123,7 @@ export default function Navbar() {
     user?.role === "admin" ? "/admin/dashboard" : user?.role === "client" ? "/client/dashboard" : null;
 
   const linkCls =
-    "relative inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-[#C7D2E4] transition-colors duration-200 hover:text-white";
+    "relative inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-[#542638] transition-colors duration-200 hover:text-[#35152F]";
 
   return (
     <>
@@ -135,9 +135,9 @@ export default function Navbar() {
       >
         <div
           style={{
-            background: compact ? "rgba(16,24,39,0.97)" : "rgba(16,24,39,0.88)",
-            borderBottom: compact ? "1px solid #2A3547" : "1px solid rgba(42,53,71,0.5)",
-            boxShadow: compact ? "0 12px 32px rgba(2,6,16,0.35)" : "none",
+            background: compact ? "rgba(247, 240, 232, 0.97)" : "rgba(247, 240, 232, 0.9)",
+            borderBottom: compact ? "1px solid #E3CDBD" : "1px solid rgba(227, 205, 189, 0.55)",
+            boxShadow: compact ? "0 12px 32px rgba(36, 16, 31,0.35)" : "none",
             transition: "background-color 0.35s cubic-bezier(0.22,1,0.36,1), border-color 0.35s ease, box-shadow 0.35s ease",
           }}
         >
@@ -152,7 +152,7 @@ export default function Navbar() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold lg:hidden"
-              style={{ borderColor: "#3D4A61", color: "#EAF0F8", background: "transparent" }}
+              style={{ borderColor: "#C58B83", color: "#542638", background: "transparent" }}
             >
               {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
               {open ? "Close" : "Menu"}
@@ -161,8 +161,8 @@ export default function Navbar() {
             {/* Brand */}
             <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Penny Perks home">
               <LogoMark />
-              <span className="hidden font-display font-black tracking-tight whitespace-nowrap leading-none min-[400px]:inline" style={{ fontSize: "clamp(1rem, 2vw, 1.3rem)", color: "#EAF0F8" }}>
-                Penny<span style={{ color: "#67D5E8" }}> Perks</span>
+              <span className="hidden font-display font-black tracking-tight whitespace-nowrap leading-none min-[400px]:inline" style={{ fontSize: "clamp(1rem, 2vw, 1.3rem)", color: "#35152F" }}>
+                Penny<span style={{ color: "#793B58" }}> Perks</span>
               </span>
             </Link>
 
@@ -175,7 +175,7 @@ export default function Navbar() {
                     <NavLink
                       to={item.to}
                       aria-haspopup={item.children ? "true" : undefined}
-                      className={`${linkCls} ${active ? "text-white" : ""}`}
+                      className={`${linkCls} ${active ? "text-[#35152F]" : ""}`}
                     >
                       {item.label}
                       {item.children && (
@@ -184,22 +184,22 @@ export default function Navbar() {
                       <span
                         aria-hidden="true"
                         className="absolute bottom-0.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full transition-all duration-300 group-hover:w-5"
-                        style={{ width: active ? 20 : undefined, background: "#67D5E8" }}
+                        style={{ width: active ? 20 : undefined, background: "#D58A80" }}
                       />
                     </NavLink>
                     {item.children && (
                       <div className="invisible absolute left-1/2 top-full z-50 w-72 origin-top -translate-x-1/2 translate-y-1 scale-[0.98] pt-3 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:visible group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100">
-                        <div className="rounded-2xl border p-2 shadow-2xl" style={{ background: "#141E2E", borderColor: "#2A3547" }}>
+                        <div className="rounded-2xl border p-2 shadow-2xl" style={{ background: "#FFFDF8", borderColor: "#E3CDBD" }}>
                           {item.children.map((c) => {
                             const Icon = ICONS[c.icon] || LayoutGrid;
                             return (
-                              <Link key={c.to} to={c.to} className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/5">
-                                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style={{ background: "rgba(103,213,232,0.12)", color: "#67D5E8" }} aria-hidden="true">
+                              <Link key={c.to} to={c.to} className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[#F7F0E8]">
+                                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style={{ background: "rgba(213, 138, 128,0.18)", color: "#793B58" }} aria-hidden="true">
                                   <Icon size={17} />
                                 </span>
                                 <span>
-                                  <span className="block text-sm font-semibold text-white">{c.label}</span>
-                                  {c.desc && <span className="mt-0.5 block text-xs leading-snug" style={{ color: "#8996A8" }}>{c.desc}</span>}
+                                  <span className="block text-sm font-semibold text-[#35152F]">{c.label}</span>
+                                  {c.desc && <span className="mt-0.5 block text-xs leading-snug" style={{ color: "#887A76" }}>{c.desc}</span>}
                                 </span>
                               </Link>
                             );
@@ -234,7 +234,7 @@ export default function Navbar() {
             aria-modal="true"
             aria-label="Site menu"
             className="fixed inset-0 z-[60] overflow-y-auto lg:hidden"
-            style={{ background: "rgba(13,20,33,0.98)" }}
+            style={{ background: "rgba(36, 16, 31,0.98)" }}
             initial={{ opacity: 0, y: reduced ? 0 : -14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reduced ? 0 : -10 }}
@@ -244,8 +244,8 @@ export default function Navbar() {
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2.5">
                   <LogoMark />
-                  <span className="font-display text-lg font-black" style={{ color: "#EAF0F8" }}>
-                    Penny<span style={{ color: "#67D5E8" }}> Perks</span>
+                  <span className="font-display text-lg font-black" style={{ color: "#F7F0E8" }}>
+                    Penny<span style={{ color: "#D58A80" }}> Perks</span>
                   </span>
                 </span>
                 <button
@@ -253,7 +253,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
                   className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold"
-                  style={{ background: "#67D5E8", color: "#101827" }}
+                  style={{ background: "#D58A80", color: "#35152F" }}
                 >
                   <X size={17} aria-hidden /> Close
                 </button>
@@ -271,22 +271,22 @@ export default function Navbar() {
                   return (
                     <motion.div key={l.to} variants={reduced ? undefined : menuItem}>
                       <NavLink to={l.to} className="group flex items-center gap-3.5 rounded-2xl px-3 py-3 transition-colors hover:bg-white/5">
-                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgba(103,213,232,0.12)", color: "#67D5E8" }} aria-hidden="true">
+                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgba(213, 138, 128,0.12)", color: "#D58A80" }} aria-hidden="true">
                           <Icon size={18} />
                         </span>
-                        <span className="font-display text-xl font-bold transition-transform duration-300 group-hover:translate-x-1" style={{ color: "#EAF0F8" }}>{l.label}</span>
-                        <ArrowRight size={16} aria-hidden className="ml-auto opacity-40 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" style={{ color: "#67D5E8" }} />
+                        <span className="font-display text-xl font-bold transition-transform duration-300 group-hover:translate-x-1" style={{ color: "#F7F0E8" }}>{l.label}</span>
+                        <ArrowRight size={16} aria-hidden className="ml-auto opacity-40 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" style={{ color: "#D58A80" }} />
                       </NavLink>
                     </motion.div>
                   );
                 })}
               </motion.nav>
 
-              <div className="mt-6 px-3 pt-6" style={{ borderTop: "1px solid #2A3547" }}>
+              <div className="mt-6 px-3 pt-6" style={{ borderTop: "1px solid #63384E" }}>
                 <p className="eyebrow" style={{ fontSize: "0.65rem" }}>Portals</p>
                 <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
-                  <Link to="/client/login" className="link-sweep" style={{ color: "#EAF0F8" }}>Client login</Link>
-                  <Link to="/admin/login" className="link-sweep" style={{ color: "#EAF0F8" }}>Admin login</Link>
+                  <Link to="/client/login" className="link-sweep" style={{ color: "#F7F0E8" }}>Client login</Link>
+                  <Link to="/admin/login" className="link-sweep" style={{ color: "#F7F0E8" }}>Admin login</Link>
                 </div>
                 <Link to="/contact" className="btn-primary mt-8 w-full sm:w-auto">
                   Let&apos;s Talk <ArrowRight size={16} aria-hidden />
