@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
-  ArrowRight, BookOpen, Briefcase, ChevronDown, GraduationCap, Info, LayoutGrid,
-  Mail, Menu, MonitorSmartphone, Newspaper, PenLine, ShieldCheck, Users, UtensilsCrossed, X,
+  ArrowRight, BookOpen, Briefcase, ChevronDown, Info, LayoutGrid,
+  Mail, Menu, MonitorSmartphone, Newspaper, Users, X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAuth } from "../context/AuthContext";
@@ -12,22 +12,16 @@ const ICONS = {
   pos: MonitorSmartphone,
   lms: BookOpen,
   all: LayoutGrid,
-  restaurants: UtensilsCrossed,
-  education: GraduationCap,
   about: Info,
   team: Users,
   careers: Briefcase,
   news: Newspaper,
-  blog: PenLine,
-  trust: ShieldCheck,
   contact: Mail,
 };
 
 const LINKS = [
   { to: "/products/pos", label: "Penny Perks POS", icon: "pos" },
   { to: "/products/lms", label: "Penny Perks LMS", icon: "lms" },
-  { to: "/solutions/restaurants", label: "Restaurants", icon: "restaurants" },
-  { to: "/solutions/education", label: "Education", icon: "education" },
   { to: "/services", label: "Services", icon: "all" },
   { to: "/customers", label: "Customers", icon: "team" },
   { to: "/about", label: "About", icon: "about" },
@@ -35,7 +29,6 @@ const LINKS = [
   { to: "/technology", label: "Technology", icon: "pos" },
   { to: "/careers", label: "Careers", icon: "careers" },
   { to: "/news", label: "Newsroom", icon: "news" },
-  { to: "/blog", label: "Blog", icon: "blog" },
   { to: "/contact", label: "Contact", icon: "contact" },
 ];
 
@@ -49,14 +42,6 @@ const DESKTOP_NAV = [
       { to: "/products", label: "All products", desc: "Including what's next", icon: "all" },
     ],
   },
-  {
-    label: "Solutions",
-    to: "/solutions/restaurants",
-    children: [
-      { to: "/solutions/restaurants", label: "Restaurants", desc: "Counter to kitchen to delivery apps", icon: "restaurants" },
-      { to: "/solutions/education", label: "Education", desc: "Campus software, starting with libraries", icon: "education" },
-    ],
-  },
   { label: "Services", to: "/services" },
   { label: "Customers", to: "/customers" },
   {
@@ -67,8 +52,6 @@ const DESKTOP_NAV = [
       { to: "/team", label: "Team", desc: "The engineers behind the products", icon: "team" },
       { to: "/customers", label: "Customers", desc: "Work we're proud of", icon: "team" },
       { to: "/news", label: "Newsroom", desc: "Company announcements", icon: "news" },
-      { to: "/blog", label: "Blog", desc: "Notes from the team", icon: "blog" },
-      { to: "/trust", label: "Trust & security", desc: "How we protect your data", icon: "trust" },
     ],
   },
   { label: "Careers", to: "/careers" },
@@ -300,11 +283,10 @@ export default function Navbar() {
               </motion.nav>
 
               <div className="mt-6 px-3 pt-6" style={{ borderTop: "1px solid #2A3547" }}>
-                <p className="eyebrow" style={{ fontSize: "0.65rem" }}>Portals &amp; trust</p>
+                <p className="eyebrow" style={{ fontSize: "0.65rem" }}>Portals</p>
                 <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
                   <Link to="/client/login" className="link-sweep" style={{ color: "#EAF0F8" }}>Client login</Link>
                   <Link to="/admin/login" className="link-sweep" style={{ color: "#EAF0F8" }}>Admin login</Link>
-                  <Link to="/trust" className="link-sweep" style={{ color: "#EAF0F8" }}>Trust &amp; security</Link>
                 </div>
                 <Link to="/contact" className="btn-primary mt-8 w-full sm:w-auto">
                   Let&apos;s Talk <ArrowRight size={16} aria-hidden />

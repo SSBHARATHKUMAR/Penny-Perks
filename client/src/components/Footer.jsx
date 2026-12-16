@@ -16,14 +16,6 @@ const COLUMNS = [
     ],
   },
   {
-    title: "Solutions",
-    links: [
-      { to: "/solutions/restaurants", label: "Restaurants" },
-      { to: "/solutions/education", label: "Education" },
-      { to: "/services", label: "Services" },
-    ],
-  },
-  {
     title: "Company",
     links: [
       { to: "/about", label: "About" },
@@ -37,8 +29,6 @@ const COLUMNS = [
     links: [
       { to: "/technology", label: "Technology and AI" },
       { to: "/news", label: "Newsroom" },
-      { to: "/blog", label: "Blog" },
-      { to: "/trust", label: "Trust and security" },
     ],
   },
   {
@@ -59,7 +49,7 @@ export default function Footer() {
   return (
     <footer className="mt-24" style={{ borderTop: "1px solid #2A3547", background: "#0D1420" }}>
       <div className="mx-auto max-w-7xl px-5 pt-16 pb-8">
-        <div className="grid gap-10 md:grid-cols-6">
+        <div className="grid gap-10 md:grid-cols-5">
           <div className="md:col-span-1">
             <p className="font-display text-xl font-black">
               Penny<span style={{ color: "#67D5E8" }}> Perks</span>

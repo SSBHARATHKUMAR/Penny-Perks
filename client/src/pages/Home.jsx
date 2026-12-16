@@ -11,6 +11,7 @@ import { LmsConceptVisual } from "../components/ProductVisuals";
 import { Card } from "../components/Card";
 import { FUTURE_PRODUCTS, LMS, POS, WHY } from "../lib/content";
 import WorkCarousel from "../components/WorkCarousel";
+import SupportMarquee from "../components/SupportMarquee";
 import { usePrefersReducedMotion } from "../motion/primitives";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -284,6 +285,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* STARTUP SUPPORT — official program logos */}
+      <SupportMarquee />
 
       {/* MARQUEE — technology strip (pause on hover) */}
       <section className="marquee-hover overflow-hidden py-5" style={{ borderBottom: "1px solid #2A3547" }} aria-label="Technology highlights">
