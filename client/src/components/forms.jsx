@@ -5,7 +5,7 @@ export function Field({ label, error, children, hint }) {
     <div>
       <label className="field-label">{label}</label>
       {children}
-      {hint && !error && <p className="text-xs mt-1" style={{ color: "#C4A094" }}>{hint}</p>}
+      {hint && !error && <p className="text-xs mt-1" style={{ color: "#A6A29A" }}>{hint}</p>}
       {error && <p className="field-error" role="alert">{error}</p>}
     </div>
   );
@@ -39,7 +39,7 @@ export function FormStatus({ error, success }) {
           exit={{ opacity: 0, y: 4 }}
           transition={{ duration: 0.25 }}
           className="rounded-xl px-4 py-3 text-sm"
-          style={{ border: "1px solid #8A4A3E", color: "#E7B7A5", background: "#35152F" }}
+          style={{ border: "1px solid #8A3E35", color: "#E0C994", background: "#080808" }}
         >
           {error}
         </motion.p>
@@ -52,7 +52,7 @@ export function FormStatus({ error, success }) {
           exit={{ opacity: 0, y: 4 }}
           transition={{ duration: 0.25 }}
           className="rounded-xl px-4 py-3 text-sm"
-          style={{ border: "1px solid #6E7F5C", color: "#D8C3AC", background: "#2A2027" }}
+          style={{ border: "1px solid #6F8A5B", color: "#D6B77D", background: "#171717" }}
         >
           {success}
         </motion.p>

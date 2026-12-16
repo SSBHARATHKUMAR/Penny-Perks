@@ -44,20 +44,20 @@ export default function Trust() {
             {PRACTICES.map((p, i) => (
               <Reveal key={p.title}>
                 <div className="card p-6 h-full">
-                  <span className="font-mono" style={{ color: "#D58A80" }}>0{i + 1}</span>
+                  <span className="font-mono" style={{ color: "#C5A46D" }}>0{i + 1}</span>
                   <h2 className="font-display text-xl font-bold mt-3">{p.title}</h2>
-                  <p className="mt-2 leading-relaxed" style={{ color: "#C4A094" }}>{p.text}</p>
+                  <p className="mt-2 leading-relaxed" style={{ color: "#A6A29A" }}>{p.text}</p>
                 </div>
               </Reveal>
             ))}
           </div>
           <Reveal className="mt-10">
             <div className="card p-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <p className="leading-relaxed" style={{ color: "#C4A094" }}>
+              <p className="leading-relaxed" style={{ color: "#A6A29A" }}>
                 Read the detail in our{" "}
-                <Link to="/privacy" className="font-semibold hover:text-[#C58B83]">Privacy Policy</Link>{" "}
+                <Link to="/privacy" className="font-semibold hover:text-[#D6B77D]">Privacy Policy</Link>{" "}
                 (DPDP Act, 2023) and{" "}
-                <Link to="/terms" className="font-semibold hover:text-[#C58B83]">Terms of Service</Link>.
+                <Link to="/terms" className="font-semibold hover:text-[#D6B77D]">Terms of Service</Link>.
                 Security question? Email support@pennyperks.in.
               </p>
               <Link to="/contact" className="btn-primary shrink-0">Talk to us</Link>

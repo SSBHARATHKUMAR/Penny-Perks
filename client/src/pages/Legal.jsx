@@ -11,13 +11,13 @@ function LegalShell({ title, eyebrow, updated, children }) {
           <p
             className="rounded-xl px-4 py-3 text-sm mb-8"
             role="note"
-            style={{ border: "1px solid #8A5F45", color: "#F0D7CC", background: "#35152F" }}
+            style={{ border: "1px solid #8A5F45", color: "#EDE4D2", background: "#080808" }}
           >
             Draft for company review: this wording must be reviewed by a qualified legal advisor
             (company secretary / counsel) before it is relied on publicly.
           </p>
           <Reveal>
-            <div className="prose-legal space-y-6 leading-relaxed" style={{ color: "#EAD9CE" }}>
+            <div className="prose-legal space-y-6 leading-relaxed" style={{ color: "#F6F3EC" }}>
               {children}
             </div>
           </Reveal>
@@ -28,7 +28,7 @@ function LegalShell({ title, eyebrow, updated, children }) {
 }
 
 const H = ({ children }) => (
-  <h2 className="font-display text-2xl font-black pt-4" style={{ color: "#F7F0E8" }}>{children}</h2>
+  <h2 className="font-display text-2xl font-black pt-4" style={{ color: "#F6F3EC" }}>{children}</h2>
 );
 
 export function PrivacyPage() {
@@ -41,11 +41,11 @@ export function PrivacyPage() {
       </p>
       <H>1. What we collect</H>
       <p>
-        <strong style={{ color: "#F7F0E8" }}>Enquiry &amp; demo forms:</strong> name, business name, email,
-        phone, city, business type and your message. <strong style={{ color: "#F7F0E8" }}>Internship
+        <strong style={{ color: "#F6F3EC" }}>Enquiry &amp; demo forms:</strong> name, business name, email,
+        phone, city, business type and your message. <strong style={{ color: "#F6F3EC" }}>Internship
         applications:</strong> the details you submit, including your resume if you upload one.{" "}
-        <strong style={{ color: "#F7F0E8" }}>Client accounts:</strong> name, email, company and account
-        activity needed to run your dashboard. <strong style={{ color: "#F7F0E8" }}>Product data (POS):</strong>{" "}
+        <strong style={{ color: "#F6F3EC" }}>Client accounts:</strong> name, email, company and account
+        activity needed to run your dashboard. <strong style={{ color: "#F6F3EC" }}>Product data (POS):</strong>{" "}
         billing data for Penny Perks POS is stored on your outlet&apos;s own PC and synced securely; it
         remains your data.
       </p>
@@ -59,7 +59,7 @@ export function PrivacyPage() {
       <p>
         You may request access to, correction of, or erasure of your personal data, and you may
         withdraw consent for optional communications. Write to{" "}
-        <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>{" "}
+        <a className="font-semibold hover:text-[#D6B77D]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>{" "}
         and we will respond within a reasonable period. Where required, you may also approach the
         Data Protection Board of India.
       </p>
@@ -136,7 +136,7 @@ export function TermsPage() {
       <p>These terms are governed by the laws of India.</p>
       <H>8. Contact</H>
       <p>
-        Questions: <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>
+        Questions: <a className="font-semibold hover:text-[#D6B77D]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>
       </p>
     </LegalShell>
   );
@@ -169,7 +169,7 @@ export function RefundsPage() {
       </p>
       <H>4. How to request</H>
       <p>
-        Email <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.sales}`}>{COMPANY.emails.sales}</a>{" "}
+        Email <a className="font-semibold hover:text-[#D6B77D]" href={`mailto:${COMPANY.emails.sales}`}>{COMPANY.emails.sales}</a>{" "}
         with your business name, invoice/order details and the reason. We will confirm the outcome by email.
       </p>
       <H>5. Chargebacks &amp; disputes</H>

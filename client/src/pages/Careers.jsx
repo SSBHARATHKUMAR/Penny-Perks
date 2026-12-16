@@ -71,9 +71,10 @@ export default function Careers() {
   };
 
   return (
-    <>
+    <div className="light-page">
       <Seo title="Careers" description="Build software that small businesses actually love. Apply for internships at Penny Perks." />
       <PageHero
+        tone="light"
         serifLead="build software people love —"
         title="Careers"
         lead="Build software that small businesses actually love. We are a young team that ships fast, talks to customers, and owns what it builds. If that sounds like you, we'd like to hear from you."
@@ -82,18 +83,36 @@ export default function Careers() {
       <section className="relative overflow-hidden px-5 pb-16">
         <ScrollWord tone="dark" className="absolute -left-6 top-24 text-[clamp(7rem,17vw,14rem)]">GROW</ScrollWord>
         <div className="relative mx-auto max-w-7xl">
-          <SectionHeading title="Why join Penny Perks" />
-          <div className="grid items-stretch gap-6 lg:grid-cols-[0.85fr_1.5fr]">
+          <SectionHeading tone="light" serifLead="work that ships —" title="Why join Penny Perks" />
+          <div className="grid items-stretch gap-6 lg:grid-cols-[1fr_1.25fr]">
             <Reveal dir="left">
-              <PhotoFigure
-                direction="left"
-                parallax={1}
-                pattern="drift"
-                src="/images/code-desk.jpg"
-                alt="An engineer's desk with two monitors showing code and dashboards, a notebook, headphones and a phone — illustrative workspace photo."
-                caption="Illustrative workspace — build software real customers use, and own it end to end."
-                imgClassName="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[320px]"
-              />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <PhotoFigure
+                  direction="left"
+                  parallax={1}
+                  pattern="drift"
+                  src="/images/photos/careers-workplace.webp"
+                  webpSrc="/images/photos/careers-workplace.webp"
+                  srcSet="/images/photos/careers-workplace-800.webp 800w, /images/photos/careers-workplace.webp 1600w"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 300px"
+                  alt="Real photograph of a bright, modern workplace with people working together at desks."
+                  caption="Real workplace photography — calm, focused and close to the customers we build for."
+                  badge="REAL WORKPLACE PHOTO"
+                  imgClassName="aspect-[4/3]"
+                />
+                <div className="hidden sm:block">
+                  <PhotoFigure
+                    direction="up"
+                    parallax={1}
+                    pattern="zoom"
+                    src="/images/code-desk.jpg"
+                    alt="An engineer's desk with two monitors showing code and dashboards, a notebook, headphones and a phone — illustrative workspace photo."
+                    caption="Illustrative workspace — build software real customers use, and own it end to end."
+                    badge="ILLUSTRATIVE PHOTO"
+                    imgClassName="aspect-[4/3]"
+                  />
+                </div>
+              </div>
             </Reveal>
             <div className="grid gap-5 sm:grid-cols-2">
             {[
@@ -103,10 +122,10 @@ export default function Careers() {
               ["Flexible hours around college", "Built for students who are still studying."],
             ].map(([t, x], i) => (
               <Reveal key={t} delay={i * 0.08}>
-                <div className="card card-static career-card p-6 h-full">
-                  <span className="font-mono" style={{ color: "#D58A80" }}>0{i + 1}</span>
-                  <h3 className="font-display text-lg font-bold mt-3">{t}</h3>
-                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "#C4A094" }}>{x}</p>
+                <div className="card card-light card-static career-card p-6 h-full">
+                  <span className="font-mono" style={{ color: "#C5A46D" }}>0{i + 1}</span>
+                  <h3 className="font-display text-lg font-bold mt-3" style={{ color: "#080808" }}>{t}</h3>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "#625D53" }}>{x}</p>
                 </div>
               </Reveal>
             ))}
@@ -117,17 +136,17 @@ export default function Careers() {
 
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading title="Open roles & internships" />
+          <SectionHeading tone="light" serifLead="openings —" title="Open roles & internships" />
           {jobs.length === 0 ? (
             <Reveal>
-              <div className="card p-7">
-                <p className="leading-relaxed" style={{ color: "#C4A094" }}>
+              <div className="card card-light p-7">
+                <p className="leading-relaxed" style={{ color: "#625D53" }}>
                   No specific openings are listed right now. We still welcome general applications —
                   especially for software engineering (full-stack), sales &amp; customer success, and design
                   internships. Use the form below, or write to{" "}
-                  <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a>.
+                  <a className="font-semibold hover:text-[#8C6D3F]" style={{ color: "#8C6D3F" }} href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a>.
                 </p>
-                <p className="mt-3 text-sm" style={{ color: "#C4A094" }}>
+                <p className="mt-3 text-sm" style={{ color: "#77726A" }}>
                   Stipend, location and duration for each role are confirmed in writing before you start.
                 </p>
               </div>
@@ -136,12 +155,12 @@ export default function Careers() {
             <div className="grid gap-5 md:grid-cols-2">
               {jobs.map((j, i) => (
                 <Reveal key={j._id} delay={i * 0.1}>
-                  <div className="card card-static p-6 h-full">
-                    <span className="badge">{j.type}</span>
-                    <h3 className="font-display text-xl font-bold mt-3">{j.title}</h3>
-                    <p className="mt-1 text-sm font-mono" style={{ color: "#C58B83" }}>{[j.department, j.location].filter(Boolean).join(" · ")}</p>
-                    {j.description && <p className="mt-3 text-sm leading-relaxed" style={{ color: "#C4A094" }}>{j.description}</p>}
-                    {j.requirements && <p className="mt-2 text-sm leading-relaxed" style={{ color: "#C4A094" }}>You&apos;ll need: {j.requirements}</p>}
+                  <div className="card card-light card-static p-6 h-full">
+                    <span className="badge" style={{ borderColor: "#C5A46D", color: "#5E4A24" }}>{j.type}</span>
+                    <h3 className="font-display text-xl font-bold mt-3" style={{ color: "#080808" }}>{j.title}</h3>
+                    <p className="mt-1 text-sm font-mono" style={{ color: "#8C6D3F" }}>{[j.department, j.location].filter(Boolean).join(" · ")}</p>
+                    {j.description && <p className="mt-3 text-sm leading-relaxed" style={{ color: "#625D53" }}>{j.description}</p>}
+                    {j.requirements && <p className="mt-2 text-sm leading-relaxed" style={{ color: "#625D53" }}>You&apos;ll need: {j.requirements}</p>}
                     <a href="#apply" className="btn-text mt-4">Apply for this role <span aria-hidden="true">→</span></a>
                   </div>
                 </Reveal>
@@ -153,18 +172,34 @@ export default function Careers() {
 
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading title="How hiring works" eyebrow="Apply · a short call · a small take-home task · meet the team" />
+          <SectionHeading tone="light" title="How hiring works" eyebrow="Apply · a short call · a small take-home task · meet the team" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["01", "Apply", "Send your details and, if you have one, a resume or portfolio."],
+              ["02", "Short call", "A quick conversation about what you want to learn and build."],
+              ["03", "Small task", "A focused take-home task that reflects real work — never unpaid production work."],
+              ["04", "Meet the team", "Meet the engineers you would work with and ask us anything."],
+            ].map(([no, title, text]) => (
+              <Reveal key={no}>
+                <div className="card card-light card-static p-5 h-full">
+                  <span className="font-mono text-sm" style={{ color: "#8C6D3F" }}>{no}</span>
+                  <h3 className="font-display text-lg font-bold mt-2" style={{ color: "#080808" }}>{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "#625D53" }}>{text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section id="apply" className="scroll-mt-28 px-5 pb-10">
+      <section id="apply" className="scroll-mt-28 px-5 pb-16">
         <div className="mx-auto max-w-3xl">
-          <SectionHeading serifLead="apply now —" title="Application form" />
+          <SectionHeading tone="light" serifLead="apply now —" title="Application form" />
           <form onSubmit={submit} noValidate className="card space-y-4 p-6 md:p-8" aria-label="Internship application form">
             <div>
-              <div className="flex items-center justify-between text-xs font-mono" style={{ color: "#C4A094" }}>
+              <div className="flex items-center justify-between text-xs font-mono" style={{ color: "#A6A29A" }}>
                 <span>APPLICATION PROGRESS</span>
-                <span style={{ color: "#C58B83" }}>{Math.round(([form.fullName, form.email, form.phone, form.college].filter((v) => v.trim()).length / 4) * 100)}%</span>
+                <span style={{ color: "#D6B77D" }}>{Math.round(([form.fullName, form.email, form.phone, form.college].filter((v) => v.trim()).length / 4) * 100)}%</span>
               </div>
               <div className="progress-track mt-2" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(([form.fullName, form.email, form.phone, form.college].filter((v) => v.trim()).length / 4) * 100)} aria-label="Application completion">
                 <div
@@ -223,11 +258,10 @@ export default function Careers() {
                   const dropped = e.dataTransfer.files?.[0];
                   if (dropped) setFile(dropped);
                 }}
-               
                 style={{
                   borderRadius: 14,
-                  border: dragOver ? "2px dashed #D58A80" : "1px dashed #8A6A72",
-                  background: dragOver ? "rgba(213, 138, 128,0.08)" : "transparent",
+                  border: dragOver ? "2px dashed #C5A46D" : "1px dashed #4F493F",
+                  background: dragOver ? "rgba(197, 164, 109, 0.08)" : "transparent",
                   padding: 6,
                   transition: "all 0.25s ease",
                   transform: dragOver ? "scale(1.01)" : "none",
@@ -255,6 +289,6 @@ export default function Careers() {
           </form>
         </div>
       </section>
-    </>
+    </div>
   );
 }

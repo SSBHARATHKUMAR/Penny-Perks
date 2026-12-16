@@ -22,15 +22,15 @@ export default function Team() {
   const team = (members || []).filter((m) => m.category !== "Leadership");
 
   const Card = ({ m, large }) => (
-    <div className="card group p-6 h-full transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D58A80]">
+    <div className="card group p-6 h-full transition-all duration-500 hover:-translate-y-1.5 hover:border-[#C5A46D]">
       <div
         className="mx-auto flex items-center justify-center rounded-full font-display font-black"
         style={{
           width: large ? 112 : 80,
           height: large ? 112 : 80,
-          background: "#35152F",
-          border: "1px solid #333",
-          color: "#D58A80",
+          background: "#080808",
+          border: "1px solid #303030",
+          color: "#C5A46D",
           fontSize: large ? "2rem" : "1.4rem",
           overflow: "hidden",
         }}
@@ -42,11 +42,11 @@ export default function Team() {
         )}
       </div>
       <h3 className="font-display text-xl font-bold mt-4 text-center">{m.name}</h3>
-      <p className="text-center text-sm font-semibold" style={{ color: "#C58B83" }}>{m.designation}</p>
-      {m.bio && <p className="mt-3 text-sm leading-relaxed text-center" style={{ color: "#C4A094" }}>{m.bio}</p>}
+      <p className="text-center text-sm font-semibold" style={{ color: "#D6B77D" }}>{m.designation}</p>
+      {m.bio && <p className="mt-3 text-sm leading-relaxed text-center" style={{ color: "#A6A29A" }}>{m.bio}</p>}
       {m.linkedinUrl && (
         <p className="mt-3 text-center">
-          <a href={m.linkedinUrl} target="_blank" rel="noreferrer" aria-label={`${m.name} on LinkedIn`} className="inline-flex items-center gap-1 text-sm font-semibold hover:text-[#C58B83]">
+          <a href={m.linkedinUrl} target="_blank" rel="noreferrer" aria-label={`${m.name} on LinkedIn`} className="inline-flex items-center gap-1 text-sm font-semibold hover:text-[#D6B77D]">
             <LinkedinIcon size={15} /> LinkedIn
           </a>
         </p>
@@ -65,17 +65,17 @@ export default function Team() {
       <section className="px-5 pb-20">
         <div className="mx-auto max-w-7xl">
           {members === null ? (
-            <p style={{ color: "#C4A094" }}>Loading team profiles…</p>
+            <p style={{ color: "#A6A29A" }}>Loading team profiles…</p>
           ) : members.length === 0 ? (
             <Reveal>
               <div className="card p-8 md:p-10 text-center">
                 <h2 className="font-display text-2xl font-black">Profiles coming soon</h2>
-                <p className="mt-3 mx-auto max-w-2xl leading-relaxed" style={{ color: "#C4A094" }}>
+                <p className="mt-3 mx-auto max-w-2xl leading-relaxed" style={{ color: "#A6A29A" }}>
                   We publish team names and photographs only with each person&apos;s written consent.
                   Leadership and team profiles will appear here once they are ready — managed by our
                   admin team, without changing this website&apos;s code.
                 </p>
-                <p className="mt-4 font-mono text-sm" style={{ color: "#C58B83" }}>9 engineers · Tamil Nadu, India</p>
+                <p className="mt-4 font-mono text-sm" style={{ color: "#D6B77D" }}>9 engineers · Tamil Nadu, India</p>
               </div>
             </Reveal>
           ) : (

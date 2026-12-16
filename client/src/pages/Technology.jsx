@@ -36,9 +36,9 @@ export default function Technology() {
         <div className="mx-auto max-w-7xl grid gap-5 md:grid-cols-3">
           {BLOCKS.map((b, i) => (
             <Card key={b.title} delay={i * 0.09} direction={i % 2 === 0 ? "left" : "right"} staticCard className="p-6">
-              <span className="font-mono" style={{ color: "#D58A80" }}>0{i + 1}</span>
+              <span className="font-mono" style={{ color: "#C5A46D" }}>0{i + 1}</span>
               <h2 className="font-display text-xl font-bold mt-3">{b.title}</h2>
-              <p className="mt-2 leading-relaxed" style={{ color: "#C4A094" }}>{b.text}</p>
+              <p className="mt-2 leading-relaxed" style={{ color: "#A6A29A" }}>{b.text}</p>
             </Card>
           ))}
         </div>
@@ -46,26 +46,46 @@ export default function Technology() {
 
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-7xl">
-          <Reveal dir="up" delay={0.05}>
-            <PhotoFigure
-              direction="left"
-              parallax={2}
-              pattern="zoom"
-              src="/images/workflow-devices.jpg"
-              alt="Workflow and operations screens across a monitor, laptop, tablets and a phone on a dark desk — illustrative preview."
-              caption="Illustrative multi-device setup — the outlet PC, counter screens and phones stay in sync when internet is available, and keep working when it isn't."
-              imgClassName="aspect-[16/9] lg:aspect-[21/9]"
-            />
-          </Reveal>
+          <SectionHeading serifLead="inside the build —" title="Technical craft, on real desks" />
+          <div className="grid items-stretch gap-5 lg:grid-cols-2">
+            <Reveal dir="left" delay={0.05}>
+              <PhotoFigure
+                direction="left"
+                parallax={2}
+                pattern="zoom"
+                src="/images/photos/technology-workspace.webp"
+                webpSrc="/images/photos/technology-workspace.webp"
+                srcSet="/images/photos/technology-workspace-800.webp 800w, /images/photos/technology-workspace.webp 1600w"
+                sizes="(max-width: 1024px) 100vw, 600px"
+                alt="Real photograph of a software workspace with a laptop showing code and notes on a wooden desk."
+                caption="Real workspace photography — where our engineers design, test and ship."
+                badge="REAL WORKSPACE PHOTO"
+                imgClassName="aspect-[16/10] lg:aspect-[4/3]"
+                tilt
+              />
+            </Reveal>
+            <Reveal dir="right" delay={0.12}>
+              <PhotoFigure
+                direction="right"
+                parallax={1}
+                pattern="drift"
+                src="/images/workflow-devices.jpg"
+                alt="Workflow and operations screens across a monitor, laptop, tablets and a phone on a dark desk — illustrative preview."
+                caption="Illustrative multi-device setup — the outlet PC, counter screens and phones stay in sync when internet is available, and keep working when it isn't."
+                badge="ILLUSTRATIVE PREVIEW"
+                imgClassName="aspect-[16/10] lg:aspect-[4/3]"
+              />
+            </Reveal>
+          </div>
         </div>
       </section>
 
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-7xl">
           <SectionHeading serifLead="next up —" title="AI roadmap" />
-          <p className="mb-6 max-w-3xl leading-relaxed" style={{ color: "#C4A094" }}>
+          <p className="mb-6 max-w-3xl leading-relaxed" style={{ color: "#A6A29A" }}>
             Next, we&apos;re bringing AI into the tools our customers already use. The items below are{" "}
-            <strong style={{ color: "#F7F0E8" }}>in development</strong> — they are not live features today.
+            <strong style={{ color: "#F6F3EC" }}>in development</strong> — they are not live features today.
           </p>
           <div className="grid gap-5 md:grid-cols-3">
             {[
@@ -77,7 +97,7 @@ export default function Technology() {
                 <div className="card p-6 h-full">
                   <span className="badge badge-brand">In development</span>
                   <h3 className="font-display text-xl font-bold mt-4">{r.title}</h3>
-                  <p className="mt-2 leading-relaxed" style={{ color: "#C4A094" }}>{r.text}</p>
+                  <p className="mt-2 leading-relaxed" style={{ color: "#A6A29A" }}>{r.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -110,12 +130,12 @@ export default function Technology() {
                 <motion.div
                   aria-hidden="true"
                   className="absolute left-0 right-0 top-[15px] hidden h-[2px] rounded-full md:block"
-                  style={{ background: "linear-gradient(90deg,#D58A80,#C58B83)", transformOrigin: "left", boxShadow: "0 0 10px rgba(213, 138, 128,0.4)" }}
+                  style={{ background: "linear-gradient(90deg,#C5A46D,#D6B77D)", transformOrigin: "left", boxShadow: "0 0 10px rgba(197, 164, 109,0.4)" }}
                   initial={{ scaleX: reduced ? 1 : 0 }}
                   animate={{ scaleX: diagramInView || reduced ? 1 : 0 }}
                   transition={{ duration: reduced ? 0.01 : 1.6, ease: [0.22, 1, 0.36, 1] }}
                 />
-                <ol className="relative grid gap-6 text-sm grid-cols-2" style={{ color: "#C4A094" }}>
+                <ol className="relative grid gap-6 text-sm grid-cols-2" style={{ color: "#A6A29A" }}>
                   {[
                     ["Outlet PC", "POS installed on your own computer; billing works fully offline."],
                     ["Counter & kitchen", "Waiter phones send orders; KOTs print automatically."],
@@ -126,11 +146,11 @@ export default function Technology() {
                       <span
                         aria-hidden="true"
                         className="relative z-10 mb-4 flex h-[30px] w-[30px] items-center justify-center rounded-full font-mono text-sm font-bold"
-                        style={{ background: "#35152F", border: "2px solid #D58A80", color: "#C58B83" }}
+                        style={{ background: "#080808", border: "2px solid #C5A46D", color: "#D6B77D" }}
                       >
                         {i + 1}
                       </span>
-                      <span className="font-display block text-base font-bold" style={{ color: "#F7F0E8" }}>{t}</span>
+                      <span className="font-display block text-base font-bold" style={{ color: "#F6F3EC" }}>{t}</span>
                       <span className="mt-1 block leading-relaxed">{d}</span>
                     </li>
                   ))}

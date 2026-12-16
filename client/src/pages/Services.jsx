@@ -4,7 +4,7 @@ import { ArrowRight, Globe, MonitorPlay, Workflow } from "lucide-react";
 
 const SERVICE_ICONS = [Globe, MonitorPlay, Workflow];
 import { motion, useInView } from "framer-motion";
-import { PhotoFigure, Reveal, Seo, PageHero } from "../components/ui";
+import { PhotoFigure, Reveal, Seo, PageHero, SectionHeading } from "../components/ui";
 import HorizontalStory from "../components/HorizontalStory";
 import { usePrefersReducedMotion } from "../motion/primitives";
 import { SERVICES } from "../lib/content";
@@ -15,65 +15,115 @@ export default function Services() {
   const listInView = useInView(listRef, { once: true, amount: 0.3 });
 
   return (
-    <>
+    <div className="light-page">
       <Seo title="Services" description="Alongside our products, we design and build custom software for institutions and businesses." />
       <PageHero
+        tone="light"
         serifLead="alongside our products —"
         title="Services"
-        lead="Alongside our products, we design and build custom software for institutions and businesses."
+        lead="Alongside our products, we design and build custom software for institutions and businesses — web platforms, court display systems and business software shaped around how you already work."
       />
+
       <section className="px-5 pb-16">
-        <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-[1.65fr_1fr]">
-        <div ref={listRef} className="relative space-y-5 pl-8 md:pl-14">
-          {/* Connecting line draws through the service sequence */}
-          <motion.div
-            aria-hidden="true"
-            className="absolute bottom-8 left-3 top-8 w-[2px] rounded-full md:left-5"
-            style={{ background: "linear-gradient(180deg,#D58A80,#C58B83)", transformOrigin: "top", boxShadow: "0 0 10px rgba(213, 138, 128,0.4)" }}
-            initial={{ scaleY: reduced ? 1 : 0 }}
-            animate={{ scaleY: listInView || reduced ? 1 : 0 }}
-            transition={{ duration: reduced ? 0.01 : 1.6, ease: [0.22, 1, 0.36, 1] }}
-          />
-          {SERVICES.map((s, i) => {
-            const Icon = SERVICE_ICONS[i] || Globe;
-            return (
-            <Reveal key={s.no} delay={i * 0.1} dir={i % 2 === 0 ? "left" : "right"}>
-              <div className="card card-accent group grid gap-4 p-7 md:grid-cols-[80px_1fr_auto] md:items-center md:p-9">
-                <span className="flex flex-col items-start gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5" style={{ background: "rgba(213, 138, 128,0.12)", color: "#D58A80" }} aria-hidden="true">
-                    <Icon size={20} />
-                  </span>
-                  <span className="font-mono text-2xl transition-all duration-500 group-hover:translate-x-2 group-hover:text-[#C58B83]" style={{ color: "#D58A80" }}>{s.no}</span>
-                </span>
-                <div>
-                  <h2 className="font-display text-2xl md:text-3xl font-black">{s.title}</h2>
-                  <p className="mt-2 max-w-2xl leading-relaxed" style={{ color: "#C4A094" }}>{s.text}</p>
-                </div>
-                <Link to="/contact" className="btn-ghost" aria-label={`Discuss ${s.title}`}>
-                  Talk to us <ArrowRight size={15} aria-hidden />
-                </Link>
-              </div>
-            </Reveal>
-            );
-          })}
+        <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-[1.55fr_1fr] lg:gap-12">
+          <div ref={listRef} className="relative space-y-5 pl-8 md:pl-14">
+            {/* Connecting line draws through the service sequence */}
+            <motion.div
+              aria-hidden="true"
+              className="absolute bottom-8 left-3 top-8 w-[2px] rounded-full md:left-5"
+              style={{ background: "linear-gradient(180deg,#A8864E,#E0C994)", transformOrigin: "top" }}
+              initial={{ scaleY: reduced ? 1 : 0 }}
+              animate={{ scaleY: listInView || reduced ? 1 : 0 }}
+              transition={{ duration: reduced ? 0.01 : 1.6, ease: [0.22, 1, 0.36, 1] }}
+            />
+            {SERVICES.map((s, i) => {
+              const Icon = SERVICE_ICONS[i] || Globe;
+              return (
+                <Reveal key={s.no} delay={i * 0.1} dir={i % 2 === 0 ? "left" : "right"}>
+                  <div className="card card-accent card-light group grid gap-5 p-6 md:grid-cols-[76px_1fr_auto] md:items-center md:p-8">
+                    <span className="flex flex-row items-center gap-3 md:flex-col md:items-start">
+                      <span
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5"
+                        style={{ background: "rgba(197, 164, 109, 0.16)", color: "#8C6D3F" }}
+                        aria-hidden="true"
+                      >
+                        <Icon size={20} />
+                      </span>
+                      <span className="font-mono text-2xl transition-all duration-500 group-hover:translate-x-1" style={{ color: "#8C6D3F" }}>
+                        {s.no}
+                      </span>
+                    </span>
+                    <div>
+                      <h2 className="font-display text-2xl md:text-3xl font-black" style={{ color: "#080808" }}>{s.title}</h2>
+                      <p className="mt-2 max-w-2xl leading-relaxed" style={{ color: "#625D53" }}>{s.text}</p>
+                    </div>
+                    <Link to="/contact" className="btn-ghost w-fit justify-self-start md:justify-self-end" aria-label={`Discuss ${s.title}`}>
+                      Talk to us <ArrowRight size={15} aria-hidden />
+                    </Link>
+                  </div>
+                </Reveal>
+              );
+            })}
+            <p className="pt-2 text-sm" style={{ color: "#625D53" }}>
+              Every engagement starts with your workflow — not a fixed package.
+            </p>
+          </div>
+
+          <Reveal dir="right">
+            <PhotoFigure
+              direction="right"
+              parallax={1}
+              pattern="zoom"
+              src="/images/photos/services-engineering.webp"
+              webpSrc="/images/photos/services-engineering.webp"
+              srcSet="/images/photos/services-engineering-800.webp 800w, /images/photos/services-engineering.webp 1600w"
+              sizes="(max-width: 1024px) 100vw, 480px"
+              alt="Real photograph of an engineering team collaborating around a table with laptops and code on a screen."
+              caption="Real photography — engineering, testing and shipping software together, end to end."
+              badge="IN-HOUSE ENGINEERING"
+              imgClassName="aspect-[4/3]"
+              tilt
+            />
+          </Reveal>
         </div>
-        <Reveal dir="right" className="lg:sticky lg:top-28">
-          <PhotoFigure
-            direction="up"
-            parallax={1}
-            pattern="zoom"
-            src="/images/design-system.jpg"
-            alt="A designer's desk with a large monitor showing mobile app designs and flows, colour swatches in Midnight Navy, Ice Blue and Soft Lavender — illustrative photo."
-            caption="Designed and built end to end — interfaces shaped around how your team already works."
-            imgClassName="aspect-[16/10]"
-          />
-        </Reveal>
+      </section>
+
+      <section className="px-5 pb-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2 lg:gap-14">
+          <Reveal dir="left">
+            <p className="eyebrow">Designed &amp; built end to end</p>
+            <SectionHeading
+              tone="light"
+              title="Interfaces shaped around how your team already works."
+            />
+            <p className="max-w-xl text-lg leading-relaxed" style={{ color: "#625D53" }}>
+              We start by understanding the counter, the classroom or the courtroom — then design clear flows,
+              build them in-house and stay close after launch. No hand-offs to an unknown team.
+            </p>
+            <Link to="/pricing" className="btn-primary mt-7">
+              Request a quote <ArrowRight size={16} aria-hidden />
+            </Link>
+          </Reveal>
+          <Reveal dir="right" delay={0.1}>
+            <PhotoFigure
+              src="/images/design-system.jpg"
+              alt="Illustrative photo of a designer's desk with a monitor showing mobile app designs, flows and colour swatches."
+              caption="Illustrative photo — design systems, flows and screens reviewed with your team before build."
+              badge="ILLUSTRATIVE PHOTO"
+              direction="right"
+              parallax={1}
+              pattern="mask"
+              imgClassName="aspect-[16/10]"
+            />
+          </Reveal>
         </div>
       </section>
 
       {/* Horizontal storytelling — process panels travel sideways as you scroll */}
       <HorizontalStory
+        tone="light"
         eyebrow="How we work"
+        serifLead="a clear path —"
         title="From the first idea to a working product"
         items={[
           {
@@ -143,10 +193,10 @@ export default function Services() {
         ]}
       />
 
-      <section className="px-5 pb-10 text-center">
-        <p className="text-lg" style={{ color: "#C4A094" }}>Have a workflow on paper or spreadsheets right now?</p>
+      <section className="px-5 pb-16 pt-4 text-center">
+        <p className="text-lg" style={{ color: "#625D53" }}>Have a workflow on paper or spreadsheets right now?</p>
         <Link to="/pricing" className="btn-primary mt-5">Request a quote <ArrowRight size={16} aria-hidden /></Link>
       </section>
-    </>
+    </div>
   );
 }
