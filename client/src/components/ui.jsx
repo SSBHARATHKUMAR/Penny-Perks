@@ -69,9 +69,10 @@ export function Reveal({ children, className = "", as: Tag = "div", style, delay
  * fine-pointer only). Self-observing via a manual rect check so masks on
  * ancestors cannot deadlock it; fully static for reduced-motion users.
  */
-export function PhotoFigure({ src, alt, caption, badge, className = "", imgClassName = "aspect-[16/10]", direction = "up", parallax = 1 }) {
+export function PhotoFigure({ src, alt, caption, badge, className = "", imgClassName = "aspect-[16/10]", direction = "up", parallax = 1, webpSrc, srcSet, sizes, tilt = false }) {
   const figRef = useRef(null);
   const innerRef = useRef(null);
+  const frameRef = useRef(null);
   useEffect(() => {
     const fig = figRef.current;
     if (!fig) return undefined;
@@ -108,11 +109,50 @@ export function PhotoFigure({ src, alt, caption, badge, className = "", imgClass
       window.removeEventListener("resize", onScroll);
     };
   }, [parallax]);
+  // Subtle pointer tilt on the frame only (desktop fine-pointer, direct DOM).
+  const onTilt = (e) => {
+    if (!tilt || prefersReducedMotion()) return;
+    const el = frameRef.current;
+    if (!el || !window.matchMedia?.("(pointer: fine)").matches) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(900px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 3.5).toFixed(2)}deg)`;
+  };
+  const resetTilt = () => {
+    if (frameRef.current) frameRef.current.style.transform = "";
+  };
+
+  const img = (
+    <img
+      src={src}
+      srcSet={srcSet}
+      sizes={srcSet ? (sizes || "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 700px") : undefined}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      className={`photo-img block w-full object-cover ${imgClassName}`}
+    />
+  );
+
   return (
-    <figure ref={figRef} className={`photo-figure ${className}`} data-dir={direction}>
-      <div className="photo-frame relative overflow-hidden rounded-[22px]" style={{ border: "1px solid #2A3547", background: "#101827" }}>
+    <figure ref={figRef} className={`photo-figure ${tilt ? "photo-tilt" : ""} ${className}`} data-dir={direction}>
+      <div
+        ref={frameRef}
+        className="photo-frame relative overflow-hidden rounded-[22px]"
+        style={{ border: "1px solid #2A3547", background: "#101827" }}
+        onMouseMove={tilt ? onTilt : undefined}
+        onMouseLeave={tilt ? resetTilt : undefined}
+      >
         <div ref={innerRef} className="photo-parallax">
-          <img src={src} alt={alt} loading="lazy" decoding="async" className={`photo-img block w-full object-cover ${imgClassName}`} />
+          {webpSrc ? (
+            <picture style={{ display: "block" }}>
+              <source srcSet={webpSrc} type="image/webp" />
+              {img}
+            </picture>
+          ) : (
+            img
+          )}
         </div>
         {badge && (
           <span

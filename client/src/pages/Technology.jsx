@@ -85,9 +85,23 @@ export default function Technology() {
       </section>
 
       <section className="px-5 pb-10">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <div className="card p-8">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-6 lg:grid-cols-2">
+          <Reveal dir="left" className="h-full">
+            <PhotoFigure
+              src="/images/code-engineering.jpg"
+              webpSrc="/images/code-engineering.webp"
+              srcSet="/images/code-engineering-700.jpg 700w, /images/code-engineering.jpg 1200w"
+              sizes="(max-width: 1024px) 100vw, 600px"
+              alt="Close-up of an engineer's monitor showing application code in a dark editor — illustrative photo."
+              caption="Illustrative photo — engineered, tested and shipped by our own team, then supported locally."
+              direction="left"
+              parallax={1}
+              tilt
+              imgClassName="aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[320px]"
+            />
+          </Reveal>
+          <Reveal dir="right" delay={0.1}>
+            <div className="card p-8 h-full">
               <h2 className="font-display text-2xl font-black">How a typical setup looks</h2>
               <div ref={diagramRef} className="relative mt-6">
                 {/* Flow line draws left → right through the architecture */}
@@ -99,7 +113,7 @@ export default function Technology() {
                   animate={{ scaleX: diagramInView || reduced ? 1 : 0 }}
                   transition={{ duration: reduced ? 0.01 : 1.6, ease: [0.22, 1, 0.36, 1] }}
                 />
-                <ol className="relative grid gap-6 text-sm md:grid-cols-4" style={{ color: "#8996A8" }}>
+                <ol className="relative grid gap-6 text-sm grid-cols-2" style={{ color: "#8996A8" }}>
                   {[
                     ["Outlet PC", "POS installed on your own computer; billing works fully offline."],
                     ["Counter & kitchen", "Waiter phones send orders; KOTs print automatically."],

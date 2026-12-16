@@ -30,6 +30,17 @@
       href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap"
       rel="stylesheet"
     />
+    <!-- Without JavaScript, entrance animations must never hide content -->
+    <noscript>
+      <style>
+        .reveal, .photo-frame, .photo-img, .photo-badge, .photo-caption,
+        .showcase-badge, .exp-media img, .k-line, .k-ready, .lms-book {
+          opacity: 1 !important;
+          transform: none !important;
+          clip-path: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

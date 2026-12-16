@@ -4,7 +4,7 @@ import { ArrowRight, Globe, MonitorPlay, Workflow } from "lucide-react";
 
 const SERVICE_ICONS = [Globe, MonitorPlay, Workflow];
 import { motion, useInView } from "framer-motion";
-import { PageHero, PhotoFigure, Reveal, Seo } from "../components/ui";
+import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
 import { usePrefersReducedMotion } from "../motion/primitives";
 import { SERVICES } from "../lib/content";
 
@@ -68,6 +68,54 @@ export default function Services() {
         </Reveal>
         </div>
       </section>
+      <section className="px-5 pb-16">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading eyebrow="How we work" title="From the first idea to a working product" />
+          <div className="grid gap-6 md:grid-cols-3">
+            <Reveal dir="left">
+              <PhotoFigure
+                src="/images/design-close.jpg"
+                webpSrc="/images/design-close.webp"
+                srcSet="/images/design-close-700.jpg 700w, /images/design-close.jpg 1200w"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                alt="Close-up of a design tool on a large monitor showing mobile app flows and components — illustrative photo."
+                caption="Design — flows and screens shaped around how your team already works."
+                direction="left"
+                parallax={1}
+                imgClassName="aspect-[4/3]"
+              />
+            </Reveal>
+            <Reveal delay={0.12}>
+              <PhotoFigure
+                src="/images/code-build-close.jpg"
+                webpSrc="/images/code-build-close.webp"
+                srcSet="/images/code-build-close-700.jpg 700w, /images/code-build-close.jpg 1200w"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                alt="A monitor showing an application interface beside a speaker and notebook on an engineer's desk — illustrative photo."
+                caption="Build — engineered, tested and shipped by our own team."
+                direction="up"
+                parallax={1}
+                imgClassName="aspect-[4/3]"
+              />
+            </Reveal>
+            <Reveal dir="right" delay={0.24}>
+              <PhotoFigure
+                src="/images/product-ship-close.jpg"
+                webpSrc="/images/product-ship-close.webp"
+                srcSet="/images/product-ship-close-700.jpg 700w, /images/product-ship-close.jpg 1200w"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                alt="Close-up of a product dashboard showing performance charts and recent activity across screens — illustrative preview."
+                caption="Launch & support — a working product your team uses every day."
+                direction="right"
+                parallax={1}
+                tilt
+                imgClassName="aspect-[4/3]"
+              />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <section className="px-5 pb-10 text-center">
         <p className="text-lg" style={{ color: "#8996A8" }}>Have a workflow on paper or spreadsheets right now?</p>
         <Link to="/pricing" className="btn-primary mt-5">Request a quote <ArrowRight size={16} aria-hidden /></Link>

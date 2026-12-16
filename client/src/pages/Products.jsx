@@ -200,6 +200,30 @@ export function ProductsIndex() {
   );
 }
 
+const POS_CLOSEUPS = [
+  {
+    src: "/images/pos-screen-close.jpg",
+    alt: "Close-up of the Penny Perks POS billing screen: menu items with prices beside a Table 04 bill showing subtotal, CGST, SGST and total, with KOT and Pay & Print actions. Illustrative preview.",
+    caption: "Counter billing — menu, Table 04 bill with GST, KOT and Pay & Print in one screen.",
+    direction: "left",
+    dir: "left",
+  },
+  {
+    src: "/images/pos-tablet-close.jpg",
+    alt: "Close-up of a Penny Perks POS quick-order tablet showing menu items, categories and a cart for Table 08. Illustrative preview.",
+    caption: "Waiter tablet — quick ordering at the table, sent straight to the kitchen.",
+    direction: "up",
+    dir: "up",
+  },
+  {
+    src: "/images/pos-kitchen-close.jpg",
+    alt: "Close-up of an orders monitor showing table states and order status cards for the kitchen and counter. Illustrative preview.",
+    caption: "Kitchen & orders board — table states and order status in one view.",
+    direction: "right",
+    dir: "right",
+  },
+];
+
 export function PosPage() {
   const reduced = usePrefersReducedMotion();
   const showcaseRef = useRef(null);
@@ -234,6 +258,7 @@ export function PosPage() {
             <PhotoFigure
               direction="up"
               parallax={1}
+              tilt
               src="/images/dashboard-devices.jpg"
               alt="Sales dashboard with revenue charts and product performance shown across a monitor, tablet and phone — illustrative preview."
               badge="ILLUSTRATIVE PREVIEW"
@@ -265,6 +290,30 @@ export function PosPage() {
                 <h3 className="font-display text-xl font-bold">{f.title}</h3>
                 <p className="mt-2 leading-relaxed" style={{ color: "#8996A8" }}>{f.text}</p>
               </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 pb-20">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading eyebrow="Illustrative interface previews" title="Up close: counter, phone and kitchen" />
+          <div className="grid gap-6 md:grid-cols-3">
+            {POS_CLOSEUPS.map((c, i) => (
+              <Reveal key={c.src} delay={i * 0.12} dir={c.dir === "up" ? undefined : c.dir}>
+                <PhotoFigure
+                  src={c.src}
+                  webpSrc={c.src.replace(/\.jpg$/, ".webp")}
+                  srcSet={`${c.src.replace(/\.jpg$/, "-700.jpg")} 700w, ${c.src} 1200w`}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                  alt={c.alt}
+                  caption={c.caption}
+                  badge="ILLUSTRATIVE PREVIEW"
+                  direction={c.direction}
+                  parallax={1}
+                  imgClassName="aspect-[4/3]"
+                />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -319,6 +368,43 @@ export function LmsPage() {
           <Reveal delay={0.1}><LmsPreview /></Reveal>
         </div>
       </section>
+      <section className="px-5 pb-20">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading eyebrow="Concept preview — Coming 2027" title="For students and librarians" />
+          <div className="grid gap-6 md:grid-cols-2">
+            <Reveal dir="left">
+              <PhotoFigure
+                src="/images/lms-catalogue-close.jpg"
+                webpSrc="/images/lms-catalogue-close.webp"
+                srcSet="/images/lms-catalogue-close-700.jpg 700w, /images/lms-catalogue-close.jpg 1200w"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                alt="Close-up of the Penny Perks LMS concept preview: a digital book collection grid with categories and availability labels. Planned for 2027."
+                caption="Book catalogue & collections — search, categories and availability at a glance."
+                badge="CONCEPT PREVIEW · 2027"
+                direction="left"
+                parallax={1}
+                imgClassName="aspect-[4/3]"
+              />
+            </Reveal>
+            <Reveal dir="right" delay={0.12}>
+              <PhotoFigure
+                src="/images/lms-student-close.jpg"
+                webpSrc="/images/lms-student-close.webp"
+                srcSet="/images/lms-student-close-700.jpg 700w, /images/lms-student-close.jpg 1200w"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                alt="Close-up of the Penny Perks LMS student portal concept preview on a tablet: borrowed books, a return QR code and book details. Planned for 2027."
+                caption="Student portal — borrowed books, due dates and return by QR code."
+                badge="CONCEPT PREVIEW · 2027"
+                direction="right"
+                parallax={1}
+                tilt
+                imgClassName="aspect-[4/3]"
+              />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <section className="px-5 pb-20">
         <div className="mx-auto max-w-7xl grid gap-10 lg:grid-cols-2">
           <Reveal>

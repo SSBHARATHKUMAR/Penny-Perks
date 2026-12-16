@@ -5,7 +5,7 @@ import { ArrowRight, Check, Lock, ChevronDown, Printer } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
-import { Reveal, SectionHeading, Seo, StatCounter } from "../components/ui";
+import { PhotoFigure, Reveal, SectionHeading, Seo, StatCounter } from "../components/ui";
 import { PosCinematicScene } from "../components/PosCinematicStory";
 import { LmsConceptVisual } from "../components/ProductVisuals";
 import { Card } from "../components/Card";
@@ -123,6 +123,7 @@ export default function Home() {
   const mockRef = useRef(null);
   const headRef = useRef(null);
   const glowRef = useRef(null);
+  const mouseRef = useRef(null);
 
   const finishIntro = () => {
     setIntroDone(true);
@@ -190,6 +191,43 @@ export default function Home() {
     return () => ctx.revert();
   }, [reduced]);
 
+  /* Hero pointer parallax on the innermost scene layer (desktop fine-pointer
+     only, lerped rAF, direct DOM — separate element from GSAP scrub layers). */
+  useEffect(() => {
+    if (reduced) return undefined;
+    const hero = heroRef.current;
+    const el = mouseRef.current;
+    if (!hero || !el) return undefined;
+    if (!window.matchMedia?.("(min-width: 1024px) and (pointer: fine)").matches) return undefined;
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, running = false;
+    const loop = () => {
+      cx += (tx - cx) * 0.06;
+      cy += (ty - cy) * 0.06;
+      el.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
+      if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        running = false;
+      }
+    };
+    const kick = () => { if (!running) { running = true; raf = requestAnimationFrame(loop); } };
+    const onMove = (e) => {
+      const r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 14;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 8;
+      kick();
+    };
+    const onLeave = () => { tx = 0; ty = 0; kick(); };
+    hero.addEventListener("mousemove", onMove);
+    hero.addEventListener("mouseleave", onLeave);
+    return () => {
+      cancelAnimationFrame(raf);
+      hero.removeEventListener("mousemove", onMove);
+      hero.removeEventListener("mouseleave", onLeave);
+      el.style.transform = "";
+    };
+  }, [reduced]);
+
   const headlineWords = ["Technology", "that", "makes", "business", "flow."];
 
   return (
@@ -241,7 +279,7 @@ export default function Home() {
               style={{ background: "radial-gradient(55% 55% at 50% 42%, rgba(103,213,232,0.20), rgba(169,154,251,0.10) 55%, transparent 78%)" }}
             />
             <div ref={mockScrollRef} className="relative" style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
-              <div style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
+              <div ref={mouseRef} style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
                 <div className="h-[430px] sm:h-[500px] lg:h-[540px]"><PosCinematicScene finalState /></div>
               </div>
             </div>
@@ -432,7 +470,27 @@ export default function Home() {
         </div>
       </section>
 
-{/* SERVICES — pearl light section, expanding white rows */}
+      {/* VISUAL TRANSITION — one connected ecosystem, into services */}
+      <section className="px-5 pb-20 md:pb-24" aria-label="One connected setup across counter, kitchen and phone screens">
+        <div className="mx-auto max-w-7xl">
+          <Reveal>
+            <PhotoFigure
+              src="/images/home-transition.jpg"
+              webpSrc="/images/home-transition.webp"
+              srcSet="/images/home-transition-700.jpg 700w, /images/home-transition.jpg 1200w"
+              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1200px"
+              alt="Wide view of the same order workflow across a counter monitor, tablets and phones on a dark desk — illustrative preview."
+              caption="One connected setup — counter, kitchen and phone views of the same order, in sync."
+              badge="ILLUSTRATIVE PREVIEW"
+              direction="up"
+              parallax={2}
+              imgClassName="aspect-[21/9] object-[50%_30%]"
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* SERVICES — pearl light section, expanding white rows */}
       <section className="px-5 py-20 md:py-28" style={{ background: "#EAF0F8" }}>
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
           <div className="self-start lg:sticky lg:top-28">

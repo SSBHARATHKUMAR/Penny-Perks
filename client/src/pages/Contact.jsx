@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react";
 import DemoForm from "../components/DemoForm";
-import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
+import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
 import { COMPANY } from "../lib/content";
 
 export default function Contact() {
@@ -29,7 +29,21 @@ export default function Contact() {
                 </p>
               </div>
             </Reveal>
-            <Reveal>
+            <Reveal delay={0.08}>
+              <PhotoFigure
+                src="/images/contact-visual.jpg"
+                webpSrc="/images/contact-visual.webp"
+                srcSet="/images/contact-visual-700.jpg 700w, /images/contact-visual.jpg 1200w"
+                sizes="(max-width: 1024px) 100vw, 480px"
+                alt="Close-up of a large monitor showing a workflow board with team tasks and schedules — illustrative preview."
+                caption="From a business requirement to a finished product — tell us what you need to run better."
+                badge="ILLUSTRATIVE PREVIEW"
+                direction="up"
+                parallax={1}
+                imgClassName="aspect-[4/3]"
+              />
+            </Reveal>
+            <Reveal delay={0.16}>
               <div className="card p-6">
                 <p className="eyebrow">Elsewhere</p>
                 <ul className="mt-4 space-y-2 text-sm" style={{ color: "#C9C6BF" }}>
