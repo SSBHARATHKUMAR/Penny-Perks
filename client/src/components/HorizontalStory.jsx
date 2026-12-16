@@ -197,7 +197,9 @@ export default function HorizontalStory({
                       {item.quote}
                     </p>
                   )}
-                  <span className="hs-card-line mt-auto block pt-7" aria-hidden="true" />
+                  <span className="mt-auto block pt-7" aria-hidden="true">
+                    <span className="hs-card-line block" />
+                  </span>
                 </article>
               ))}
             </div>

@@ -4,7 +4,7 @@ import { ArrowRight, Globe, MonitorPlay, Workflow } from "lucide-react";
 
 const SERVICE_ICONS = [Globe, MonitorPlay, Workflow];
 import { motion, useInView } from "framer-motion";
-import { PhotoFigure, Reveal, SectionHeading, Seo, PageHero } from "../components/ui";
+import { PhotoFigure, Reveal, Seo, PageHero } from "../components/ui";
 import HorizontalStory from "../components/HorizontalStory";
 import { usePrefersReducedMotion } from "../motion/primitives";
 import { SERVICES } from "../lib/content";
@@ -92,6 +92,7 @@ export default function Services() {
                 direction="left"
                 parallax={1}
                 pattern="mask"
+                loading="eager"
                 imgClassName="aspect-[16/10]"
               />
             ),
@@ -112,6 +113,7 @@ export default function Services() {
                 direction="up"
                 parallax={1}
                 pattern="drift"
+                loading="eager"
                 imgClassName="aspect-[16/10]"
               />
             ),
@@ -133,6 +135,7 @@ export default function Services() {
                 parallax={1}
                 pattern="parallax"
                 tilt
+                loading="eager"
                 imgClassName="aspect-[16/10]"
               />
             ),

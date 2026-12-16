@@ -112,6 +112,7 @@ export function PhotoFigure({
   srcSet,
   sizes,
   tilt = false,
+  loading = "lazy",
 }) {
   const figRef = useRef(null);
   const innerRef = useRef(null);
@@ -172,7 +173,7 @@ export function PhotoFigure({
       srcSet={srcSet}
       sizes={srcSet ? sizes || "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 700px" : undefined}
       alt={alt}
-      loading="lazy"
+      loading={loading}
       decoding="async"
       className={`photo-img block w-full object-cover ${imgClassName}`}
       style={imgStyle}

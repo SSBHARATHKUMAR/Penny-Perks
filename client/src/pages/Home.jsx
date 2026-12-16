@@ -220,13 +220,6 @@ export default function Home() {
           scrollTrigger: { trigger: ".svc-heading", start: "top 80%", end: "center 45%", scrub: 0.5 },
         });
       }
-      // Gentle scroll parallax on marked visuals (transform-only, scrubbed).
-      gsap.utils.toArray("[data-parallax]").forEach((el) => {
-        gsap.fromTo(el, { y: 26 }, {
-          y: -26, ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 },
-        });
-      });
     }, heroRef);
     return () => ctx.revert();
   }, [reduced]);
@@ -315,18 +308,20 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <div ref={mockRef} className="hero-mock relative" style={{ perspective: 1200 }}>
+          <div className="relative">
             <span className="hero-deco" aria-hidden="true">FLOW</span>
-            <div className="hero-visual-recede relative">
-              <div
-                ref={glowRef}
-                className="hero-glow pointer-events-none absolute -inset-8 rounded-[40px]"
-                aria-hidden="true"
-                style={{ background: "radial-gradient(55% 55% at 50% 42%, rgba(213, 138, 128,0.20), rgba(197, 139, 131,0.10) 55%, transparent 78%)" }}
-              />
-              <div ref={mockScrollRef} className="relative" style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
-                <div ref={mouseRef} style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
-                  <div className="h-[430px] sm:h-[500px] lg:h-[540px]"><PosCinematicScene finalState /></div>
+            <div ref={mockRef} className="hero-mock relative z-[1]" style={{ perspective: 1200 }}>
+              <div className="hero-visual-recede relative">
+                <div
+                  ref={glowRef}
+                  className="hero-glow pointer-events-none absolute -inset-8 rounded-[40px]"
+                  aria-hidden="true"
+                  style={{ background: "radial-gradient(55% 55% at 50% 42%, rgba(213, 138, 128,0.20), rgba(197, 139, 131,0.10) 55%, transparent 78%)" }}
+                />
+                <div ref={mockScrollRef} className="relative" style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
+                  <div ref={mouseRef} style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
+                    <div className="h-[430px] sm:h-[500px] lg:h-[540px]"><PosCinematicScene finalState /></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -622,7 +617,6 @@ export default function Home() {
                   src="/images/order-analytics.jpg"
                   alt="Order board and analytics screens across a counter monitor, tablets and phones — illustrative preview."
                   className="absolute inset-0 h-full w-full object-cover"
-                  loading="lazy"
                   decoding="async"
                 />
               </div>
@@ -639,7 +633,6 @@ export default function Home() {
                   src="/images/phones-ordering.jpg"
                   alt="Smartphones showing food ordering, activity and analytics screens — illustrative preview of phone-based ordering."
                   className="absolute inset-0 h-full w-full object-cover object-center"
-                  loading="lazy"
                   decoding="async"
                 />
               </div>
@@ -652,18 +645,27 @@ export default function Home() {
             text: "Tickets print automatically and move from preparing to ready, in view of the team.",
             media: (
               <div
-                className="flex h-[200px] items-center justify-center"
-                style={{ background: "linear-gradient(160deg,#542638,#35152F)" }}
+                className="relative flex h-[200px] items-end justify-center overflow-hidden"
+                style={{ background: "radial-gradient(120% 100% at 50% 0%, #793B58 0%, #542638 44%, #35152F 100%)" }}
                 aria-hidden="true"
               >
-                <div className="w-[72%] max-w-[220px] rounded-xl border p-1.5" style={{ background: "#30212A", borderColor: "#7A5568", boxShadow: "0 18px 30px rgba(0,0,0,0.5)" }}>
-                  <div className="rounded-lg p-3" style={{ background: "#30212A" }}>
+                <span className="absolute left-4 top-4 font-mono text-[0.55rem] font-bold tracking-[0.18em]" style={{ color: "#E7B7A5" }}>
+                  KITCHEN DISPLAY · LIVE
+                </span>
+                <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 font-mono text-[0.55rem] tracking-[0.12em]" style={{ color: "#C4A094" }}>
+                  <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: "#D58A80" }} /> KOT #1042
+                </span>
+                <div className="w-[76%] max-w-[236px] translate-y-4 rounded-t-xl border p-1.5" style={{ background: "#30212A", borderColor: "#7A5568", boxShadow: "0 18px 30px rgba(0,0,0,0.5)" }}>
+                  <div className="rounded-t-lg px-3 pb-5 pt-3" style={{ background: "#3A2430" }}>
                     <p className="k-line flex items-center gap-1.5 text-[0.6rem] font-bold tracking-widest" style={{ color: "#C58B83" }}>
                       <Printer size={11} /> KITCHEN · TABLE 4
                     </p>
-                    <p className="k-line k-line-2 mt-2 font-mono text-[0.66rem]" style={{ color: "#F7F0E8" }}>1× Masala Dosa</p>
-                    <p className="k-line k-line-3 font-mono text-[0.66rem]" style={{ color: "#F7F0E8" }}>1× Filter Coffee</p>
-                    <span className="k-ready mt-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.62rem] font-bold" style={{ background: "#D58A80", color: "#35152F" }}>
+                    <div className="mt-2 space-y-1.5 font-mono text-[0.66rem]" style={{ color: "#F7F0E8" }}>
+                      <p className="k-line k-line-2 flex justify-between"><span>1× Masala Dosa</span><span style={{ color: "#C4A094" }}>—</span></p>
+                      <p className="k-line k-line-3 flex justify-between"><span>1× Filter Coffee</span><span style={{ color: "#C4A094" }}>—</span></p>
+                      <p className="k-line k-line-3 flex justify-between"><span>1× Pongal</span><span style={{ color: "#C4A094" }}>—</span></p>
+                    </div>
+                    <span className="k-ready mt-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.62rem] font-bold" style={{ background: "#D58A80", color: "#35152F" }}>
                       <Check size={10} strokeWidth={3} /> Ready
                     </span>
                   </div>
@@ -682,7 +684,6 @@ export default function Home() {
                   src="/images/dashboard-devices.jpg"
                   alt="Sales dashboard with revenue charts and product performance shown across a monitor, tablet and phone — illustrative preview."
                   className="absolute inset-0 h-full w-full object-cover object-center"
-                  loading="lazy"
                   decoding="async"
                 />
               </div>

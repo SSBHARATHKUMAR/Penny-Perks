@@ -1,0 +1,4274 @@
+{
+  "pages": [
+    {
+      "vp": "desktop-1440",
+      "page": "home",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 47,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Who we areBuilt for the waypeople actually wo"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "We believe good software should simplify ever"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "5restaurant outlets running Penny Perks POS"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "1day typical setup timeTypical setup time — c"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "100%offline-capable billing"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "9engineers on the team"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Supported by startup programs from"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": ""
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01 — Restaurant managementEvery order.Every t"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal clip  showcase-visual-wrap relative z-[2]",
+          "opacity": 0,
+          "clip": "inset(0px 0px 100%)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "KITCHEN · TABLE 4ILLUSTRATIVE1× Masala Dosa2×"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02 — Coming 2027Bring your libraryinto a smar"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hs": {
+        "mode": "pinned",
+        "info": {
+          "top": 5444.609375,
+          "height": 2075,
+          "innerH": 900,
+          "pinned": true,
+          "sectionH": 900,
+          "trackW": 2300,
+          "vpW": 1240
+        },
+        "moved": true,
+        "progressGrew": true,
+        "pinnedInMiddle": true,
+        "continued": true,
+        "cards": [
+          {
+            "title": "At the counter",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "In the waiter's hand",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "In the kitchen",
+            "imgLoaded": null,
+            "opacity": 1
+          },
+          {
+            "title": "At day close",
+            "imgLoaded": true,
+            "opacity": 1
+          }
+        ],
+        "samples": [
+          {
+            "f": 0,
+            "scrollY": 5445,
+            "secTop": 0,
+            "trackX": 0,
+            "bar": 0,
+            "cardText": [
+              "At the counter",
+              "In the waiter's hand",
+              "In the kitchen",
+              "At day close"
+            ]
+          },
+          {
+            "f": 0.2,
+            "scrollY": 5625,
+            "secTop": 0,
+            "trackX": -132,
+            "bar": 0.153,
+            "cardText": [
+              "At the counter",
+              "In the waiter's hand",
+              "In the kitchen",
+              "At day close"
+            ]
+          },
+          {
+            "f": 0.5,
+            "scrollY": 5895,
+            "secTop": 0,
+            "trackX": -329,
+            "bar": 0.383,
+            "cardText": [
+              "At the counter",
+              "In the waiter's hand",
+              "In the kitchen",
+              "At day close"
+            ]
+          },
+          {
+            "f": 0.85,
+            "scrollY": 6210,
+            "secTop": 0,
+            "trackX": -560,
+            "bar": 0.651,
+            "cardText": [
+              "At the counter",
+              "In the waiter's hand",
+              "In the kitchen",
+              "At day close"
+            ]
+          },
+          {
+            "f": 1.35,
+            "scrollY": 6660,
+            "secTop": -40,
+            "trackX": -860,
+            "bar": 1,
+            "cardText": [
+              "At the counter",
+              "In the waiter's hand",
+              "In the kitchen",
+              "At day close"
+            ]
+          }
+        ]
+      },
+      "nav": null
+    },
+    {
+      "vp": "desktop-1440",
+      "page": "pos",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 14,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWCounter billing — menu, T"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWWaiter tablet — quick ord"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWKitchen & orders board — "
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 100%)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 0px 100%)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0.0386969,
+          "clip": "none",
+          "text": "Illustrative dashboard preview — daily sales,"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Counter billing — menu, Table 04 bill with GS"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Waiter tablet — quick ordering at the table, "
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hs": null,
+      "nav": null
+    },
+    {
+      "vp": "desktop-1440",
+      "page": "lms",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 11,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027Book catalogue & collec"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027Student portal — borrow"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "What it will do—Book cataloguing—Book issue a"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Join the early access listYour name *Institut"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 0px 100%)",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Book catalogue & collections — search, catego"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Student portal — borrowed books, due dates an"
+        },
+        {
+          "sel": ".outlined-word",
+          "cls": "outlined-word",
+          "opacity": 0,
+          "clip": "none",
+          "text": "GROW"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hs": null,
+      "nav": null
+    },
+    {
+      "vp": "desktop-1440",
+      "page": "services",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 7,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03Custom business softwareBilling, booking an"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 100%)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 0px 100%)",
+          "text": ""
+        },
+        {
+          "sel": ".hs-card",
+          "cls": "hs-card card card-accent relative flex shrink-0 flex-col overflow-hidden hs-card-media",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01Flows → screensStep oneDesignFlows and scre"
+        },
+        {
+          "sel": ".hs-card",
+          "cls": "hs-card card card-accent relative flex shrink-0 flex-col overflow-hidden hs-card-media",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02Engineered in-houseStep twoBuildEngineered,"
+        },
+        {
+          "sel": ".hs-card",
+          "cls": "hs-card card card-accent relative flex shrink-0 flex-col overflow-hidden hs-card-media",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03Supported locallyStep threeLaunch & support"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hs": {
+        "mode": "pinned",
+        "info": {
+          "top": 1124.40625,
+          "height": 1536,
+          "innerH": 900,
+          "pinned": true,
+          "sectionH": 940.9375,
+          "trackW": 1720,
+          "vpW": 1240
+        },
+        "moved": true,
+        "progressGrew": true,
+        "pinnedInMiddle": true,
+        "continued": true,
+        "cards": [
+          {
+            "title": "Design",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "Build",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "Launch & support",
+            "imgLoaded": true,
+            "opacity": 1
+          }
+        ],
+        "samples": [
+          {
+            "f": 0,
+            "scrollY": 1124,
+            "secTop": 0,
+            "trackX": 0,
+            "bar": 0,
+            "cardText": [
+              "Design",
+              "Build",
+              "Launch & support"
+            ]
+          },
+          {
+            "f": 0.2,
+            "scrollY": 1304,
+            "secTop": 0,
+            "trackX": -85,
+            "bar": 0.303,
+            "cardText": [
+              "Design",
+              "Build",
+              "Launch & support"
+            ]
+          },
+          {
+            "f": 0.5,
+            "scrollY": 1574,
+            "secTop": 0,
+            "trackX": -212,
+            "bar": 0.756,
+            "cardText": [
+              "Design",
+              "Build",
+              "Launch & support"
+            ]
+          },
+          {
+            "f": 0.85,
+            "scrollY": 1889,
+            "secTop": -170,
+            "trackX": -280,
+            "bar": 1,
+            "cardText": [
+              "Design",
+              "Build",
+              "Launch & support"
+            ]
+          },
+          {
+            "f": 1.35,
+            "scrollY": 2339,
+            "secTop": -620,
+            "trackX": -280,
+            "bar": 1,
+            "cardText": [
+              "Design",
+              "Build",
+              "Launch & support"
+            ]
+          }
+        ]
+      },
+      "nav": null
+    },
+    {
+      "vp": "desktop-1440",
+      "page": "technology",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 10,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative multi-device setup — the outlet "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "In developmentVoice ordering — English & Tami"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "In developmentLMS smart searchNatural-languag"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "In developmentAI-native tools for small busin"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left h-full",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative photo — engineered, tested and s"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "How a typical setup looks1Outlet PCPOS instal"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative multi-device setup — the outlet "
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative photo — engineered, tested and s"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hs": null,
+      "nav": null
+    },
+    {
+      "vp": "desktop-1440",
+      "page": "about",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 8,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "MissionTo give every small business and insti"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "VisionTo become India's most trusted AI-nativ"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01Customers firstWe build with our users, at "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02Simple winsIf it needs a manual, we haven't"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03Honest by defaultClear pricing, real number"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "04Built in India, for IndiaOffline-first, mul"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "05Always learningWe are engineers first, and "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Supported by leading startup programsPenny Pe"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hs": null,
+      "nav": null
+    },
+    {
+      "vp": "desktop-1440",
+      "page": "careers",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "beforeIssueCount": 1,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "No specific openings are listed right now. We"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hs": null,
+      "nav": null
+    },
+    {
+      "vp": "desktop-1440",
+      "page": "contact",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 1,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ElsewhereBased in Tamil Nadu, India.WhatsApp "
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hs": null,
+      "nav": null
+    },
+    {
+      "vp": "laptop-1024",
+      "page": "home",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 47,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Who we areBuilt for the waypeople actually wo"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "We believe good software should simplify ever"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "5restaurant outlets running Penny Perks POS"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "1day typical setup timeTypical setup time — c"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "100%offline-capable billing"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "9engineers on the team"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Supported by startup programs from"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": ""
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01 — Restaurant managementEvery order.Every t"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal clip  showcase-visual-wrap relative z-[2]",
+          "opacity": 0,
+          "clip": "inset(0px 0px 100%)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "KITCHEN · TABLE 4ILLUSTRATIVE1× Masala Dosa2×"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02 — Coming 2027Bring your libraryinto a smar"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "hs": {
+        "mode": "pinned",
+        "info": {
+          "top": 5161.765625,
+          "height": 1793,
+          "innerH": 768,
+          "pinned": true,
+          "sectionH": 768,
+          "trackW": 1780,
+          "vpW": 984
+        },
+        "moved": true,
+        "progressGrew": true,
+        "pinnedInMiddle": true,
+        "continued": true,
+        "cards": [
+          {
+            "title": "At the counter",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "In the waiter's hand",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "In the kitchen",
+            "imgLoaded": null,
+            "opacity": 1
+          },
+          {
+            "title": "At day close",
+            "imgLoaded": true,
+            "opacity": 1
+          }
+        ],
+        "samples": [
+          {
+            "f": 0,
+            "scrollY": 5162,
+            "secTop": 0,
+            "trackX": 0,
+            "bar": 0,
+            "cardText": [
+              "At the counter",
+              "In the waiter's hand",
+              "In the kitchen",
+              "At day close"
+            ]
+          },
+          {
+            "f": 0.2,
+            "scrollY": 5315,
+            "secTop": 0,
+            "trackX": -113,
+            "bar": 0.149,
+            "cardText": [
+              "At the counter",
+              "In the waiter's hand",
+              "In the kitchen",
+              "At day close"
+            ]
+          },
+          {
+            "f": 0.5,
+            "scrollY": 5546,
+            "secTop": 0,
+            "trackX": -283,
+            "bar": 0.375,
+            "cardText": [
+              "At the counter",
+              "In the waiter's hand",
+              "In the kitchen",
+              "At day close"
+            ]
+          },
+          {
+            "f": 0.85,
+            "scrollY": 5815,
+            "secTop": 0,
+            "trackX": -482,
+            "bar": 0.637,
+            "cardText": [
+              "At the counter",
+              "In the waiter's hand",
+              "In the kitchen",
+              "At day close"
+            ]
+          },
+          {
+            "f": 1.35,
+            "scrollY": 6199,
+            "secTop": -12,
+            "trackX": -756,
+            "bar": 1,
+            "cardText": [
+              "At the counter",
+              "In the waiter's hand",
+              "In the kitchen",
+              "At day close"
+            ]
+          }
+        ]
+      },
+      "nav": null
+    },
+    {
+      "vp": "laptop-1024",
+      "page": "pos",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 14,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWCounter billing — menu, T"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWWaiter tablet — quick ord"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWKitchen & orders board — "
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 100%)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 0px 100%)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0.0382255,
+          "clip": "none",
+          "text": "Illustrative dashboard preview — daily sales,"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Counter billing — menu, Table 04 bill with GS"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Waiter tablet — quick ordering at the table, "
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "hs": null,
+      "nav": null
+    },
+    {
+      "vp": "laptop-1024",
+      "page": "lms",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 11,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027Book catalogue & collec"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027Student portal — borrow"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "What it will do—Book cataloguing—Book issue a"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Join the early access listYour name *Institut"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 0px 100%)",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Book catalogue & collections — search, catego"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Student portal — borrowed books, due dates an"
+        },
+        {
+          "sel": ".outlined-word",
+          "cls": "outlined-word",
+          "opacity": 0,
+          "clip": "none",
+          "text": "GROW"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "hs": null,
+      "nav": null
+    },
+    {
+      "vp": "laptop-1024",
+      "page": "services",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 7,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03Custom business softwareBilling, booking an"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 100%)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 0px 100%)",
+          "text": ""
+        },
+        {
+          "sel": ".hs-card",
+          "cls": "hs-card card card-accent relative flex shrink-0 flex-col overflow-hidden hs-card-media",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01Flows → screensStep oneDesignFlows and scre"
+        },
+        {
+          "sel": ".hs-card",
+          "cls": "hs-card card card-accent relative flex shrink-0 flex-col overflow-hidden hs-card-media",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02Engineered in-houseStep twoBuildEngineered,"
+        },
+        {
+          "sel": ".hs-card",
+          "cls": "hs-card card card-accent relative flex shrink-0 flex-col overflow-hidden hs-card-media",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03Supported locallyStep threeLaunch & support"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "hs": {
+        "mode": "pinned",
+        "info": {
+          "top": 1428.859375,
+          "height": 1395,
+          "innerH": 768,
+          "pinned": true,
+          "sectionH": 819.9375,
+          "trackW": 1330,
+          "vpW": 984
+        },
+        "moved": true,
+        "progressGrew": true,
+        "pinnedInMiddle": true,
+        "continued": true,
+        "cards": [
+          {
+            "title": "Design",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "Build",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "Launch & support",
+            "imgLoaded": true,
+            "opacity": 1
+          }
+        ],
+        "samples": [
+          {
+            "f": 0,
+            "scrollY": 1429,
+            "secTop": 0,
+            "trackX": 0,
+            "bar": 0,
+            "cardText": [
+              "Design",
+              "Build",
+              "Launch & support"
+            ]
+          },
+          {
+            "f": 0.2,
+            "scrollY": 1582,
+            "secTop": 0,
+            "trackX": -81,
+            "bar": 0.266,
+            "cardText": [
+              "Design",
+              "Build",
+              "Launch & support"
+            ]
+          },
+          {
+            "f": 0.5,
+            "scrollY": 1813,
+            "secTop": 0,
+            "trackX": -204,
+            "bar": 0.668,
+            "cardText": [
+              "Design",
+              "Build",
+              "Launch & support"
+            ]
+          },
+          {
+            "f": 0.85,
+            "scrollY": 2082,
+            "secTop": -78,
+            "trackX": -306,
+            "bar": 1,
+            "cardText": [
+              "Design",
+              "Build",
+              "Launch & support"
+            ]
+          },
+          {
+            "f": 1.35,
+            "scrollY": 2466,
+            "secTop": -462,
+            "trackX": -306,
+            "bar": 1,
+            "cardText": [
+              "Design",
+              "Build",
+              "Launch & support"
+            ]
+          }
+        ]
+      },
+      "nav": null
+    },
+    {
+      "vp": "laptop-1024",
+      "page": "technology",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 10,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative multi-device setup — the outlet "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "In developmentVoice ordering — English & Tami"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "In developmentLMS smart searchNatural-languag"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "In developmentAI-native tools for small busin"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left h-full",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative photo — engineered, tested and s"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "How a typical setup looks1Outlet PCPOS instal"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative multi-device setup — the outlet "
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative photo — engineered, tested and s"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "hs": null,
+      "nav": null
+    },
+    {
+      "vp": "laptop-1024",
+      "page": "about",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 8,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "MissionTo give every small business and insti"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "VisionTo become India's most trusted AI-nativ"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01Customers firstWe build with our users, at "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02Simple winsIf it needs a manual, we haven't"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03Honest by defaultClear pricing, real number"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "04Built in India, for IndiaOffline-first, mul"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "05Always learningWe are engineers first, and "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Supported by leading startup programsPenny Pe"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "hs": null,
+      "nav": null
+    },
+    {
+      "vp": "laptop-1024",
+      "page": "careers",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "beforeIssueCount": 3,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03MentorshipLearn from engineers who ship and"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "04Flexible hours around collegeBuilt for stud"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "No specific openings are listed right now. We"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "hs": null,
+      "nav": null
+    },
+    {
+      "vp": "laptop-1024",
+      "page": "contact",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 5,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWFrom a business requireme"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ElsewhereBased in Tamil Nadu, India.WhatsApp "
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 100%)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "From a business requirement to a finished pro"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "hs": null,
+      "nav": null
+    },
+    {
+      "vp": "mobile-390",
+      "page": "home",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 46,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Who we areBuilt for the waypeople actually wo"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "We believe good software should simplify ever"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "5restaurant outlets running Penny Perks POS"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "1day typical setup timeTypical setup time — c"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "100%offline-capable billing"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "9engineers on the team"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Supported by startup programs from"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": ""
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01 — Restaurant managementEvery order.Every t"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal clip  showcase-visual-wrap relative z-[2]",
+          "opacity": 0,
+          "clip": "inset(0px 0px 100%)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02 — Coming 2027Bring your libraryinto a smar"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal clip  showcase-visual-wrap relative z-[2]",
+          "opacity": 0,
+          "clip": "inset(0px 0px 100%)",
+          "text": "Penny Perks LMSCONCEPT PREVIEW · 2027Search b"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hs": {
+        "mode": "native-fallback",
+        "pinned": false,
+        "snap": "x mandatory",
+        "overflowX": "auto",
+        "scrollable": true,
+        "max": 1052,
+        "before": 0,
+        "midLeft": 355,
+        "midBar": 0.337452,
+        "endLeft": 1052,
+        "endBar": 1,
+        "cards": [
+          {
+            "title": "At the counter",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "In the waiter's hand",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "In the kitchen",
+            "imgLoaded": null,
+            "opacity": 1
+          },
+          {
+            "title": "At day close",
+            "imgLoaded": true,
+            "opacity": 1
+          }
+        ]
+      },
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "mobile-390",
+      "page": "pos",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 20,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Pricing₹12,000 per outlet / yearOne-time setu"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWCounter billing — menu, T"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWWaiter tablet — quick ord"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWKitchen & orders board — "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "NEW ORDER · T4✓Masala Dosa✓Filter Coffee✓Pong"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CHAPTER 01The restaurant, connected.Every tab"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CHAPTER 02Orders Start Here.Waiters take orde"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CHAPTER 03The Kitchen Always Knows.The order "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CHAPTER 04Billing Without the Bottlenecks.The"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CHAPTER 05Every Order. Every Operation. One P"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 100%)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hs": null,
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "mobile-390",
+      "page": "lms",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 12,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative preview⌕ books|Natural-language "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027Book catalogue & collec"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027Student portal — borrow"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "What it will do—Book cataloguing—Book issue a"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Join the early access listYour name *Institut"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 0px 100%)",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Book catalogue & collections — search, catego"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Student portal — borrowed books, due dates an"
+        },
+        {
+          "sel": ".outlined-word",
+          "cls": "outlined-word",
+          "opacity": 0,
+          "clip": "none",
+          "text": "GROW"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hs": null,
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "mobile-390",
+      "page": "services",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 11,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02Court display board systemsCause-list displ"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03Custom business softwareBilling, booking an"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right lg:sticky lg:top-28",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Designed and built end to end — interfaces sh"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 100%)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 100%)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 0px 100%)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Designed and built end to end — interfaces sh"
+        },
+        {
+          "sel": ".hs-card",
+          "cls": "hs-card card card-accent relative flex shrink-0 flex-col overflow-hidden hs-card-media",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01Flows → screensStep oneDesignFlows and scre"
+        },
+        {
+          "sel": ".hs-card",
+          "cls": "hs-card card card-accent relative flex shrink-0 flex-col overflow-hidden hs-card-media",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02Engineered in-houseStep twoBuildEngineered,"
+        },
+        {
+          "sel": ".hs-card",
+          "cls": "hs-card card card-accent relative flex shrink-0 flex-col overflow-hidden hs-card-media",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03Supported locallyStep threeLaunch & support"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hs": {
+        "mode": "native-fallback",
+        "pinned": false,
+        "snap": "x mandatory",
+        "overflowX": "auto",
+        "scrollable": true,
+        "max": 696,
+        "before": 0,
+        "midLeft": 355,
+        "midBar": 0.510057,
+        "endLeft": 696,
+        "endBar": 1,
+        "cards": [
+          {
+            "title": "Design",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "Build",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "Launch & support",
+            "imgLoaded": true,
+            "opacity": 1
+          }
+        ]
+      },
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "mobile-390",
+      "page": "technology",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 10,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative multi-device setup — the outlet "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "In developmentVoice ordering — English & Tami"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "In developmentLMS smart searchNatural-languag"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "In developmentAI-native tools for small busin"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left h-full",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative photo — engineered, tested and s"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "How a typical setup looks1Outlet PCPOS instal"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative multi-device setup — the outlet "
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative photo — engineered, tested and s"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hs": null,
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "mobile-390",
+      "page": "about",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 11,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative artwork — connected systems that"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "MissionTo give every small business and insti"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "VisionTo become India's most trusted AI-nativ"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01Customers firstWe build with our users, at "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02Simple winsIf it needs a manual, we haven't"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03Honest by defaultClear pricing, real number"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "04Built in India, for IndiaOffline-first, mul"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "05Always learningWe are engineers first, and "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Supported by leading startup programsPenny Pe"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 0px 100%)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative artwork — connected systems that"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hs": null,
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "mobile-390",
+      "page": "careers",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "beforeIssueCount": 5,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01Real users from day oneYour work goes to re"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02Ownership of whole featuresYou own what you"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03MentorshipLearn from engineers who ship and"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "04Flexible hours around collegeBuilt for stud"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "No specific openings are listed right now. We"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hs": null,
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "mobile-390",
+      "page": "contact",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 6,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWFrom a business requireme"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ElsewhereBased in Tamil Nadu, India.WhatsApp "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "BookyourfreedemoDemo requestYour name *Busine"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 100%)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "From a business requirement to a finished pro"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hs": null,
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "small-320",
+      "page": "home",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 46,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Who we areBuilt for the waypeople actually wo"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "We believe good software should simplify ever"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "5restaurant outlets running Penny Perks POS"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "1day typical setup timeTypical setup time — c"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "100%offline-capable billing"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "9engineers on the team"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Supported by startup programs from"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": ""
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01 — Restaurant managementEvery order.Every t"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal clip  showcase-visual-wrap relative z-[2]",
+          "opacity": 0,
+          "clip": "inset(0px 0px 100%)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02 — Coming 2027Bring your libraryinto a smar"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal clip  showcase-visual-wrap relative z-[2]",
+          "opacity": 0,
+          "clip": "inset(0px 0px 100%)",
+          "text": "Penny Perks LMSCONCEPT PREVIEW · 2027Search b"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hs": {
+        "mode": "native-fallback",
+        "pinned": false,
+        "snap": "x mandatory",
+        "overflowX": "auto",
+        "scrollable": true,
+        "max": 881,
+        "before": 0,
+        "midLeft": 295,
+        "midBar": 0.334847,
+        "endLeft": 881,
+        "endBar": 1,
+        "cards": [
+          {
+            "title": "At the counter",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "In the waiter's hand",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "In the kitchen",
+            "imgLoaded": null,
+            "opacity": 1
+          },
+          {
+            "title": "At day close",
+            "imgLoaded": true,
+            "opacity": 1
+          }
+        ]
+      },
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "small-320",
+      "page": "pos",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 20,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Pricing₹12,000 per outlet / yearOne-time setu"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWCounter billing — menu, T"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWWaiter tablet — quick ord"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWKitchen & orders board — "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "NEW ORDER · T4✓Masala Dosa✓Filter Coffee✓Pong"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CHAPTER 01The restaurant, connected.Every tab"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CHAPTER 02Orders Start Here.Waiters take orde"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CHAPTER 03The Kitchen Always Knows.The order "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CHAPTER 04Billing Without the Bottlenecks.The"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CHAPTER 05Every Order. Every Operation. One P"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 100%)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hs": null,
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "small-320",
+      "page": "lms",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 12,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative preview⌕ books|Natural-language "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027Book catalogue & collec"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027Student portal — borrow"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "What it will do—Book cataloguing—Book issue a"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Join the early access listYour name *Institut"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 0px 100%)",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "CONCEPT PREVIEW · 2027"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Book catalogue & collections — search, catego"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Student portal — borrowed books, due dates an"
+        },
+        {
+          "sel": ".outlined-word",
+          "cls": "outlined-word",
+          "opacity": 0,
+          "clip": "none",
+          "text": "GROW"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hs": null,
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "small-320",
+      "page": "services",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 11,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02Court display board systemsCause-list displ"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03Custom business softwareBilling, booking an"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right lg:sticky lg:top-28",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Designed and built end to end — interfaces sh"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 100%)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 100%)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 0px 100%)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Designed and built end to end — interfaces sh"
+        },
+        {
+          "sel": ".hs-card",
+          "cls": "hs-card card card-accent relative flex shrink-0 flex-col overflow-hidden hs-card-media",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01Flows → screensStep oneDesignFlows and scre"
+        },
+        {
+          "sel": ".hs-card",
+          "cls": "hs-card card card-accent relative flex shrink-0 flex-col overflow-hidden hs-card-media",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02Engineered in-houseStep twoBuildEngineered,"
+        },
+        {
+          "sel": ".hs-card",
+          "cls": "hs-card card card-accent relative flex shrink-0 flex-col overflow-hidden hs-card-media",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03Supported locallyStep threeLaunch & support"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hs": {
+        "mode": "native-fallback",
+        "pinned": false,
+        "snap": "x mandatory",
+        "overflowX": "auto",
+        "scrollable": true,
+        "max": 586,
+        "before": 0,
+        "midLeft": 295,
+        "midBar": 0.503413,
+        "endLeft": 586,
+        "endBar": 1,
+        "cards": [
+          {
+            "title": "Design",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "Build",
+            "imgLoaded": true,
+            "opacity": 1
+          },
+          {
+            "title": "Launch & support",
+            "imgLoaded": true,
+            "opacity": 1
+          }
+        ]
+      },
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "small-320",
+      "page": "technology",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 10,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative multi-device setup — the outlet "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "In developmentVoice ordering — English & Tami"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "In developmentLMS smart searchNatural-languag"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "In developmentAI-native tools for small busin"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-left h-full",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative photo — engineered, tested and s"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "How a typical setup looks1Outlet PCPOS instal"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 100% 0px 0px)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative multi-device setup — the outlet "
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative photo — engineered, tested and s"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hs": null,
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "small-320",
+      "page": "about",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 11,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal  reveal-dir-right ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative artwork — connected systems that"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "MissionTo give every small business and insti"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "VisionTo become India's most trusted AI-nativ"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01Customers firstWe build with our users, at "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02Simple winsIf it needs a manual, we haven't"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03Honest by defaultClear pricing, real number"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "04Built in India, for IndiaOffline-first, mul"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "05Always learningWe are engineers first, and "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Supported by leading startup programsPenny Pe"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 0px 100%)",
+          "text": ""
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "Illustrative artwork — connected systems that"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hs": null,
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "small-320",
+      "page": "careers",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "beforeIssueCount": 5,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "01Real users from day oneYour work goes to re"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "02Ownership of whole featuresYou own what you"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "03MentorshipLearn from engineers who ship and"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "04Flexible hours around collegeBuilt for stud"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "No specific openings are listed right now. We"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hs": null,
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "vp": "small-320",
+      "page": "contact",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "beforeIssueCount": 6,
+      "beforeIssues": [
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEWFrom a business requireme"
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ElsewhereBased in Tamil Nadu, India.WhatsApp "
+        },
+        {
+          "sel": ".reveal",
+          "cls": "reveal   ",
+          "opacity": 0,
+          "clip": "none",
+          "text": "BookyourfreedemoDemo requestYour name *Busine"
+        },
+        {
+          "sel": ".photo-frame",
+          "cls": "photo-frame relative overflow-hidden rounded-[22px]",
+          "opacity": 1,
+          "clip": "inset(0px 0px 100%)",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-badge",
+          "cls": "photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest",
+          "opacity": 0,
+          "clip": "none",
+          "text": "ILLUSTRATIVE PREVIEW"
+        },
+        {
+          "sel": ".photo-caption",
+          "cls": "photo-caption mt-3 text-xs leading-relaxed",
+          "opacity": 0,
+          "clip": "none",
+          "text": "From a business requirement to a finished pro"
+        }
+      ],
+      "afterIssueCount": 0,
+      "afterIssues": [],
+      "brokenImages": [],
+      "lazyPending": [],
+      "overflowX": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hs": null,
+      "nav": {
+        "opened": {
+          "visible": true,
+          "focusedInDialog": true,
+          "expanded": "true",
+          "links": 13
+        },
+        "trapWrap": true,
+        "closed": {
+          "gone": true,
+          "focusReturned": true,
+          "expanded": "false"
+        }
+      }
+    }
+  ],
+  "horizontal": {
+    "home@desktop-1440": {
+      "mode": "pinned",
+      "info": {
+        "top": 5444.609375,
+        "height": 2075,
+        "innerH": 900,
+        "pinned": true,
+        "sectionH": 900,
+        "trackW": 2300,
+        "vpW": 1240
+      },
+      "moved": true,
+      "progressGrew": true,
+      "pinnedInMiddle": true,
+      "continued": true,
+      "cards": [
+        {
+          "title": "At the counter",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "In the waiter's hand",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "In the kitchen",
+          "imgLoaded": null,
+          "opacity": 1
+        },
+        {
+          "title": "At day close",
+          "imgLoaded": true,
+          "opacity": 1
+        }
+      ],
+      "samples": [
+        {
+          "f": 0,
+          "scrollY": 5445,
+          "secTop": 0,
+          "trackX": 0,
+          "bar": 0,
+          "cardText": [
+            "At the counter",
+            "In the waiter's hand",
+            "In the kitchen",
+            "At day close"
+          ]
+        },
+        {
+          "f": 0.2,
+          "scrollY": 5625,
+          "secTop": 0,
+          "trackX": -132,
+          "bar": 0.153,
+          "cardText": [
+            "At the counter",
+            "In the waiter's hand",
+            "In the kitchen",
+            "At day close"
+          ]
+        },
+        {
+          "f": 0.5,
+          "scrollY": 5895,
+          "secTop": 0,
+          "trackX": -329,
+          "bar": 0.383,
+          "cardText": [
+            "At the counter",
+            "In the waiter's hand",
+            "In the kitchen",
+            "At day close"
+          ]
+        },
+        {
+          "f": 0.85,
+          "scrollY": 6210,
+          "secTop": 0,
+          "trackX": -560,
+          "bar": 0.651,
+          "cardText": [
+            "At the counter",
+            "In the waiter's hand",
+            "In the kitchen",
+            "At day close"
+          ]
+        },
+        {
+          "f": 1.35,
+          "scrollY": 6660,
+          "secTop": -40,
+          "trackX": -860,
+          "bar": 1,
+          "cardText": [
+            "At the counter",
+            "In the waiter's hand",
+            "In the kitchen",
+            "At day close"
+          ]
+        }
+      ]
+    },
+    "services@desktop-1440": {
+      "mode": "pinned",
+      "info": {
+        "top": 1124.40625,
+        "height": 1536,
+        "innerH": 900,
+        "pinned": true,
+        "sectionH": 940.9375,
+        "trackW": 1720,
+        "vpW": 1240
+      },
+      "moved": true,
+      "progressGrew": true,
+      "pinnedInMiddle": true,
+      "continued": true,
+      "cards": [
+        {
+          "title": "Design",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "Build",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "Launch & support",
+          "imgLoaded": true,
+          "opacity": 1
+        }
+      ],
+      "samples": [
+        {
+          "f": 0,
+          "scrollY": 1124,
+          "secTop": 0,
+          "trackX": 0,
+          "bar": 0,
+          "cardText": [
+            "Design",
+            "Build",
+            "Launch & support"
+          ]
+        },
+        {
+          "f": 0.2,
+          "scrollY": 1304,
+          "secTop": 0,
+          "trackX": -85,
+          "bar": 0.303,
+          "cardText": [
+            "Design",
+            "Build",
+            "Launch & support"
+          ]
+        },
+        {
+          "f": 0.5,
+          "scrollY": 1574,
+          "secTop": 0,
+          "trackX": -212,
+          "bar": 0.756,
+          "cardText": [
+            "Design",
+            "Build",
+            "Launch & support"
+          ]
+        },
+        {
+          "f": 0.85,
+          "scrollY": 1889,
+          "secTop": -170,
+          "trackX": -280,
+          "bar": 1,
+          "cardText": [
+            "Design",
+            "Build",
+            "Launch & support"
+          ]
+        },
+        {
+          "f": 1.35,
+          "scrollY": 2339,
+          "secTop": -620,
+          "trackX": -280,
+          "bar": 1,
+          "cardText": [
+            "Design",
+            "Build",
+            "Launch & support"
+          ]
+        }
+      ]
+    },
+    "home@laptop-1024": {
+      "mode": "pinned",
+      "info": {
+        "top": 5161.765625,
+        "height": 1793,
+        "innerH": 768,
+        "pinned": true,
+        "sectionH": 768,
+        "trackW": 1780,
+        "vpW": 984
+      },
+      "moved": true,
+      "progressGrew": true,
+      "pinnedInMiddle": true,
+      "continued": true,
+      "cards": [
+        {
+          "title": "At the counter",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "In the waiter's hand",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "In the kitchen",
+          "imgLoaded": null,
+          "opacity": 1
+        },
+        {
+          "title": "At day close",
+          "imgLoaded": true,
+          "opacity": 1
+        }
+      ],
+      "samples": [
+        {
+          "f": 0,
+          "scrollY": 5162,
+          "secTop": 0,
+          "trackX": 0,
+          "bar": 0,
+          "cardText": [
+            "At the counter",
+            "In the waiter's hand",
+            "In the kitchen",
+            "At day close"
+          ]
+        },
+        {
+          "f": 0.2,
+          "scrollY": 5315,
+          "secTop": 0,
+          "trackX": -113,
+          "bar": 0.149,
+          "cardText": [
+            "At the counter",
+            "In the waiter's hand",
+            "In the kitchen",
+            "At day close"
+          ]
+        },
+        {
+          "f": 0.5,
+          "scrollY": 5546,
+          "secTop": 0,
+          "trackX": -283,
+          "bar": 0.375,
+          "cardText": [
+            "At the counter",
+            "In the waiter's hand",
+            "In the kitchen",
+            "At day close"
+          ]
+        },
+        {
+          "f": 0.85,
+          "scrollY": 5815,
+          "secTop": 0,
+          "trackX": -482,
+          "bar": 0.637,
+          "cardText": [
+            "At the counter",
+            "In the waiter's hand",
+            "In the kitchen",
+            "At day close"
+          ]
+        },
+        {
+          "f": 1.35,
+          "scrollY": 6199,
+          "secTop": -12,
+          "trackX": -756,
+          "bar": 1,
+          "cardText": [
+            "At the counter",
+            "In the waiter's hand",
+            "In the kitchen",
+            "At day close"
+          ]
+        }
+      ]
+    },
+    "services@laptop-1024": {
+      "mode": "pinned",
+      "info": {
+        "top": 1428.859375,
+        "height": 1395,
+        "innerH": 768,
+        "pinned": true,
+        "sectionH": 819.9375,
+        "trackW": 1330,
+        "vpW": 984
+      },
+      "moved": true,
+      "progressGrew": true,
+      "pinnedInMiddle": true,
+      "continued": true,
+      "cards": [
+        {
+          "title": "Design",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "Build",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "Launch & support",
+          "imgLoaded": true,
+          "opacity": 1
+        }
+      ],
+      "samples": [
+        {
+          "f": 0,
+          "scrollY": 1429,
+          "secTop": 0,
+          "trackX": 0,
+          "bar": 0,
+          "cardText": [
+            "Design",
+            "Build",
+            "Launch & support"
+          ]
+        },
+        {
+          "f": 0.2,
+          "scrollY": 1582,
+          "secTop": 0,
+          "trackX": -81,
+          "bar": 0.266,
+          "cardText": [
+            "Design",
+            "Build",
+            "Launch & support"
+          ]
+        },
+        {
+          "f": 0.5,
+          "scrollY": 1813,
+          "secTop": 0,
+          "trackX": -204,
+          "bar": 0.668,
+          "cardText": [
+            "Design",
+            "Build",
+            "Launch & support"
+          ]
+        },
+        {
+          "f": 0.85,
+          "scrollY": 2082,
+          "secTop": -78,
+          "trackX": -306,
+          "bar": 1,
+          "cardText": [
+            "Design",
+            "Build",
+            "Launch & support"
+          ]
+        },
+        {
+          "f": 1.35,
+          "scrollY": 2466,
+          "secTop": -462,
+          "trackX": -306,
+          "bar": 1,
+          "cardText": [
+            "Design",
+            "Build",
+            "Launch & support"
+          ]
+        }
+      ]
+    },
+    "home@mobile-390": {
+      "mode": "native-fallback",
+      "pinned": false,
+      "snap": "x mandatory",
+      "overflowX": "auto",
+      "scrollable": true,
+      "max": 1052,
+      "before": 0,
+      "midLeft": 355,
+      "midBar": 0.337452,
+      "endLeft": 1052,
+      "endBar": 1,
+      "cards": [
+        {
+          "title": "At the counter",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "In the waiter's hand",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "In the kitchen",
+          "imgLoaded": null,
+          "opacity": 1
+        },
+        {
+          "title": "At day close",
+          "imgLoaded": true,
+          "opacity": 1
+        }
+      ]
+    },
+    "services@mobile-390": {
+      "mode": "native-fallback",
+      "pinned": false,
+      "snap": "x mandatory",
+      "overflowX": "auto",
+      "scrollable": true,
+      "max": 696,
+      "before": 0,
+      "midLeft": 355,
+      "midBar": 0.510057,
+      "endLeft": 696,
+      "endBar": 1,
+      "cards": [
+        {
+          "title": "Design",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "Build",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "Launch & support",
+          "imgLoaded": true,
+          "opacity": 1
+        }
+      ]
+    },
+    "home@small-320": {
+      "mode": "native-fallback",
+      "pinned": false,
+      "snap": "x mandatory",
+      "overflowX": "auto",
+      "scrollable": true,
+      "max": 881,
+      "before": 0,
+      "midLeft": 295,
+      "midBar": 0.334847,
+      "endLeft": 881,
+      "endBar": 1,
+      "cards": [
+        {
+          "title": "At the counter",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "In the waiter's hand",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "In the kitchen",
+          "imgLoaded": null,
+          "opacity": 1
+        },
+        {
+          "title": "At day close",
+          "imgLoaded": true,
+          "opacity": 1
+        }
+      ]
+    },
+    "services@small-320": {
+      "mode": "native-fallback",
+      "pinned": false,
+      "snap": "x mandatory",
+      "overflowX": "auto",
+      "scrollable": true,
+      "max": 586,
+      "before": 0,
+      "midLeft": 295,
+      "midBar": 0.503413,
+      "endLeft": 586,
+      "endBar": 1,
+      "cards": [
+        {
+          "title": "Design",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "Build",
+          "imgLoaded": true,
+          "opacity": 1
+        },
+        {
+          "title": "Launch & support",
+          "imgLoaded": true,
+          "opacity": 1
+        }
+      ]
+    }
+  },
+  "mobileNav": {},
+  "reduced": {
+    "/": {
+      "top": {
+        "issueCount": 0,
+        "issues": [],
+        "brokenImages": [],
+        "lazyPending": [
+          "/images/pos-billing.jpg",
+          "/images/home-transition.jpg",
+          "/images/order-analytics.jpg"
+        ],
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "scrollHeight": 9903,
+        "pinSpacers": 0
+      },
+      "after": {
+        "issueCount": 0,
+        "issues": [],
+        "brokenImages": [],
+        "lazyPending": [],
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "scrollHeight": 9926,
+        "pinSpacers": 0
+      },
+      "motion": {
+        "heroBgAnim": "none",
+        "auroraAnim": "none",
+        "lmsBooksAnim": "none",
+        "hsPinned": false,
+        "hsVisible": 1,
+        "bridgeVisible": {
+          "opacity": "1",
+          "transform": "none"
+        },
+        "heroCtaVisible": "1",
+        "italicVisible": {
+          "opacity": "1",
+          "transform": "none"
+        }
+      },
+      "errors": []
+    },
+    "/services": {
+      "top": {
+        "issueCount": 0,
+        "issues": [],
+        "brokenImages": [],
+        "lazyPending": [],
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "scrollHeight": 3087,
+        "pinSpacers": 0
+      },
+      "after": {
+        "issueCount": 0,
+        "issues": [],
+        "brokenImages": [],
+        "lazyPending": [],
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "scrollHeight": 3087,
+        "pinSpacers": 0
+      },
+      "motion": {
+        "heroBgAnim": null,
+        "auroraAnim": null,
+        "lmsBooksAnim": null,
+        "hsPinned": false,
+        "hsVisible": 1,
+        "bridgeVisible": null,
+        "heroCtaVisible": null,
+        "italicVisible": null
+      },
+      "errors": []
+    },
+    "/products/pos": {
+      "top": {
+        "issueCount": 0,
+        "issues": [],
+        "brokenImages": [],
+        "lazyPending": [],
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "scrollHeight": 5560,
+        "pinSpacers": 0
+      },
+      "after": {
+        "issueCount": 0,
+        "issues": [],
+        "brokenImages": [],
+        "lazyPending": [],
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "scrollHeight": 5560,
+        "pinSpacers": 0
+      },
+      "motion": {
+        "heroBgAnim": null,
+        "auroraAnim": null,
+        "lmsBooksAnim": null,
+        "hsPinned": null,
+        "hsVisible": null,
+        "bridgeVisible": null,
+        "heroCtaVisible": null,
+        "italicVisible": null
+      },
+      "errors": []
+    }
+  },
+  "sensitiveNav": {
+    "hoverMenu": {
+      "visibility": "visible",
+      "opacity": "1",
+      "transform": "none"
+    },
+    "hiddenAgain": "hidden",
+    "servicesSpacers": {
+      "path": "/services",
+      "spacers": 1,
+      "hs": true
+    },
+    "aboutSpacers": {
+      "path": "/about",
+      "spacers": 0,
+      "h1": "AboutPennyPerks"
+    },
+    "formFocus": {
+      "borderColor": "rgb(213, 138, 128)",
+      "boxShadow": "rgba(213, 138, 128, 0.18) 0px 0px 0px 3px, rgba(213, 138, 128, 0.12) 0px 0px 18px 0px",
+      "outline": "none"
+    },
+    "errors": []
+  },
+  "timing": {
+    "samples": [
+      {
+        "t": 300,
+        "intro": true,
+        "label": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 208,
+          "visible": true
+        },
+        "h1": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 246,
+          "visible": true
+        },
+        "mock": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 221,
+          "visible": true
+        },
+        "cta": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 727,
+          "visible": true
+        },
+        "bg": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 1,
+          "visible": true
+        }
+      },
+      {
+        "t": 1000,
+        "intro": true,
+        "label": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 207,
+          "visible": true
+        },
+        "h1": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 245,
+          "visible": true
+        },
+        "mock": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 220,
+          "visible": true
+        },
+        "cta": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 726,
+          "visible": true
+        },
+        "bg": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 0,
+          "visible": true
+        }
+      },
+      {
+        "t": 1800,
+        "intro": false,
+        "label": {
+          "opacity": 0.97,
+          "clip": "none",
+          "y": 208,
+          "visible": true
+        },
+        "h1": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 262,
+          "visible": true
+        },
+        "mock": {
+          "opacity": 0,
+          "clip": "inset(0px 0px 100%)",
+          "y": 287,
+          "visible": true
+        },
+        "cta": {
+          "opacity": 0,
+          "clip": "none",
+          "y": 744,
+          "visible": true
+        },
+        "bg": {
+          "opacity": 0.86,
+          "clip": "none",
+          "y": -3,
+          "visible": true
+        }
+      },
+      {
+        "t": 2800,
+        "intro": false,
+        "label": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 207,
+          "visible": true
+        },
+        "h1": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 245,
+          "visible": true
+        },
+        "mock": {
+          "opacity": 1,
+          "clip": "inset(0px 0px 0.2379%)",
+          "y": 220,
+          "visible": true
+        },
+        "cta": {
+          "opacity": 0.99,
+          "clip": "none",
+          "y": 727,
+          "visible": true
+        },
+        "bg": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 0,
+          "visible": true
+        }
+      },
+      {
+        "t": 3800,
+        "intro": false,
+        "label": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 207,
+          "visible": true
+        },
+        "h1": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 245,
+          "visible": true
+        },
+        "mock": {
+          "opacity": 1,
+          "clip": "inset(0px 0px 0%)",
+          "y": 220,
+          "visible": true
+        },
+        "cta": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 726,
+          "visible": true
+        },
+        "bg": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 0,
+          "visible": true
+        }
+      },
+      {
+        "t": 5000,
+        "intro": false,
+        "label": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 207,
+          "visible": true
+        },
+        "h1": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 245,
+          "visible": true
+        },
+        "mock": {
+          "opacity": 1,
+          "clip": "inset(0px 0px 0%)",
+          "y": 220,
+          "visible": true
+        },
+        "cta": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 726,
+          "visible": true
+        },
+        "bg": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 0,
+          "visible": true
+        }
+      },
+      {
+        "t": 6500,
+        "intro": false,
+        "label": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 207,
+          "visible": true
+        },
+        "h1": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 245,
+          "visible": true
+        },
+        "mock": {
+          "opacity": 1,
+          "clip": "inset(0px 0px 0%)",
+          "y": 220,
+          "visible": true
+        },
+        "cta": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 726,
+          "visible": true
+        },
+        "bg": {
+          "opacity": 1,
+          "clip": "none",
+          "y": 0,
+          "visible": true
+        }
+      }
+    ],
+    "errors": []
+  },
+  "consoleErrors": []
+}

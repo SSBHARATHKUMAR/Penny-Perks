@@ -25,7 +25,6 @@ function LogoGroup({ hidden = false }) {
               alt={hidden || seq === 1 ? "" : logo.alt}
               width={logo.width}
               height={logo.height}
-              loading="lazy"
               decoding="async"
             />
           </span>

@@ -1100,22 +1100,22 @@ h2.font-display {
 }
 .hero-deco {
   position: absolute;
-  top: -3.2rem;
-  right: -1rem;
+  top: -4.6rem;
+  right: -0.5rem;
   z-index: 0;
   display: none;
   color: transparent;
   font-family: "DM Serif Display", Georgia, serif;
-  font-size: clamp(6rem, 12vw, 11rem);
+  font-size: clamp(5.5rem, 11vw, 10rem);
   line-height: 0.78;
   letter-spacing: -0.02em;
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
-  -webkit-text-stroke: 1px rgba(213, 138, 128, 0.24);
+  -webkit-text-stroke: 1px rgba(213, 138, 128, 0.3);
   will-change: transform, opacity;
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .hero-deco {
     display: block;
   }
@@ -1283,7 +1283,8 @@ h2.font-display {
 .photo-figure[data-pattern="mask"] .photo-frame {
   transition-duration: 1.15s;
 }
-.photo-figure[data-pattern]:hover .photo-img {
+.photo-figure[data-pattern]:hover .photo-img,
+.photo-figure.is-visible[data-pattern="zoom"]:hover .photo-img {
   transform: scale(1.035);
 }
 
@@ -1411,6 +1412,9 @@ h2.font-display {
 .hs-card:hover .hs-media img {
   transform: scale(1.04);
 }
+.hs-card:hover .exp-waiter img {
+  transform: scale(1.17) translateY(-4px);
+}
 .hs-section.is-visible .photo-frame {
   clip-path: inset(0 0 0 0);
 }
@@ -1476,6 +1480,7 @@ h2.font-display {
   .hero-aurora,
   .aurora-living,
   .hs-section.is-visible .hs-card,
+  .is-visible .lms-panel-books,
   .hs-section.is-visible .lms-panel-books {
     animation: none !important;
   }
@@ -1507,6 +1512,11 @@ h2.font-display {
   .hs-section .photo-frame,
   .photo-figure .photo-frame {
     clip-path: none !important;
+  }
+  .photo-figure .photo-img,
+  .photo-figure[data-pattern="zoom"] .photo-img,
+  .photo-figure[data-pattern]:hover .photo-img {
+    transform: none !important;
   }
   .card:hover {
     transform: none;
