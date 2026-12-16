@@ -68,13 +68,17 @@ const menuItem = {
 
 function LogoMark() {
   return (
-    <span
-      aria-hidden="true"
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] font-display text-lg font-black"
-      style={{ background: "#D58A80", color: "#35152F" }}
-    >
-      P
-    </span>
+    <picture className="inline-flex shrink-0 items-center" aria-hidden="true">
+      <source srcSet="/images/logo-pp.webp" type="image/webp" />
+      <img
+        src="/images/logo-pp.png"
+        alt=""
+        width={41}
+        height={38}
+        decoding="async"
+        style={{ height: 38, width: "auto", display: "block" }}
+      />
+    </picture>
   );
 }
 

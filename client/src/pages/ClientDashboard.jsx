@@ -77,7 +77,7 @@ export default function ClientDashboard() {
       <main className="mx-auto max-w-6xl px-5 py-8">
         <header className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <div>
-            <Link to="/" className="font-display text-xl font-black">Penny<span style={{ color: "#D58A80" }}> Perks</span></Link>
+            <Link to="/" className="font-display text-xl font-black inline-flex items-center gap-2.5"><img src="/images/logo-pp.png" alt="" width={35} height={32} loading="lazy" decoding="async" style={{ height: 32, width: "auto", display: "block" }} />Penny<span style={{ color: "#D58A80" }}> Perks</span></Link>
             <h1 className="font-display text-3xl md:text-4xl font-black mt-3">
               Welcome{client?.name ? `, ${client.name.split(" ")[0]}` : ""} 👋
             </h1>

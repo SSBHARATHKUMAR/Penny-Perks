@@ -51,9 +51,15 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-5 pt-16 pb-8">
         <div className="grid gap-10 md:grid-cols-5">
           <div className="md:col-span-1">
-            <p className="font-display text-xl font-black">
-              Penny<span style={{ color: "#D58A80" }}> Perks</span>
-            </p>
+            <div className="flex items-center gap-3">
+              <picture className="inline-flex shrink-0 items-center" aria-hidden="true">
+                <source srcSet="/images/logo-pp.webp" type="image/webp" />
+                <img src="/images/logo-pp.png" alt="" width={41} height={38} loading="lazy" decoding="async" style={{ height: 38, width: "auto", display: "block" }} />
+              </picture>
+              <p className="font-display text-xl font-black">
+                Penny<span style={{ color: "#D58A80" }}> Perks</span>
+              </p>
+            </div>
             <p className="mt-3 text-sm leading-relaxed" style={{ color: "#C4A094" }}>
               Simple, affordable software for Indian restaurants and campuses.
             </p>

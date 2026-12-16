@@ -635,7 +635,7 @@ export default function AdminDashboard() {
       <Seo title="Admin dashboard" />
       <div className="flex">
         <aside className="hidden lg:flex w-64 shrink-0 flex-col min-h-screen sticky top-0 p-4" style={{ borderRight: "1px solid #63384E", background: "#24101F" }} aria-label="Admin navigation">
-          <Link to="/" className="font-display text-xl font-black px-2 py-2">Penny<span style={{ color: "#D58A80" }}> Perks</span></Link>
+          <Link to="/" className="font-display text-xl font-black px-2 py-2 inline-flex items-center gap-2.5"><img src="/images/logo-pp.png" alt="" width={35} height={32} loading="lazy" decoding="async" style={{ height: 32, width: "auto", display: "block" }} />Penny<span style={{ color: "#D58A80" }}> Perks</span></Link>
           <p className="px-2 text-xs font-mono mb-4" style={{ color: "#C4A094" }}>ADMIN PORTAL</p>
           <nav className="space-y-1">
             {TABS.map(({ id, label, icon: Icon }) => (
