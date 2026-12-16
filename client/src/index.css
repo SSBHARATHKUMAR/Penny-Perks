@@ -1,58 +1,48 @@
 @import "tailwindcss";
 
 @theme {
-  /* Obsidian Black & Champagne Gold — core palette */
-  --color-mattegold: #C5A46D;
-  --color-champagne: #C5A46D;
-  --color-lightgold: #D6B77D;
-  --color-softgold: #E0C994;
-  --color-obsidian: #080808;
-  --color-deepblack: #111111;
-  --color-charcoal: #1B1B1B;
-  --color-warmwhite: #F6F3EC;
-  --color-mutedgrey: #A6A29A;
-  --color-bordergrey: #303030;
+  /* Aurora Wine — core palette */
+  --color-plum: #35152F;
+  --color-burgundy: #542638;
+  --color-wine: #793B58;
+  --color-rosegold: #D58A80;
+  --color-ivory: #F7F0E8;
+  --color-peach: #F0D7CC;
+  --color-dusty: #C58B83;
+  --color-sand: #D8C3AC;
+  --color-charcoal: #30212A;
+  --color-taupe: #887A76;
   --color-white: #FFFFFF;
-  /* Legacy token aliases mapped onto Obsidian & Champagne Gold */
-  --color-plum: #080808;
-  --color-burgundy: #1B1B1B;
-  --color-wine: #A8864E;
-  --color-rosegold: #C5A46D;
-  --color-ivory: #F6F3EC;
-  --color-peach: #EDE4D2;
-  --color-dusty: #D6B77D;
-  --color-sand: #D6B77D;
-  --color-charcoal: #1B1B1B;
-  --color-taupe: #77726A;
-  --color-ink: #080808;
-  --color-card: #1B1B1B;
-  --color-line: #303030;
-  --color-cream: #F6F3EC;
-  --color-muted: #A6A29A;
-  --color-brand: #C5A46D;
-  --color-brand-soft: #D6B77D;
-  --font-display: "Satoshi", "Clash Display", "Manrope", system-ui, sans-serif;
+  /* Legacy token aliases mapped onto Aurora Wine */
+  --color-ink: #35152F;
+  --color-card: #542638;
+  --color-line: #63384E;
+  --color-cream: #F7F0E8;
+  --color-muted: #C4A094;
+  --color-brand: #D58A80;
+  --color-brand-soft: #C58B83;
+  --font-display: "DM Serif Display", Georgia, serif;
   --font-body: "Manrope", "Inter", system-ui, sans-serif;
-  --font-serif: "DM Serif Display", "Instrument Serif", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-mono: "Manrope", ui-monospace, sans-serif;
 }
 
 :root {
-  /* Obsidian & Champagne Gold gradient system */
-  --grad-hero: linear-gradient(110deg, #A8864E 0%, #C5A46D 50%, #E0C994 100%);
-  --grad-hero-bg: linear-gradient(135deg, #080808 0%, #171717 55%, #29231A 100%);
-  --grad-secondary: linear-gradient(110deg, #A8864E 0%, #C5A46D 50%, #E0C994 100%);
-  --grad-soft: linear-gradient(135deg, #F6F3EC 0%, #EDE4D2 55%, #F1EBDD 100%);
-  --grad-dark: linear-gradient(135deg, #080808 0%, #171717 55%, #29231A 100%);
-  --grad-rose: linear-gradient(110deg, #C5A46D 0%, #E0C994 100%);
-  --text-on-dark: #F6F3EC;
-  --text-on-dark-muted: #A6A29A;
-  --text-on-light: #080808;
-  --text-on-light-muted: #625D53;
-  --border-on-dark: #303030;
-  --border-on-light: #DED8CC;
-  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.24);
-  --shadow-lift: 0 18px 40px rgba(0, 0, 0, 0.34);
+  /* Aurora Wine gradient system */
+  --grad-hero: linear-gradient(115deg, #35152F 0%, #542638 38%, #793B58 68%, #D58A80 100%);
+  --grad-secondary: linear-gradient(135deg, #542638 0%, #793B58 55%, #C58B83 100%);
+  --grad-soft: linear-gradient(135deg, #F7F0E8 0%, #F0D7CC 55%, #E8C5BE 100%);
+  --grad-dark: linear-gradient(145deg, #24101F 0%, #35152F 50%, #542638 100%);
+  --grad-rose: linear-gradient(110deg, #C58B83 0%, #D58A80 50%, #E7B7A5 100%);
+  /* Text / surface / border tokens */
+  --text-on-dark: #F7F0E8;
+  --text-on-dark-muted: #C4A094;
+  --text-on-light: #35152F;
+  --text-on-light-muted: #6E4A54;
+  --border-on-dark: #63384E;
+  --border-on-light: #E3CDBD;
+  --shadow-soft: 0 12px 32px rgba(36, 16, 31, 0.18);
+  --shadow-lift: 0 18px 40px rgba(36, 16, 31, 0.28);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 250ms;
   --dur-med: 450ms;
@@ -77,8 +67,8 @@ body {
 }
 
 ::selection {
-  background: #C5A46D;
-  color: #080808;
+  background: #D58A80;
+  color: #35152F;
 }
 
 @layer base {
@@ -88,7 +78,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #C5A46D;
+  outline: 2px solid #D58A80;
   outline-offset: 2px;
 }
 
@@ -102,8 +92,8 @@ body {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(60rem 30rem at 70% -10%, rgba(197, 164, 109, 0.09), transparent 60%),
-    radial-gradient(40rem 24rem at 10% 10%, rgba(214, 183, 125, 0.05), transparent 60%);
+    radial-gradient(60rem 30rem at 70% -10%, rgba(213, 138, 128, 0.09), transparent 60%),
+    radial-gradient(40rem 24rem at 10% 10%, rgba(197, 139, 131, 0.05), transparent 60%);
 }
 
 /* ---------- Reveal on scroll (disabled with reduced motion) ---------- */
@@ -274,8 +264,8 @@ body {
 /* ---------- Startup support logo marquee (CSS-only, GPU transform) ---------- */
 .support-marquee {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000000 10%, #000000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000000 10%, #000000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 .support-track {
   display: flex;
@@ -338,8 +328,8 @@ body {
 
 /* ---------- Careers cards: border/shadow only on hover (no layout move) ---------- */
 .career-card:hover {
-  border-color: rgba(197, 164, 109, 0.5);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+  border-color: rgba(213, 138, 128, 0.5);
+  box-shadow: 0 14px 30px rgba(36, 16, 31, 0.38);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -378,7 +368,7 @@ body {
     opacity: 1;
   }
   .svc-word {
-    color: #080808 !important;
+    color: #35152F !important;
   }
   *,
   *::before,
@@ -426,71 +416,70 @@ body {
   border-radius: 999px;
 }
 .btn-primary {
-  background: #C5A46D;
-  color: #080808;
-  border-color: #C5A46D;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  background: #542638;
+  color: #F7F0E8;
+  border-color: #542638;
+  box-shadow: 0 4px 14px rgba(36, 16, 31, 0.35);
 }
 .btn-primary:hover {
-  background-color: #D6B77D;
+  background-color: #542638;
   background-image: var(--grad-secondary);
   background-size: 170% auto;
   background-position: 92% 50%;
-  border-color: #E0C994;
-  color: #080808;
+  border-color: #793B58;
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(197, 164, 109, 0.3);
+  box-shadow: 0 10px 24px rgba(121, 59, 88, 0.45);
 }
 .btn-ghost {
   background: transparent;
   color: var(--color-cream);
-  border-color: rgba(197, 164, 109, 0.45);
+  border-color: #8A6A72;
 }
 .btn-ghost:hover {
-  border-color: #C5A46D;
-  background: rgba(197, 164, 109, 0.12);
-  color: #E0C994;
+  border-color: #D58A80;
+  background: rgba(213, 138, 128, 0.12);
   transform: translateY(-1px);
 }
 .btn-dark {
-  background: #080808;
-  color: #F6F3EC;
-  border-color: #303030;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  background: #35152F;
+  color: #F7F0E8;
+  border-color: #35152F;
+  box-shadow: 0 4px 14px rgba(36, 16, 31, 0.4);
 }
 .btn-dark:hover {
-  background-color: #111111;
-  background-image: none;
-  border-color: #C5A46D;
-  color: #E0C994;
+  background-color: #35152F;
+  background-image: var(--grad-secondary);
+  background-size: 170% auto;
+  background-position: 92% 50%;
+  border-color: #793B58;
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 24px rgba(121, 59, 88, 0.45);
 }
 .btn-secondary {
-  background: #F6F3EC;
-  color: #080808;
-  border-color: #C5A46D;
+  background: #F7F0E8;
+  color: #542638;
+  border-color: #793B58;
 }
 .btn-secondary:hover {
-  background: #EDE4D2;
-  border-color: #A8864E;
+  background: #F0D7CC;
+  border-color: #542638;
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 8px 20px rgba(36, 16, 31, 0.14);
 }
 /* Gradient button — secondary Aurora gradient, used sparingly (hero CTA) */
 .btn-gradient {
-  background-color: #C5A46D;
+  background-color: #542638;
   background-image: var(--grad-secondary);
   background-size: 170% auto;
   background-position: 8% 50%;
-  color: #080808;
+  color: #FFFFFF;
   border-color: transparent;
-  box-shadow: 0 6px 18px rgba(197, 164, 109, 0.22);
+  box-shadow: 0 6px 18px rgba(121, 59, 88, 0.4);
 }
 .btn-gradient:hover {
   background-position: 92% 50%;
   transform: translateY(-1px);
-  box-shadow: 0 12px 26px rgba(197, 164, 109, 0.3);
+  box-shadow: 0 12px 26px rgba(121, 59, 88, 0.5);
 }
 .btn-primary:disabled,
 .btn-ghost:disabled,
@@ -509,7 +498,7 @@ body {
   gap: 0.45rem;
   background: none;
   border: none;
-  color: #A8864E;
+  color: #B76E63;
   font-weight: 600;
   font-size: 0.95rem;
   line-height: 1.25;
@@ -525,13 +514,13 @@ body {
   bottom: 0;
   height: 1px;
   width: 100%;
-  background: #C5A46D;
+  background: #D58A80;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-text:hover {
-  color: #8C6D3F;
+  color: #A85D55;
 }
 .btn-text:hover::after {
   transform: scaleX(1);
@@ -583,7 +572,7 @@ body {
   background: var(--color-card);
   border: 1px solid var(--color-line);
   border-radius: 20px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 1px 2px rgba(36, 16, 31, 0.28);
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -591,14 +580,14 @@ body {
     background-color 0.35s ease;
 }
 .card:hover {
-  border-color: rgba(197, 164, 109, 0.45);
+  border-color: rgba(213, 138, 128, 0.45);
   transform: translateY(-2px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 16px 36px rgba(36, 16, 31, 0.38);
 }
 /* Non-interactive cards: border/shadow may respond, but no lift (not clickable) */
 .card-static:hover {
   transform: none;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 1px 2px rgba(36, 16, 31, 0.28);
 }
 a.card:active {
   transform: translateY(0);
@@ -635,7 +624,7 @@ a.card:active {
   transform: translateX(4px);
 }
 .card:hover {
-  background-color: #202020;
+  background-color: #46202F;
 }
 /* Accent illumination bar — interactive cards only */
 .card-accent {
@@ -649,7 +638,7 @@ a.card:active {
   right: 24px;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #C5A46D, #D6B77D);
+  background: linear-gradient(90deg, #D58A80, #C58B83);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -664,7 +653,7 @@ a.card:active {
   position: absolute;
   inset: 0;
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(197, 164, 109, 0.16), rgba(214, 183, 125, 0.12));
+  background: linear-gradient(135deg, rgba(213, 138, 128, 0.16), rgba(197, 139, 131, 0.12));
   opacity: 0;
   transform: scale(1.05);
   transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -684,7 +673,7 @@ a.card:active {
   transition: color 0.35s ease;
 }
 .card:hover .card-tagline {
-  color: #EDE4D2;
+  color: #F0D7CC;
 }
 /* Customer-story numerals drift up a touch on hover */
 .case-number {
@@ -700,7 +689,7 @@ a.card:active {
   font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #A8864E;
+  color: #AD6558;
 }
 
 /* ---------- Aurora Wine editorial headings ---------- */
@@ -727,7 +716,7 @@ h2.font-display {
 .hero-italic {
   display: inline-block;
   font-style: italic;
-  color: #C5A46D;
+  color: #D58A80;
   will-change: transform, opacity;
 }
 .scroll-word {
@@ -759,7 +748,7 @@ h2.font-display {
   width: 100%;
   height: 0.055em;
   border-radius: 999px;
-  background: linear-gradient(90deg, #D6B77D, #C5A46D);
+  background: linear-gradient(90deg, #C58B83, #D58A80);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
@@ -769,7 +758,7 @@ h2.font-display {
 }
 /* Soft rose highlight that sweeps across a phrase once */
 .highlight-sweep {
-  background-image: linear-gradient(110deg, rgba(197, 164, 109, 0), rgba(197, 164, 109, 0.38), rgba(197, 164, 109, 0));
+  background-image: linear-gradient(110deg, rgba(213, 138, 128, 0), rgba(213, 138, 128, 0.38), rgba(213, 138, 128, 0));
   background-repeat: no-repeat;
   background-size: 0% 46%;
   background-position: 0 84%;
@@ -779,11 +768,11 @@ h2.font-display {
   background-size: 100% 46%;
 }
 
-/* ---------- Hero: obsidian cinematic backdrop with slow gold shimmer ---------- */
+/* ---------- Aurora hero: slow ambient gradient drift ---------- */
 .hero-aurora {
-  background-image: var(--grad-hero-bg);
-  background-size: 160% 160%;
-  animation: aurora-drift 26s ease-in-out infinite alternate;
+  background-image: var(--grad-hero);
+  background-size: 165% 165%;
+  animation: aurora-drift 22s ease-in-out infinite alternate;
 }
 @keyframes aurora-drift {
   from {
@@ -806,28 +795,21 @@ h2.font-display {
 .field-textarea {
   width: 100%;
   box-sizing: border-box;
-  background: #111111;
-  border: 1px solid #303030;
+  background: #35152F;
+  border: 1px solid #63384E;
   border-radius: 12px;
   color: var(--color-cream);
   padding: 0.7rem 0.9rem;
   font: inherit;
-  min-height: 44px;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
-.field-input:hover,
-.field-select:hover,
-.field-textarea:hover { border-color: #4A453B; }
-.field-input::placeholder,
-.field-textarea::placeholder { color: #77726A; }
 .field-input:focus,
 .field-select:focus,
 .field-textarea:focus {
-  border-color: #C5A46D;
+  border-color: #D58A80;
   outline: none;
 }
 .field-error {
-  color: #E0C994;
+  color: #E7B7A5;
   font-size: 0.8rem;
   margin-top: 0.3rem;
 }
@@ -849,7 +831,7 @@ h2.font-display {
 }
 .table-base td {
   padding: 0.7rem 0.75rem;
-  border-bottom: 1px solid #111111;
+  border-bottom: 1px solid #30212A;
   vertical-align: top;
 }
 
@@ -860,24 +842,24 @@ h2.font-display {
   letter-spacing: 0.06em;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  border: 1px solid #4F493F;
+  border: 1px solid #8A6A72;
   color: var(--color-muted);
   text-transform: uppercase;
 }
 .badge-brand {
-  border-color: rgba(197, 164, 109, 0.6);
-  color: #D6B77D;
+  border-color: rgba(213, 138, 128, 0.6);
+  color: #C58B83;
 }
 
 .progress-track {
   height: 8px;
   border-radius: 999px;
-  background: #303030;
+  background: #63384E;
   overflow: hidden;
 }
 .progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, #C5A46D, #D6B77D);
+  background: linear-gradient(90deg, #D58A80, #C58B83);
   border-radius: 999px;
 }
 
@@ -898,7 +880,7 @@ h2.font-display {
 /* Loading skeleton shimmer */
 .skeleton {
   border-radius: 14px;
-  background: linear-gradient(100deg, #1B1B1B 40%, #111111 50%, #1B1B1B 60%);
+  background: linear-gradient(100deg, #542638 40%, #30212A 50%, #542638 60%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.4s ease-in-out infinite;
 }
@@ -993,9 +975,9 @@ h2.font-display {
 .field-input:focus,
 .field-select:focus,
 .field-textarea:focus {
-  border-color: #C5A46D;
+  border-color: #D58A80;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(197, 164, 109, 0.18), 0 0 18px rgba(197, 164, 109, 0.12);
+  box-shadow: 0 0 0 3px rgba(213, 138, 128, 0.18), 0 0 18px rgba(213, 138, 128, 0.12);
 }
 
 /* Link underline sweep */
@@ -1009,7 +991,7 @@ h2.font-display {
   bottom: -2px;
   height: 1px;
   width: 100%;
-  background: #C5A46D;
+  background: #D58A80;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1041,7 +1023,7 @@ h2.font-display {
 /* Giant kinetic outline typography */
 .kinetic-outline {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(246, 243, 236, 0.14);
+  -webkit-text-stroke: 1px rgba(245, 243, 238, 0.14);
   user-select: none;
 }
 
@@ -1061,7 +1043,7 @@ h2.font-display {
 
 /* ---------- Living Aurora hero background ---------- */
 .hero-shell {
-  background-color: #080808;
+  background-color: #2b1126;
   isolation: isolate;
 }
 .hero-bg {
@@ -1072,35 +1054,13 @@ h2.font-display {
   transform-origin: 50% 50%;
   will-change: transform, opacity;
 }
-.hero-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(90deg, rgba(8, 8, 8, 0.96) 0%, rgba(8, 8, 8, 0.86) 42%, rgba(8, 8, 8, 0.55) 100%),
-    linear-gradient(180deg, rgba(8, 8, 8, 0.25) 0%, rgba(8, 8, 8, 0.9) 100%),
-    url("/images/photos/hero-restaurant-800.webp");
-  background-size: cover;
-  background-position: center right;
-  opacity: 0.9;
-}
-@media (min-width: 1024px) {
-  .hero-bg::before {
-    background-image:
-      linear-gradient(90deg, rgba(8, 8, 8, 0.97) 0%, rgba(8, 8, 8, 0.9) 36%, rgba(8, 8, 8, 0.62) 70%, rgba(8, 8, 8, 0.4) 100%),
-      linear-gradient(180deg, rgba(8, 8, 8, 0.25) 0%, rgba(8, 8, 8, 0.92) 100%),
-      url("/images/photos/hero-restaurant.webp");
-    background-size: cover;
-    background-position: center right;
-  }
-}
 .hero-bg::after {
   content: "";
   position: absolute;
   inset: -10%;
   background:
-    radial-gradient(48% 42% at 78% 18%, rgba(224, 201, 148, 0.12), transparent 68%),
-    radial-gradient(46% 40% at 14% 78%, rgba(197, 164, 109, 0.1), transparent 72%);
+    radial-gradient(48% 42% at 78% 18%, rgba(240, 215, 204, 0.16), transparent 68%),
+    radial-gradient(46% 40% at 14% 78%, rgba(121, 59, 88, 0.34), transparent 72%);
   animation: hero-light-breathe 16s ease-in-out infinite alternate;
   pointer-events: none;
 }
@@ -1152,7 +1112,7 @@ h2.font-display {
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
-  -webkit-text-stroke: 1px rgba(197, 164, 109, 0.3);
+  -webkit-text-stroke: 1px rgba(213, 138, 128, 0.3);
   will-change: transform, opacity;
 }
 @media (min-width: 1024px) {
@@ -1163,12 +1123,10 @@ h2.font-display {
 
 /* ---------- Aurora gradient for closing sections ---------- */
 .aurora-living {
-  background-color: #080808;
-  background-image:
-    radial-gradient(55% 65% at 82% 15%, rgba(197, 164, 109, 0.16), transparent 68%),
-    linear-gradient(135deg, #080808 0%, #171717 55%, #29231A 100%);
+  background-color: #35152F;
+  background-image: var(--grad-hero);
   background-size: 175% 175%;
-  animation: aurora-drift 30s ease-in-out infinite alternate;
+  animation: aurora-drift 28s ease-in-out infinite alternate;
 }
 
 /* ---------- Section bridges ---------- */
@@ -1223,7 +1181,7 @@ h2.font-display {
   bottom: -0.05em;
   height: 0.055em;
   border-radius: 999px;
-  background: linear-gradient(90deg, #D6B77D, #C5A46D);
+  background: linear-gradient(90deg, #C58B83, #D58A80);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--ie-delay, 0s) + 0.22s);
@@ -1273,7 +1231,7 @@ h2.font-display {
   left: -0.4rem;
 }
 .showcase-float {
-  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 22px 30px rgba(20, 7, 16, 0.35));
 }
 @media (max-width: 1023px) {
   .showcase-word {
@@ -1308,7 +1266,7 @@ h2.font-display {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(118deg, rgba(255, 255, 255, 0.08), transparent 34%, transparent 70%, rgba(197, 164, 109, 0.07));
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.08), transparent 34%, transparent 70%, rgba(213, 138, 128, 0.07));
 }
 
 /* ---------- Image pattern variants ---------- */
@@ -1440,7 +1398,7 @@ h2.font-display {
   height: 2px;
   width: 56px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #C5A46D, #D6B77D);
+  background: linear-gradient(90deg, #D58A80, #C58B83);
 }
 .hs-section.is-visible .hs-card {
   opacity: 1;
@@ -1472,18 +1430,18 @@ h2.font-display {
 /* ---------- Card + button micro-interaction polish ---------- */
 .card:hover {
   transform: translateY(-4px);
-  border-color: rgba(197, 164, 109, 0.55);
-  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.42);
+  border-color: rgba(213, 138, 128, 0.55);
+  box-shadow: 0 20px 42px rgba(36, 16, 31, 0.42);
 }
 .card-static:hover {
   transform: none;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 1px 2px rgba(36, 16, 31, 0.28);
 }
 .card:hover .card-visual-scale {
   transform: scale(1.035);
 }
 .card:focus-within {
-  border-color: rgba(197, 164, 109, 0.55);
+  border-color: rgba(213, 138, 128, 0.55);
 }
 .btn-gradient {
   position: relative;
@@ -1566,81 +1524,4 @@ h2.font-display {
   .hs-card:hover .hs-media img {
     transform: none;
   }
-}
-
-
-/* ---------- Obsidian & Champagne Gold refinements ---------- */
-h1, h2, h3, p, li, a, span, dd, dt, figcaption {
-  overflow-wrap: break-word;
-}
-.hero-label-mask .eyebrow { color: #D6B77D; }
-.hero-shell .spotlight::before { opacity: 0.7; }
-.btn-primary:focus-visible,
-.btn-gradient:focus-visible,
-.btn-secondary:focus-visible,
-.btn-dark:focus-visible,
-.btn-ghost:focus-visible {
-  outline: 2px solid #E0C994;
-  outline-offset: 3px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-bg::before { opacity: 1; }
-  .btn-gradient, .hero-aurora, .aurora-living, .hero-bg::after {
-    animation: none !important;
-  }
-}
-
-
-/* ---------- Light editorial pages (Services, LMS, Careers, About story) ---------- */
-.light-page {
-  background: #F6F3EC;
-  color: #080808;
-}
-.light-page .eyebrow { color: #8C6D3F; }
-.light-page .card {
-  background: #1B1B1B;
-  border-color: #303030;
-  color: #F6F3EC;
-  box-shadow: 0 10px 28px rgba(8, 8, 8, 0.12);
-}
-.light-page .card:hover { background: #202020; border-color: rgba(197, 164, 109, 0.55); }
-.light-page .card .eyebrow { color: #D6B77D; }
-.card-light,
-.light-page .card.card-light {
-  background: #FFFFFF;
-  border-color: #DED8CC;
-  color: #080808;
-  box-shadow: 0 8px 24px rgba(8, 8, 8, 0.05);
-}
-.card-light:hover,
-.light-page .card.card-light:hover {
-  background: #FFFDF8;
-  border-color: #C5A46D;
-  box-shadow: 0 16px 34px rgba(8, 8, 8, 0.09);
-}
-.card-light .eyebrow, .light-page .card-light .eyebrow { color: #8C6D3F; }
-.serif-dark { color: #D6B77D; }
-.serif-light { color: #8C6D3F; }
-.light-page .photo-caption { color: #625D53 !important; }
-.page-hero-light .spotlight::before,
-.page-hero-light::before { opacity: 0.35; }
-.light-page .hs-progress { background: #DED8CC !important; }
-.light-page .btn-ghost { color: #080808; border-color: #C5A46D; }
-.light-page .btn-ghost:hover { color: #080808; background: rgba(197, 164, 109, 0.16); }
-
-
-/* ---------- POS cinematic mockup responsive safeguards ---------- */
-.pcs-screen-bill { opacity: 0; z-index: 2; }
-@media (max-width: 479px) {
-  .pcs-terminal-screen { aspect-ratio: 4 / 4.25 !important; }
-}
-
-.light-section .eyebrow { color: #8C6D3F; }
-.light-section .photo-caption { color: #625D53 !important; }
-
-/* Light cards keep dark-gold eyebrows for contrast */
-.card-light .eyebrow,
-.light-page .card-light .eyebrow,
-.light-page .card.card-light .eyebrow {
-  color: #8C6D3F;
 }

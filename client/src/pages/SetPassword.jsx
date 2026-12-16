@@ -42,14 +42,14 @@ export default function SetPassword() {
       <div className="mx-auto max-w-md">
         <p className="eyebrow text-center">Penny Perks</p>
         <h1 className="font-display text-4xl font-black text-center mt-3">Set your password</h1>
-        <p className="text-center mt-3 text-sm" style={{ color: "#A6A29A" }}>
+        <p className="text-center mt-3 text-sm" style={{ color: "#C4A094" }}>
           For client invitations and password resets.
         </p>
 
         {done ? (
           <div className="card mt-8 p-8 text-center" role="status">
             <p className="font-display text-2xl font-bold">Password set ✓</p>
-            <p className="mt-3 text-sm" style={{ color: "#A6A29A" }}>You can now sign in with your new password.</p>
+            <p className="mt-3 text-sm" style={{ color: "#C4A094" }}>You can now sign in with your new password.</p>
             <button
               className="btn-primary mt-6"
               onClick={() => navigate(type === "admin" ? "/admin/login" : "/client/login")}
@@ -78,9 +78,9 @@ export default function SetPassword() {
               {busy && <span className="btn-spinner" aria-hidden="true" />}
               {busy ? "Setting password…" : "Set password"}
             </button>
-            <p className="text-center text-sm" style={{ color: "#A6A29A" }}>
+            <p className="text-center text-sm" style={{ color: "#C4A094" }}>
               Link expired?{" "}
-              <Link to={`/forgot-password?type=${type}`} className="font-semibold hover:text-[#D6B77D]">Request a new reset link</Link>
+              <Link to={`/forgot-password?type=${type}`} className="font-semibold hover:text-[#C58B83]">Request a new reset link</Link>
             </p>
           </form>
         )}

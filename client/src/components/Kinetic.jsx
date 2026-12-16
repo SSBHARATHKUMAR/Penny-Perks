@@ -178,7 +178,7 @@ export function ItalicEmphasis({
   const ref = useRef(null);
   const inView = useInView(ref, { once, amount: 0.4 });
   const visible = reduced || inView;
-  const toneColor = tone === "dark" ? "#C5A46D" : tone === "light" ? "#8C6D3F" : undefined;
+  const toneColor = tone === "dark" ? "#D58A80" : tone === "light" ? "#A85D55" : undefined;
   return (
     <em
       ref={ref}
@@ -238,7 +238,7 @@ export function OutlinedWord({
     return () => ctx.revert();
   }, [reduced, drift, driftDistance]);
 
-  const stroke = tone === "dark" ? "rgba(197, 164, 109, 0.36)" : "rgba(197, 164, 109, 0.22)";
+  const stroke = tone === "dark" ? "rgba(213, 138, 128, 0.36)" : "rgba(121, 59, 88, 0.22)";
 
   return (
     <span
@@ -323,7 +323,7 @@ export function ScrollWord({
       aria-hidden="true"
       className={`scroll-word ${className}`}
       style={{
-        WebkitTextStroke: `1px ${tone === "dark" ? "rgba(197, 164, 109, 0.30)" : "rgba(197, 164, 109, 0.20)"}`,
+        WebkitTextStroke: `1px ${tone === "dark" ? "rgba(213, 138, 128, 0.30)" : "rgba(121, 59, 88, 0.20)"}`,
         ...style,
       }}
     >

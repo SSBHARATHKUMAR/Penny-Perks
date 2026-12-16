@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { PageHero, Reveal, Seo } from "../components/ui";
@@ -9,21 +8,21 @@ function CaseStudy({ badge, title, number, challenge, solution, result, delay = 
       <article className="card card-static p-7 md:p-10 h-full">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="badge badge-brand">{badge}</span>
-          <span className="case-number font-mono text-2xl font-bold" style={{ color: "#C5A46D" }}>{number}</span>
+          <span className="case-number font-mono text-2xl font-bold" style={{ color: "#D58A80" }}>{number}</span>
         </div>
         <h2 className="font-display text-3xl font-black mt-4">{title}</h2>
         <dl className="mt-6 space-y-4">
           <div>
             <dt className="eyebrow" style={{ fontSize: "0.65rem" }}>Challenge</dt>
-            <dd className="mt-1 leading-relaxed" style={{ color: "#A6A29A" }}>{challenge}</dd>
+            <dd className="mt-1 leading-relaxed" style={{ color: "#C4A094" }}>{challenge}</dd>
           </div>
           <div>
             <dt className="eyebrow" style={{ fontSize: "0.65rem" }}>Solution</dt>
-            <dd className="mt-1 leading-relaxed" style={{ color: "#A6A29A" }}>{solution}</dd>
+            <dd className="mt-1 leading-relaxed" style={{ color: "#C4A094" }}>{solution}</dd>
           </div>
           <div>
             <dt className="eyebrow" style={{ fontSize: "0.65rem" }}>Result</dt>
-            <dd className="mt-1 leading-relaxed" style={{ color: "#F6F3EC" }}>{result}</dd>
+            <dd className="mt-1 leading-relaxed" style={{ color: "#EAD9CE" }}>{result}</dd>
           </div>
         </dl>
       </article>
@@ -40,30 +39,6 @@ const GALLERY = [
 
 /** Full-width case-study opening with a drag gallery of feature panels. */
 function CaseOpening() {
-  const trackRef = useRef(null);
-  const drag = useRef({ down: false, startX: 0, startScroll: 0 });
-  const onPointerDown = (e) => {
-    const el = trackRef.current;
-    if (!el || e.pointerType === "touch") return;
-    e.preventDefault();
-    drag.current = { down: true, startX: e.clientX, startScroll: el.scrollLeft };
-    try { el.setPointerCapture?.(e.pointerId); } catch { /* noop */ }
-  };
-  const onPointerMove = (e) => {
-    const el = trackRef.current;
-    if (!el || !drag.current.down) return;
-    el.scrollLeft = drag.current.startScroll - (e.clientX - drag.current.startX);
-  };
-  const endDrag = (e) => {
-    drag.current.down = false;
-    try { trackRef.current?.releasePointerCapture?.(e.pointerId); } catch { /* noop */ }
-  };
-  const onTrackKeyDown = (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    const dir = e.key === "ArrowRight" ? 1 : -1;
-    trackRef.current?.scrollBy({ left: dir * 300, behavior: "smooth" });
-  };
   return (
     <section className="px-5 pb-16">
       <div className="mx-auto max-w-7xl">
@@ -71,26 +46,21 @@ function CaseOpening() {
           <div
             className="relative overflow-hidden rounded-[28px] p-8 md:p-14"
             style={{
-              background: "radial-gradient(60rem 26rem at 85% -10%, rgba(197, 164, 109,0.28), transparent 60%), linear-gradient(135deg,#1B1B1B,#080808 55%)",
-              border: "1px solid #303030",
+              background: "radial-gradient(60rem 26rem at 85% -10%, rgba(213, 138, 128,0.28), transparent 60%), linear-gradient(135deg,#542638,#35152F 55%)",
+              border: "1px solid #63384E",
             }}
           >
             <p className="eyebrow">psgvg.in · For PSG &amp; Sons&apos; Charities</p>
             <h2 className="font-display font-black tracking-tight leading-[0.98] mt-4" style={{ fontSize: "clamp(2.4rem, 6vw, 4.6rem)" }}>
-              Screening a child<br />in <span style={{ color: "#C5A46D" }}>five minutes.</span>
+              Screening a child<br />in <span style={{ color: "#D58A80" }}>five minutes.</span>
             </h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#A6A29A" }}>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
               A dyslexia screening platform for schools in Coimbatore — in English or Tamil,
               with separate user roles, subscription payments and emailed PDF reports.
             </p>
             <div
-              ref={trackRef}
-              onPointerDown={onPointerDown}
-              onPointerMove={onPointerMove}
-              onPointerUp={endDrag}
-              onPointerCancel={endDrag}
-              onKeyDown={onTrackKeyDown}
               className="mt-10 flex gap-5 overflow-x-auto pb-3 work-track"
+             
               role="region"
               aria-label="psgvg.in feature gallery — drag to explore"
               tabIndex={0}
@@ -103,13 +73,13 @@ function CaseOpening() {
                  
                 >
                   <p className="eyebrow" style={{ fontSize: "0.65rem" }}>{g.kicker}</p>
-                  <p className="font-display text-3xl font-black mt-3" style={{ color: i === 0 ? "#C5A46D" : "#F6F3EC" }}>{g.title}</p>
-                  <p className="mt-3 text-sm leading-relaxed" style={{ color: "#A6A29A" }}>{g.text}</p>
-                  <p className="font-mono text-xs mt-5" style={{ color: "#77726A" }}>0{i + 1} / 0{GALLERY.length}</p>
+                  <p className="font-display text-3xl font-black mt-3" style={{ color: i === 0 ? "#D58A80" : "#F7F0E8" }}>{g.title}</p>
+                  <p className="mt-3 text-sm leading-relaxed" style={{ color: "#C4A094" }}>{g.text}</p>
+                  <p className="font-mono text-xs mt-5" style={{ color: "#887A76" }}>0{i + 1} / 0{GALLERY.length}</p>
                 </article>
               ))}
             </div>
-            <p className="mt-2 text-xs font-mono tracking-widest" style={{ color: "#A6A29A" }}>DRAG TO EXPLORE →</p>
+            <p className="mt-2 text-xs font-mono tracking-widest" style={{ color: "#C4A094" }}>DRAG TO EXPLORE →</p>
           </div>
         </Reveal>
       </div>
@@ -155,7 +125,7 @@ export default function Customers() {
             <div className="card p-8 md:p-10">
               <span className="badge badge-brand">Live in 5 outlets · Tamil Nadu</span>
               <h2 className="font-display text-3xl font-black mt-4">Penny Perks POS customers</h2>
-              <p className="mt-4 max-w-3xl leading-relaxed" style={{ color: "#A6A29A" }}>
+              <p className="mt-4 max-w-3xl leading-relaxed" style={{ color: "#C4A094" }}>
                 Five restaurant outlets run their billing on Penny Perks POS today — offline-first billing,
                 waiter phone ordering, automatic kitchen tickets and GST-ready reports.
               </p>
@@ -164,16 +134,16 @@ export default function Customers() {
                   <div
                     key={n}
                     className="flex h-24 items-center justify-center rounded-2xl text-center text-sm px-4"
-                    style={{ border: "1px dashed #4F493F", color: "#A6A29A" }}
+                    style={{ border: "1px dashed #8A6A72", color: "#C4A094" }}
                   >
                     Outlet logo shown here with permission
                   </div>
                 ))}
               </div>
-              <p className="mt-4 text-xs" style={{ color: "#A6A29A" }}>
+              <p className="mt-4 text-xs" style={{ color: "#C4A094" }}>
                 Logos and owner quotes are published only with written permission.
               </p>
-              <Link to="/products/pos" className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#D6B77D" }}>
+              <Link to="/products/pos" className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#C58B83" }}>
                 Explore Penny Perks POS <ArrowRight size={16} aria-hidden />
               </Link>
             </div>

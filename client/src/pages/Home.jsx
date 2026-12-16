@@ -29,7 +29,7 @@ function IntroOverlay({ onFinish }) {
   return createPortal(
     <motion.div
       className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-5 overflow-hidden"
-      style={{ background: "#080808" }}
+      style={{ background: "#35152F" }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       onClick={onFinish}
@@ -42,7 +42,7 @@ function IntroOverlay({ onFinish }) {
         className="absolute rounded-full"
         style={{
           width: "85vmin", height: "85vmin",
-          background: "radial-gradient(circle, rgba(197, 164, 109,0.32) 0%, rgba(197, 164, 109,0.07) 45%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(213, 138, 128,0.32) 0%, rgba(213, 138, 128,0.07) 45%, transparent 70%)",
         }}
         initial={{ scale: 0.7, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -65,10 +65,10 @@ function IntroOverlay({ onFinish }) {
           className="font-display font-black"
           style={{ fontSize: "clamp(2.2rem, 8vw, 5rem)", letterSpacing: "-0.03em" }}
           initial={{ opacity: 0, y: 16, scale: 0.97, filter: "blur(4px)" }}
-          animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)", textShadow: ["0 0 0 rgba(197, 164, 109,0)", "0 0 22px rgba(197, 164, 109,0.28)"] }}
+          animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)", textShadow: ["0 0 0 rgba(213, 138, 128,0)", "0 0 22px rgba(213, 138, 128,0.28)"] }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
-          Penny<span style={{ color: "#C5A46D" }}> Perks</span>
+          Penny<span style={{ color: "#D58A80" }}> Perks</span>
         </motion.p>
       </div>
       <button
@@ -89,7 +89,7 @@ function ServiceRow({ s, index }) {
   return (
     <div
       className="card card-accent overflow-hidden"
-      style={{ background: "#FFFFFF", borderColor: "#E4DED2" }}
+      style={{ background: "#FFFFFF", borderColor: "#E7D5C6" }}
       onMouseEnter={() => setOpen(true)}
     >
       <button
@@ -100,14 +100,14 @@ function ServiceRow({ s, index }) {
       >
         <span
           className="font-mono text-xl transition-all duration-500"
-          style={{ color: open ? "#8C6D3F" : "#77726A", transform: open ? "translateX(6px)" : "none" }}
+          style={{ color: open ? "#A85D55" : "#887A76", transform: open ? "translateX(6px)" : "none" }}
         >
           {s.no}
         </span>
-        <span className="font-display text-2xl md:text-3xl font-black flex-1" style={{ color: "#080808" }}>{s.title}</span>
+        <span className="font-display text-2xl md:text-3xl font-black flex-1" style={{ color: "#35152F" }}>{s.title}</span>
         <ChevronDown
           size={20} aria-hidden
-          style={{ color: "#C5A46D", transition: "transform 0.4s cubic-bezier(0.22,1,0.36,1)", transform: open ? "rotate(180deg)" : "none" }}
+          style={{ color: "#D58A80", transition: "transform 0.4s cubic-bezier(0.22,1,0.36,1)", transform: open ? "rotate(180deg)" : "none" }}
         />
       </button>
       <div
@@ -118,7 +118,7 @@ function ServiceRow({ s, index }) {
         }}
       >
         <div className="overflow-hidden">
-          <p className="px-6 md:px-7 pb-7 max-w-3xl leading-relaxed" style={{ color: "#625D53", paddingLeft: "calc(1.5rem + 44px)" }}>
+          <p className="px-6 md:px-7 pb-7 max-w-3xl leading-relaxed" style={{ color: "#6E4A54", paddingLeft: "calc(1.5rem + 44px)" }}>
             {s.text}
           </p>
         </div>
@@ -216,7 +216,7 @@ export default function Home() {
       const svcWords = gsap.utils.toArray(".svc-word");
       if (svcWords.length) {
         gsap.to(svcWords, {
-          color: "#080808", stagger: 0.06, ease: "none",
+          color: "#35152F", stagger: 0.06, ease: "none",
           scrollTrigger: { trigger: ".svc-heading", start: "top 80%", end: "center 45%", scrub: 0.5 },
         });
       }
@@ -266,8 +266,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Penny Perks — Technology that moves business forward."
-        description="From smarter restaurant operations to purpose-built digital experiences, we create software that helps businesses work better."
+        title="Penny Perks — Software for restaurants and campuses"
+        description="Offline-first billing for Indian restaurants, a modern library system for campuses, and custom software built by a team in Tamil Nadu."
       />
       <AnimatePresence>{!introDone && <IntroOverlay onFinish={finishIntro} />}</AnimatePresence>
 
@@ -279,19 +279,19 @@ export default function Home() {
         <div className="relative z-[2] mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2">
           <div ref={headRef} style={{ willChange: "transform" }}>
             <span className="hero-label-mask">
-              <span className="eyebrow hero-fade" style={{ display: "block" }}>Digital experiences · Software · Innovation</span>
+              <span className="eyebrow hero-fade" style={{ display: "block" }}>Made in Tamil Nadu</span>
             </span>
             <h1
-              aria-label="Technology that moves business forward."
+              aria-label="Technology that keeps your business moving."
               className="font-display leading-[0.98] mt-5"
               style={{ fontSize: "clamp(2.9rem, 6.5vw, 6.4rem)" }}
             >
-              <span className="hero-line" aria-hidden="true"><span className="hero-line-inner">Technology</span></span>
-              <span className="hero-line" aria-hidden="true"><span className="hero-line-inner">that <em className="hero-italic">moves</em></span></span>
-              <span className="hero-line" aria-hidden="true"><span className="hero-line-inner">business forward.</span></span>
+              <span className="hero-line" aria-hidden="true"><span className="hero-line-inner">Technology that</span></span>
+              <span className="hero-line" aria-hidden="true"><span className="hero-line-inner">keeps your business</span></span>
+              <span className="hero-line" aria-hidden="true"><span className="hero-line-inner"><em className="hero-italic">moving.</em></span></span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed hero-sub" style={{ color: "#F6F3EC" }}>
-              {"Thoughtful digital products and software experiences built around the way businesses work.".split(" ").map((w, i, arr) => (
+            <p className="mt-6 max-w-xl text-lg leading-relaxed hero-sub" style={{ color: "#EAD9CE" }}>
+              {"Offline-first billing for restaurants, a library system for campuses, and software built around how you actually work.".split(" ").map((w, i, arr) => (
                 <span key={i} className="hero-sub-mask">
                   <span className="hero-sub-word">{w}{i < arr.length - 1 ? "\u00A0" : ""}</span>
                 </span>
@@ -309,14 +309,13 @@ export default function Home() {
             </div>
           </div>
           <div className="relative">
-            <span className="hero-deco" aria-hidden="true">FLOW</span>
             <div ref={mockRef} className="hero-mock relative z-[1]" style={{ perspective: 1200 }}>
               <div className="hero-visual-recede relative">
                 <div
                   ref={glowRef}
                   className="hero-glow pointer-events-none absolute -inset-8 rounded-[40px]"
                   aria-hidden="true"
-                  style={{ background: "radial-gradient(55% 55% at 50% 42%, rgba(197, 164, 109,0.20), rgba(214, 183, 125,0.10) 55%, transparent 78%)" }}
+                  style={{ background: "radial-gradient(55% 55% at 50% 42%, rgba(213, 138, 128,0.20), rgba(197, 139, 131,0.10) 55%, transparent 78%)" }}
                 />
                 <div ref={mockScrollRef} className="relative" style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
                   <div ref={mouseRef} style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
@@ -331,37 +330,36 @@ export default function Home() {
       </section>
 
       <SectionBridge
-        from="linear-gradient(135deg,#080808 0%,#171717 55%,#29231A 100%)"
-        to="#F6F3EC"
+        from="linear-gradient(115deg,#35152F 0%,#542638 38%,#793B58 68%,#D58A80 100%)"
+        to="#F7F0E8"
         variant="curve"
       />
 
-            {/* INTRO — pearl editorial section with verified information + stats */}
-      <section className="light-section relative overflow-hidden px-5 py-20 md:py-28" style={{ background: "#F6F3EC" }}>
-        <ScrollWord tone="dark" className="absolute -right-8 top-6 text-[clamp(7rem,17vw,14rem)]">CRAFT</ScrollWord>
+            {/* INTRO — who we are */}
+      <section className="relative overflow-hidden px-5 py-20 md:py-28" style={{ background: "#F7F0E8" }}>
         <div className="relative mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
             <Reveal>
               <p className="eyebrow">Who we are</p>
-              <h2 aria-label="Built for the way people actually work." className="font-display tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 5vw, 3.8rem)", lineHeight: 1.02, color: "#080808" }}>
+              <h2 aria-label="Small details make a big difference." className="font-display tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 5vw, 3.8rem)", lineHeight: 1.02, color: "#35152F" }}>
                 <MaskedLines
                   lines={[
-                    "Built for the way",
-                    <span key="l2">people <ItalicEmphasis tone="light" delay={0.22}>actually</ItalicEmphasis> work.</span>,
+                    "Small details make",
+                    <span key="l2">a <ItalicEmphasis tone="light" delay={0.22}>big</ItalicEmphasis> difference.</span>,
                   ]}
                 />
               </h2>
             </Reveal>
             <Reveal delay={0.12}>
-              <p className="text-lg leading-relaxed lg:pt-10" style={{ color: "#625D53" }}>
-                We believe good software should simplify everyday tasks, connect people and make complex workflows easier to manage.
+              <p className="text-lg leading-relaxed lg:pt-10" style={{ color: "#6E4A54" }}>
+                Penny Perks builds software for the everyday work of restaurants and campuses. We focus on tools that are clear, reliable, and easy for your team to pick up.
               </p>
-              <p className="mt-6 font-mono text-xs leading-relaxed" style={{ color: "#77726A" }}>
+              <p className="mt-6 font-mono text-xs leading-relaxed" style={{ color: "#887A76" }}>
                 REGISTERED WITH STARTUPTN · UDYAM-REGISTERED MSME · SUPPORTED BY STARTUP PROGRAMS FROM MONGODB, AUTH0, NOTION AND ZOHO
               </p>
             </Reveal>
           </div>
-          <div className="mt-16 grid gap-8 border-t pt-12 sm:grid-cols-2 lg:grid-cols-4" style={{ borderColor: "#DED8CC" }}>
+          <div className="mt-16 grid gap-8 border-t pt-12 sm:grid-cols-2 lg:grid-cols-4" style={{ borderColor: "#E3CDBD" }}>
             <Reveal><StatCounter tone="light" value={5} label="restaurant outlets running Penny Perks POS" /></Reveal>
             <Reveal delay={0.08}>
               <StatCounter tone="light" value={1} label="day typical setup time" footnote="Typical setup time — confirm scheduling for your outlet." />
@@ -375,15 +373,15 @@ export default function Home() {
       {/* STARTUP SUPPORT — official program logos */}
       <SupportMarquee />
 
-      <SectionBridge from="#F6F3EC" to="#080808" variant="fade" />
+      <SectionBridge from="#F7F0E8" to="#35152F" variant="fade" />
 
       {/* MARQUEE — technology strip (pause on hover) */}
-      <section className="marquee-hover overflow-hidden py-5" style={{ borderBottom: "1px solid #303030" }} aria-label="Technology highlights">
-        <div className="marquee marquee-slow font-mono text-sm tracking-widest" style={{ color: "#D6B77D", opacity: 0.85 }}>
+      <section className="marquee-hover overflow-hidden py-5" style={{ borderBottom: "1px solid #63384E" }} aria-label="Technology highlights">
+        <div className="marquee marquee-slow font-mono text-sm tracking-widest" style={{ color: "#C58B83", opacity: 0.85 }}>
           {[0, 1].map((dup) => (
             <span key={dup} className="flex gap-10 shrink-0" aria-hidden={dup === 1}>
               {["OFFLINE-FIRST BILLING", "KOT AUTO-PRINT", "WAITER PHONE ORDERS", "SWIGGY + ZOMATO IN ONE SCREEN", "GST-READY REPORTS", "ENGLISH + TAMIL"].map((t) => (
-                <span key={t} className="shrink-0">{t} <span style={{ color: "#F6F3EC" }}>•</span></span>
+                <span key={t} className="shrink-0">{t} <span style={{ color: "#F7F0E8" }}>•</span></span>
               ))}
             </span>
           ))}
@@ -398,24 +396,24 @@ export default function Home() {
             <Reveal delay={0.18}>
               <p className="eyebrow">01 — Restaurant management</p>
               <h2
-                aria-label="Every order. Every table. Under control."
+                aria-label="Orders in. Bills out. Everything in sync."
                 className="font-display font-black tracking-tight mt-4"
                 style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}
               >
                 <MaskedLines
                   lines={[
-                    "Every order.",
-                    "Every table.",
-                    <ItalicEmphasis key="control" tone="dark" delay={0.34}>Under control.</ItalicEmphasis>,
+                    "Orders in.",
+                    "Bills out.",
+                    <ItalicEmphasis key="sync" tone="dark" delay={0.34}>Everything in sync.</ItalicEmphasis>,
                   ]}
                 />
               </h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed" style={{ color: "#A6A29A" }}>
-                A restaurant billing system designed to simplify daily operations, from offline-first billing and waiter ordering to kitchen ticket printing and GST-ready reporting.
+              <p className="mt-5 max-w-xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
+                From the counter to the kitchen, Penny Perks POS keeps billing, orders, and reports in one place ? even when the internet drops.
               </p>
               <motion.ul
                 className="mt-7 space-y-2.5 text-[0.95rem]"
-                style={{ color: "#EDE4D2" }}
+                style={{ color: "#F0D7CC" }}
                 initial={reduced ? false : "hidden"}
                 whileInView="show"
                 viewport={{ once: true, amount: 0.4 }}
@@ -427,14 +425,14 @@ export default function Home() {
                     className="flex items-center gap-2.5"
                     variants={{ hidden: { opacity: 0, x: -14 }, show: { opacity: 1, x: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } } }}
                   >
-                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full" style={{ background: "rgba(197, 164, 109,0.14)", color: "#C5A46D" }} aria-hidden="true">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full" style={{ background: "rgba(213, 138, 128,0.14)", color: "#D58A80" }} aria-hidden="true">
                       <Check size={11} strokeWidth={3} />
                     </span>
                     {f.title}
                   </motion.li>
                 ))}
               </motion.ul>
-              <p className="mt-7 font-mono text-sm" style={{ color: "#D6B77D" }}>
+              <p className="mt-7 font-mono text-sm" style={{ color: "#C58B83" }}>
                 ₹12,000 per outlet per year · ₹5,000 one-time setup
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -445,12 +443,11 @@ export default function Home() {
               </div>
             </Reveal>
             <ShowcaseStage
-              word="CONTROL"
               tone="dark"
               floatClassName="bottom-6 -left-4 hidden w-[190px] lg:block"
               secondary={<PosMiniPanel />}
             >
-              <Link to="/products/pos" className="pos-showcase-media group relative block overflow-hidden rounded-[22px] transition-transform duration-500 hover:scale-[1.012]" style={{ border: "1px solid #303030" }} aria-label="Explore Penny Perks POS">
+              <Link to="/products/pos" className="pos-showcase-media group relative block overflow-hidden rounded-[22px] transition-transform duration-500 hover:scale-[1.012]" style={{ border: "1px solid #63384E" }} aria-label="Explore Penny Perks POS">
                 <img
                   src="/images/pos-billing.jpg"
                   alt="Penny Perks POS billing screen on a restaurant counter monitor — menu items, a Table 04 bill with GST and a KOT button — beside a tablet quick-order screen. Illustrative preview."
@@ -458,7 +455,7 @@ export default function Home() {
                   loading="lazy"
                   decoding="async"
                 />
-                <span className="showcase-badge absolute bottom-4 left-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest" style={{ background: "rgba(8, 8, 8,0.78)", color: "#C5A46D", border: "1px solid rgba(197, 164, 109,0.5)", backdropFilter: "blur(6px)" }}>
+                <span className="showcase-badge absolute bottom-4 left-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest" style={{ background: "rgba(53, 21, 47,0.78)", color: "#D58A80", border: "1px solid rgba(213, 138, 128,0.5)", backdropFilter: "blur(6px)" }}>
                   ILLUSTRATIVE PREVIEW
                 </span>
               </Link>
@@ -468,25 +465,25 @@ export default function Home() {
           {/* LMS — concept visual leads, panels stagger, outlined LEARN behind */}
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <Reveal delay={0.18}>
-              <p className="eyebrow" style={{ color: "#D6B77D" }}>02 — Coming 2027</p>
+              <p className="eyebrow" style={{ color: "#C58B83" }}>02 — Coming 2027</p>
               <h2
-                aria-label="Bring your library into a smarter era."
+                aria-label="A calmer system for a busy library."
                 className="font-display font-black tracking-tight mt-4"
                 style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}
               >
                 <MaskedLines
                   lines={[
-                    "Bring your library",
-                    <span key="lms-l2">into a <span className="highlight-sweep" style={{ color: "#D6B77D" }}>smarter era.</span></span>,
+                    "A calmer system",
+                    <span key="lms-l2">for a <span className="highlight-sweep" style={{ color: "#C58B83" }}>busy library.</span></span>,
                   ]}
                 />
               </h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed" style={{ color: "#A6A29A" }}>
-                A modern library management experience designed to help educational institutions organize resources and simplify library operations.
+              <p className="mt-5 max-w-xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
+                Penny Perks LMS helps schools and colleges keep track of books, issues, returns, and records without the usual paperwork tangle.
               </p>
               <motion.ul
                 className="mt-7 space-y-2.5 text-[0.95rem]"
-                style={{ color: "#EDE4D2" }}
+                style={{ color: "#F0D7CC" }}
                 initial={reduced ? false : "hidden"}
                 whileInView="show"
                 viewport={{ once: true, amount: 0.4 }}
@@ -498,7 +495,7 @@ export default function Home() {
                     className="flex items-center gap-2.5"
                     variants={{ hidden: { opacity: 0, x: -14 }, show: { opacity: 1, x: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } } }}
                   >
-                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full" style={{ background: "rgba(214, 183, 125,0.14)", color: "#D6B77D" }} aria-hidden="true">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full" style={{ background: "rgba(197, 139, 131,0.14)", color: "#C58B83" }} aria-hidden="true">
                       <Check size={11} strokeWidth={3} />
                     </span>
                     {f}
@@ -511,7 +508,7 @@ export default function Home() {
                 </Link>
               </div>
             </Reveal>
-            <ShowcaseStage word="LEARN" tone="dark" reverse className="lg:order-first">
+            <ShowcaseStage tone="dark" reverse className="lg:order-first">
               <Link to="/products/lms" className="block transition-transform duration-500 hover:scale-[1.012]" aria-label="Join the Penny Perks LMS early access list">
                 <LmsConceptVisual />
               </Link>
@@ -522,11 +519,11 @@ export default function Home() {
           <Reveal>
             <div className="card card-static p-6 md:p-8">
               <p className="eyebrow">What&apos;s next at Penny Perks</p>
-              <p className="mt-2" style={{ color: "#A6A29A" }}>We&apos;re building more. Be the first to know.</p>
+              <p className="mt-2" style={{ color: "#C4A094" }}>We&apos;re building more. Be the first to know.</p>
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
                 {FUTURE_PRODUCTS.map((name) => (
-                  <div key={name} className="rounded-2xl p-5 text-center transition-transform duration-300 hover:-translate-y-1" style={{ border: "1px solid #303030", background: "#080808" }}>
-                    <Lock className="mx-auto" size={18} style={{ color: "#C5A46D" }} aria-hidden />
+                  <div key={name} className="rounded-2xl p-5 text-center transition-transform duration-300 hover:-translate-y-1" style={{ border: "1px solid #63384E", background: "#35152F" }}>
+                    <Lock className="mx-auto" size={18} style={{ color: "#D58A80" }} aria-hidden />
                     <p className="mt-3 font-display font-bold">{name}</p>
                     <p className="badge mt-2">Coming soon</p>
                   </div>
@@ -561,24 +558,24 @@ export default function Home() {
         </div>
       </section>
 
-      <SectionBridge from="#080808" to="#F6F3EC" variant="curve" />
+      <SectionBridge from="#35152F" to="#F7F0E8" variant="curve" />
 
       {/* SERVICES — pearl light section, expanding white rows */}
-      <section className="light-section relative overflow-hidden px-5 py-20 md:py-28" style={{ background: "#F6F3EC" }}>
-        <ScrollWord tone="dark" className="absolute -left-6 bottom-4 text-[clamp(7rem,17vw,14rem)]">BUILD</ScrollWord>
+      <section className="relative overflow-hidden px-5 py-20 md:py-28" style={{ background: "#F7F0E8" }}>
+        <ScrollWord className="absolute -left-6 bottom-4 text-[clamp(7rem,17vw,14rem)]">BUILD</ScrollWord>
         <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
           <div className="self-start lg:sticky lg:top-28">
             <p className="eyebrow">03 — Services</p>
             <h2 aria-label="From the first idea to the finished product." className="svc-heading font-display tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}>
               {["From", "the", "first", "idea"].map((w) => (
-                <span key={w} className="svc-word" aria-hidden="true" style={{ color: "#A6A29A" }}>{w} </span>
+                <span key={w} className="svc-word" aria-hidden="true" style={{ color: "#B39A8F" }}>{w} </span>
               ))}
               <br aria-hidden="true" />
               {["to", "the", "finished", "product."].map((w) => (
-                <span key={w} className="svc-word" aria-hidden="true" style={{ color: "#A6A29A" }}>{w} </span>
+                <span key={w} className="svc-word" aria-hidden="true" style={{ color: "#B39A8F" }}>{w} </span>
               ))}
             </h2>
-            <p className="mt-5 max-w-md text-lg leading-relaxed" style={{ color: "#625D53" }}>
+            <p className="mt-5 max-w-md text-lg leading-relaxed" style={{ color: "#6E4A54" }}>
               Alongside our products, we design and build custom software for institutions and businesses — web platforms, court display systems and business software shaped around how you already work.
             </p>
             <Link to="/services" className="btn-secondary mt-7">
@@ -593,12 +590,12 @@ export default function Home() {
             ].map((s, i) => (
               <Reveal key={s.no} delay={i * 0.1}><ServiceRow s={s} index={i} /></Reveal>
             ))}
-            <p className="pt-3 text-sm md:hidden" style={{ color: "#625D53" }}>Hover or tap a service to expand it.</p>
+            <p className="pt-3 text-sm md:hidden" style={{ color: "#6E4A54" }}>Hover or tap a service to expand it.</p>
           </div>
         </div>
       </section>
 
-      <SectionBridge from="#F6F3EC" to="#080808" variant="curve" />
+      <SectionBridge from="#F7F0E8" to="#35152F" variant="curve" />
 
       {/* HORIZONTAL STORY — one workflow across counter, phone and kitchen */}
       <HorizontalStory
@@ -646,28 +643,26 @@ export default function Home() {
             media: (
               <div
                 className="relative flex h-[200px] items-end justify-center overflow-hidden"
-                style={{ background: "radial-gradient(120% 100% at 50% 0%, #A8864E 0%, #1B1B1B 44%, #080808 100%)" }}
+                style={{ background: "radial-gradient(120% 100% at 50% 0%, #793B58 0%, #542638 44%, #35152F 100%)" }}
                 aria-hidden="true"
               >
-                <div className="absolute inset-x-4 top-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                  <span className="font-mono text-[0.55rem] font-bold tracking-[0.18em]" style={{ color: "#E0C994" }}>
-                    KITCHEN DISPLAY · LIVE
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[0.55rem] tracking-[0.12em]" style={{ color: "#A6A29A" }}>
-                    <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: "#C5A46D" }} /> KOT #1042
-                  </span>
-                </div>
-                <div className="w-[76%] max-w-[236px] translate-y-4 rounded-t-xl border p-1.5" style={{ background: "#111111", borderColor: "#4A4033", boxShadow: "0 18px 30px rgba(0,0,0,0.5)" }}>
-                  <div className="rounded-t-lg px-3 pb-5 pt-3" style={{ background: "#1B1B1B" }}>
-                    <p className="k-line flex items-center gap-1.5 text-[0.6rem] font-bold tracking-widest" style={{ color: "#D6B77D" }}>
+                <span className="absolute left-4 top-4 font-mono text-[0.55rem] font-bold tracking-[0.18em]" style={{ color: "#E7B7A5" }}>
+                  KITCHEN DISPLAY · LIVE
+                </span>
+                <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 font-mono text-[0.55rem] tracking-[0.12em]" style={{ color: "#C4A094" }}>
+                  <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: "#D58A80" }} /> KOT #1042
+                </span>
+                <div className="w-[76%] max-w-[236px] translate-y-4 rounded-t-xl border p-1.5" style={{ background: "#30212A", borderColor: "#7A5568", boxShadow: "0 18px 30px rgba(0,0,0,0.5)" }}>
+                  <div className="rounded-t-lg px-3 pb-5 pt-3" style={{ background: "#3A2430" }}>
+                    <p className="k-line flex items-center gap-1.5 text-[0.6rem] font-bold tracking-widest" style={{ color: "#C58B83" }}>
                       <Printer size={11} /> KITCHEN · TABLE 4
                     </p>
-                    <div className="mt-2 space-y-1.5 font-mono text-[0.66rem]" style={{ color: "#F6F3EC" }}>
-                      <p className="k-line k-line-2 flex justify-between"><span>1× Masala Dosa</span><span style={{ color: "#A6A29A" }}>—</span></p>
-                      <p className="k-line k-line-3 flex justify-between"><span>1× Filter Coffee</span><span style={{ color: "#A6A29A" }}>—</span></p>
-                      <p className="k-line k-line-3 flex justify-between"><span>1× Pongal</span><span style={{ color: "#A6A29A" }}>—</span></p>
+                    <div className="mt-2 space-y-1.5 font-mono text-[0.66rem]" style={{ color: "#F7F0E8" }}>
+                      <p className="k-line k-line-2 flex justify-between"><span>1× Masala Dosa</span><span style={{ color: "#C4A094" }}>—</span></p>
+                      <p className="k-line k-line-3 flex justify-between"><span>1× Filter Coffee</span><span style={{ color: "#C4A094" }}>—</span></p>
+                      <p className="k-line k-line-3 flex justify-between"><span>1× Pongal</span><span style={{ color: "#C4A094" }}>—</span></p>
                     </div>
-                    <span className="k-ready mt-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.62rem] font-bold" style={{ background: "#C5A46D", color: "#080808" }}>
+                    <span className="k-ready mt-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.62rem] font-bold" style={{ background: "#D58A80", color: "#35152F" }}>
                       <Check size={10} strokeWidth={3} /> Ready
                     </span>
                   </div>
@@ -694,40 +689,40 @@ export default function Home() {
         ]}
       />
 
-      <SectionBridge from="#080808" to="#F6F3EC" variant="curve" />
+      <SectionBridge from="#35152F" to="#F7F0E8" variant="curve" />
 
 {/* WHY — pearl light section, white cards */}
-      <section className="light-section px-5 py-20 md:py-24" style={{ background: "#F6F3EC" }}>
+      <section className="px-5 py-20 md:py-24" style={{ background: "#F7F0E8" }}>
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 max-w-3xl">
             <p className="eyebrow">05 — Why Penny Perks</p>
-            <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02, color: "#080808" }}>
+            <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02, color: "#35152F" }}>
               Technology should solve problems.<br /><ItalicEmphasis tone="light" delay={0.15}>Not create more.</ItalicEmphasis>
             </h2>
-            <p className="mt-5 text-lg leading-relaxed" style={{ color: "#625D53" }}>
+            <p className="mt-5 text-lg leading-relaxed" style={{ color: "#6E4A54" }}>
               We build with our users — at their counters and in their classrooms — software that is simple, affordable and built for how Indian businesses actually work.
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w, i) => (
-              <Card key={w.title} delay={i * 0.08} direction={i % 2 === 0 ? "left" : "right"} staticCard className="p-6" style={{ background: "#FFFFFF", borderColor: "#E4DED2" }}>
-                <span className="font-mono" style={{ color: "#8C6D3F" }}>0{i + 1}</span>
-                <h3 className="font-display text-xl font-bold mt-3" style={{ color: "#080808" }}>{w.title}</h3>
-                <p className="mt-2 leading-relaxed" style={{ color: "#625D53" }}>{w.text}</p>
+              <Card key={w.title} delay={i * 0.08} direction={i % 2 === 0 ? "left" : "right"} staticCard className="p-6" style={{ background: "#FFFFFF", borderColor: "#E7D5C6" }}>
+                <span className="font-mono" style={{ color: "#A85D55" }}>0{i + 1}</span>
+                <h3 className="font-display text-xl font-bold mt-3" style={{ color: "#35152F" }}>{w.title}</h3>
+                <p className="mt-2 leading-relaxed" style={{ color: "#6E4A54" }}>{w.text}</p>
               </Card>
             ))}
           </div>
         </div>
       </section>
 
-      <SectionBridge from="#F6F3EC" to="#080808" variant="slant" />
+      <SectionBridge from="#F7F0E8" to="#35152F" variant="slant" />
 
       {/* FEATURED WORK — draggable carousel */}
       <section className="px-5 pb-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading serifLead="our work — drag to explore" title="Made for real counters and classrooms" />
           <WorkCarousel />
-          <p className="mt-6 text-sm" style={{ color: "#A6A29A" }}>
+          <p className="mt-6 text-sm" style={{ color: "#C4A094" }}>
             Restaurant owner stories and logos are published with written permission —{" "}
             <Link to="/customers" className="btn-text">see our customer work</Link>.
           </p>
@@ -738,13 +733,13 @@ export default function Home() {
       <section className="px-5 pb-20 md:pb-24">
         <div className="mx-auto max-w-7xl">
           <Reveal>
-            <div className="grid gap-10 rounded-[28px] p-8 md:p-12 lg:grid-cols-2 lg:gap-16" style={{ background: "linear-gradient(135deg,#1B1B1B,#080808 60%)", border: "1px solid #303030" }}>
+            <div className="grid gap-10 rounded-[28px] p-8 md:p-12 lg:grid-cols-2 lg:gap-16" style={{ background: "linear-gradient(135deg,#542638,#35152F 60%)", border: "1px solid #63384E" }}>
               <div>
                 <p className="eyebrow">06 — Careers</p>
                 <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", lineHeight: 1.02 }}>
                   Good ideas need<br /><ItalicEmphasis tone="dark" delay={0.2}>great people.</ItalicEmphasis>
                 </h2>
-                <p className="mt-5 max-w-md text-lg leading-relaxed" style={{ color: "#A6A29A" }}>
+                <p className="mt-5 max-w-md text-lg leading-relaxed" style={{ color: "#C4A094" }}>
                   Interested in building useful technology and solving real-world problems? Explore opportunities to grow with Penny Perks.
                 </p>
                 <Link to="/careers" className="btn-primary mt-7">
@@ -752,23 +747,23 @@ export default function Home() {
                 </Link>
               </div>
               <div>
-                <p className="font-mono text-xs tracking-widest" style={{ color: "#A6A29A" }}>INTERNSHIP AREAS</p>
+                <p className="font-mono text-xs tracking-widest" style={{ color: "#C4A094" }}>INTERNSHIP AREAS</p>
                 <ul className="mt-4 space-y-3">
                   {[
                     ["Software Engineering Intern", "Full-stack — real users from day one"],
                     ["Sales & Customer Success Intern", "Talk to customers, own the outcome"],
                     ["Design Intern", "Interfaces people actually enjoy using"],
                   ].map(([t, d]) => (
-                    <li key={t} className="flex items-center justify-between gap-4 rounded-2xl px-5 py-4 transition-colors duration-300 hover:bg-white/5" style={{ border: "1px solid #303030" }}>
+                    <li key={t} className="flex items-center justify-between gap-4 rounded-2xl px-5 py-4 transition-colors duration-300 hover:bg-white/5" style={{ border: "1px solid #63384E" }}>
                       <span>
                         <span className="block font-display font-bold">{t}</span>
-                        <span className="mt-0.5 block text-sm" style={{ color: "#A6A29A" }}>{d}</span>
+                        <span className="mt-0.5 block text-sm" style={{ color: "#C4A094" }}>{d}</span>
                       </span>
-                      <ArrowRight size={17} aria-hidden style={{ color: "#C5A46D" }} className="shrink-0" />
+                      <ArrowRight size={17} aria-hidden style={{ color: "#D58A80" }} className="shrink-0" />
                     </li>
                   ))}
                 </ul>
-                <p className="mt-4 text-xs" style={{ color: "#A6A29A" }}>Current openings and stipend details are listed on the Careers page.</p>
+                <p className="mt-4 text-xs" style={{ color: "#C4A094" }}>Current openings and stipend details are listed on the Careers page.</p>
               </div>
             </div>
           </Reveal>
@@ -780,13 +775,13 @@ export default function Home() {
         className="aurora-living spotlight relative overflow-hidden px-5 py-24 md:py-32"
       >
         <Reveal className="relative mx-auto max-w-4xl text-center">
-          <p className="font-mono text-xs font-bold tracking-[0.2em]" style={{ color: "#EDE4D2" }}>START A PROJECT</p>
-          <h2 aria-label="Have an idea? Let's make it real." className="font-display tracking-tight text-4xl md:text-6xl mt-4" style={{ color: "#F6F3EC" }}>
+          <p className="font-mono text-xs font-bold tracking-[0.2em]" style={{ color: "#F0D7CC" }}>START A PROJECT</p>
+          <h2 aria-label="Have an idea? Let's make it real." className="font-display tracking-tight text-4xl md:text-6xl mt-4" style={{ color: "#F7F0E8" }}>
             <SplitChars text="Have an idea?" />
             <br aria-hidden="true" />
             <SplitChars text="Let's make it real." delay={0.22} />
           </h2>
-          <p className="mt-5 text-lg" style={{ color: "#F6F3EC" }}>
+          <p className="mt-5 text-lg" style={{ color: "#EAD9CE" }}>
             Tell us what you&apos;re looking to build. Let&apos;s explore how the right technology can help.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">

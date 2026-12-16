@@ -64,7 +64,7 @@ export function Reveal({ children, className = "", as: Tag = "div", style, delay
 /* Curved / slanted / gradient surface connecting two sections; the    */
 /* incoming surface scales into place as the boundary enters.          */
 /* ------------------------------------------------------------------ */
-export function SectionBridge({ from = "#080808", to = "#F6F3EC", variant = "curve", flip = false, height, className = "" }) {
+export function SectionBridge({ from = "#35152F", to = "#F7F0E8", variant = "curve", flip = false, height, className = "" }) {
   const reduced = usePrefersReducedMotion();
   return (
     <div
@@ -190,7 +190,7 @@ export function PhotoFigure({
       <div
         ref={frameRef}
         className="photo-frame relative overflow-hidden rounded-[22px]"
-        style={{ border: "1px solid #303030", background: "#080808" }}
+        style={{ border: "1px solid #63384E", background: "#35152F" }}
         onMouseMove={tilt ? onTilt : undefined}
         onMouseLeave={tilt ? resetTilt : undefined}
       >
@@ -209,9 +209,9 @@ export function PhotoFigure({
           <span
             className="photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest"
             style={{
-              background: "rgba(8, 8, 8,0.78)",
-              color: "#D6B77D",
-              border: "1px solid rgba(214, 183, 125,0.55)",
+              background: "rgba(53, 21, 47,0.78)",
+              color: "#C58B83",
+              border: "1px solid rgba(197, 139, 131,0.55)",
               backdropFilter: "blur(6px)",
             }}
           >
@@ -220,7 +220,7 @@ export function PhotoFigure({
         )}
       </div>
       {caption && (
-        <figcaption className="photo-caption mt-3 text-xs leading-relaxed" style={{ color: "#A6A29A" }}>
+        <figcaption className="photo-caption mt-3 text-xs leading-relaxed" style={{ color: "#C4A094" }}>
           {caption}
         </figcaption>
       )}
@@ -345,7 +345,7 @@ export function MaskedImageSwap({
     <figure ref={figRef} className={`mask-swap-figure photo-figure ${className}`} data-pattern="mask">
       <div
         className={`mask-swap-frame relative overflow-hidden rounded-[22px] ${imgClassName}`}
-        style={{ border: "1px solid #303030", background: "#080808" }}
+        style={{ border: "1px solid #63384E", background: "#35152F" }}
       >
         <div ref={baseRef} className="mask-swap-base">
           {webpSrc ? (
@@ -372,9 +372,9 @@ export function MaskedImageSwap({
           <span
             className="photo-badge absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest"
             style={{
-              background: "rgba(8, 8, 8,0.78)",
-              color: "#D6B77D",
-              border: "1px solid rgba(214, 183, 125,0.55)",
+              background: "rgba(53, 21, 47,0.78)",
+              color: "#C58B83",
+              border: "1px solid rgba(197, 139, 131,0.55)",
               backdropFilter: "blur(6px)",
             }}
           >
@@ -383,7 +383,7 @@ export function MaskedImageSwap({
         )}
       </div>
       {caption && (
-        <figcaption className="photo-caption mt-3 text-xs leading-relaxed" style={{ color: "#A6A29A" }}>
+        <figcaption className="photo-caption mt-3 text-xs leading-relaxed" style={{ color: "#C4A094" }}>
           {caption}
         </figcaption>
       )}
@@ -423,11 +423,11 @@ export function StatCounter({ value, suffix = "", label, footnote, tone = "dark"
   }, [value]);
   return (
     <div ref={ref}>
-      <div className="font-mono text-5xl font-bold" style={{ color: light ? "#8C6D3F" : "#C5A46D" }}>
+      <div className="font-mono text-5xl font-bold" style={{ color: light ? "#A85D55" : "#D58A80" }}>
         {display}
         {suffix}
       </div>
-      <p className="mt-2 text-base" style={{ color: light ? "#080808" : "#F6F3EC" }}>
+      <p className="mt-2 text-base" style={{ color: light ? "#35152F" : "#F7F0E8" }}>
         {label}
       </p>
       <div
@@ -437,14 +437,14 @@ export function StatCounter({ value, suffix = "", label, footnote, tone = "dark"
           width: 64,
           marginTop: 12,
           borderRadius: 999,
-          background: "linear-gradient(90deg,#C5A46D,#D6B77D)",
+          background: "linear-gradient(90deg,#D58A80,#C58B83)",
           transformOrigin: "left",
-          boxShadow: "0 0 14px rgba(197, 164, 109,0.45)",
+          boxShadow: "0 0 14px rgba(213, 138, 128,0.45)",
           transform: `scaleX(${value ? Math.min(1, display / value) : 1})`,
         }}
       />
       {footnote && (
-        <p className="mt-2 text-xs" style={{ color: light ? "#625D53" : "#A6A29A" }}>
+        <p className="mt-2 text-xs" style={{ color: light ? "#6E4A54" : "#C4A094" }}>
           {footnote}
         </p>
       )}
@@ -452,25 +452,24 @@ export function StatCounter({ value, suffix = "", label, footnote, tone = "dark"
   );
 }
 
-export function PageHero({ eyebrow, title, lead, serifLead, tone = "dark" }) {
-  const light = tone === "light";
+export function PageHero({ eyebrow, title, lead, serifLead }) {
   return (
-    <section className={`page-hero spotlight px-5 pt-36 pb-14 md:pt-44 ${light ? "page-hero-light" : ""}`}>
+    <section className="page-hero spotlight px-5 pt-36 pb-16 md:pt-44">
       <div className="mx-auto max-w-7xl">
         {serifLead && (
-          <p className={`font-serif italic text-2xl md:text-3xl ${light ? "serif-light" : "serif-dark"}`}>
+          <p className="font-serif italic text-2xl md:text-3xl" style={{ color: "#C58B83" }}>
             {serifLead}
           </p>
         )}
         <h1
-          className="font-display font-black leading-[1.02] tracking-tight mt-2"
+          className="font-display font-black leading-[0.95] tracking-tight mt-2"
           style={{ fontSize: "clamp(2.6rem, 6vw, 4.6rem)" }}
         >
           <WordReveal text={title} />
         </h1>
         {eyebrow && <p className="eyebrow mt-5">{eyebrow}</p>}
         {lead && (
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: light ? "#625D53" : "#A6A29A" }}>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
             {lead}
           </p>
         )}
@@ -479,17 +478,17 @@ export function PageHero({ eyebrow, title, lead, serifLead, tone = "dark" }) {
   );
 }
 
-export function SectionHeading({ eyebrow, title, serifLead, tone = "dark" }) {
+export function SectionHeading({ eyebrow, title, serifLead }) {
   return (
     <div className="mb-10">
       {serifLead && (
-        <p className={`font-serif italic text-xl md:text-2xl ${tone === "light" ? "serif-light" : "serif-dark"}`}>
+        <p className="font-serif italic text-xl md:text-2xl" style={{ color: "#C58B83" }}>
           {serifLead}
         </p>
       )}
       <h2
         className="font-display font-black tracking-tight mt-1"
-        style={{ fontSize: "clamp(1.9rem, 4vw, 3.2rem)", lineHeight: 1.08 }}
+        style={{ fontSize: "clamp(1.9rem, 4vw, 3.2rem)", lineHeight: 1.05 }}
       >
         {typeof title === "string" ? <WordReveal text={title} /> : title}
       </h2>

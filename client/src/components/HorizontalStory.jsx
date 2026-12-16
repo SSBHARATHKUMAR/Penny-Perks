@@ -121,7 +121,7 @@ export default function HorizontalStory({
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div className="max-w-3xl">
               {serifLead && (
-                <p className={`font-serif italic text-xl md:text-2xl ${tone === "light" ? "serif-light" : "serif-dark"}`}>
+                <p className="font-serif italic text-xl md:text-2xl" style={{ color: "#C58B83" }}>
                   {serifLead}
                 </p>
               )}
@@ -130,14 +130,14 @@ export default function HorizontalStory({
                 style={{
                   fontSize: "clamp(1.9rem, 4vw, 3.2rem)",
                   lineHeight: 1.05,
-                  color: tone === "light" ? "#080808" : "#F6F3EC",
+                  color: tone === "light" ? "#35152F" : undefined,
                 }}
               >
                 <WordReveal text={title} />
               </h2>
               {eyebrow && <p className="eyebrow mt-3">{eyebrow}</p>}
             </div>
-            <p className="hs-hint font-mono text-[0.68rem] tracking-[0.18em]" style={{ color: tone === "light" ? "#8C6D3F" : "#D6B77D" }} aria-hidden="true">
+            <p className="hs-hint font-mono text-[0.68rem] tracking-[0.18em]" style={{ color: "#C58B83" }} aria-hidden="true">
               SCROLL / SWIPE →
             </p>
           </div>
@@ -154,27 +154,24 @@ export default function HorizontalStory({
                   key={`${item.title}-${i}`}
                   role={asList ? "listitem" : undefined}
                   className={`hs-card card card-accent relative flex shrink-0 flex-col overflow-hidden ${item.media ? "hs-card-media" : ""}`}
-                  style={{
-                    "--hs-i": i,
-                    ...(tone === "light" ? { background: "#FFFFFF", borderColor: "#DED8CC", color: "#080808", boxShadow: "0 10px 30px rgba(8,8,8,0.06)" } : {}),
-                  }}
+                  style={{ "--hs-i": i }}
                 >
                   {item.media && (
-                    <div className="hs-media mb-6 overflow-hidden rounded-2xl" style={{ border: tone === "light" ? "1px solid #DED8CC" : "1px solid #303030" }}>
+                    <div className="hs-media mb-6 overflow-hidden rounded-2xl" style={{ border: "1px solid #63384E" }}>
                       {item.media}
                     </div>
                   )}
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-sm" style={{ color: tone === "light" ? "#8C6D3F" : "#C5A46D" }}>
+                    <span className="font-mono text-sm" style={{ color: "#D58A80" }}>
                       {item.no || String(i + 1).padStart(2, "0")}
                     </span>
                     {item.metric && (
                       <span
                         className="rounded-full px-2.5 py-1 font-mono text-[0.62rem] font-bold tracking-wider"
                         style={{
-                          background: tone === "light" ? "rgba(197, 164, 109, 0.16)" : "rgba(197, 164, 109, 0.14)",
-                          color: tone === "light" ? "#5E4A24" : "#E0C994",
-                          border: tone === "light" ? "1px solid rgba(140, 109, 63, 0.35)" : "1px solid rgba(197, 164, 109, 0.32)",
+                          background: "rgba(213, 138, 128, 0.14)",
+                          color: "#E7B7A5",
+                          border: "1px solid rgba(213, 138, 128, 0.32)",
                         }}
                       >
                         {item.metric}
@@ -182,21 +179,21 @@ export default function HorizontalStory({
                     )}
                   </div>
                   {item.kicker && (
-                    <p className="eyebrow mt-6" style={{ fontSize: "0.66rem", color: tone === "light" ? "#8C6D3F" : "#D6B77D" }}>
+                    <p className="eyebrow mt-6" style={{ fontSize: "0.66rem", color: "#C58B83" }}>
                       {item.kicker}
                     </p>
                   )}
                   <h3
                     className="font-display text-2xl font-black tracking-tight mt-2 md:text-[1.75rem]"
-                    style={{ lineHeight: 1.12, color: tone === "light" ? "#080808" : "#F6F3EC" }}
+                    style={{ lineHeight: 1.08, color: "#F7F0E8" }}
                   >
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-[0.95rem] leading-relaxed" style={{ color: tone === "light" ? "#625D53" : "#A6A29A" }}>
+                  <p className="mt-3 text-[0.95rem] leading-relaxed" style={{ color: "#C4A094" }}>
                     {item.text}
                   </p>
                   {item.quote && (
-                    <p className="mt-4 font-serif italic text-lg" style={{ color: tone === "light" ? "#8C6D3F" : "#D6B77D" }}>
+                    <p className="mt-4 font-serif italic text-lg" style={{ color: "#D8C3AC" }}>
                       {item.quote}
                     </p>
                   )}
@@ -211,21 +208,21 @@ export default function HorizontalStory({
           <div className="mt-6 flex items-center gap-4">
             <div
               className="hs-progress h-1 flex-1 overflow-hidden rounded-full"
-              style={{ background: tone === "light" ? "#E4DED2" : "#303030" }}
+              style={{ background: "#63384E" }}
               aria-hidden="true"
             >
               <div
                 ref={barRef}
                 className="h-full w-full origin-left"
-                style={{ background: "linear-gradient(90deg,#D6B77D,#C5A46D)", transform: "scaleX(0)" }}
+                style={{ background: "linear-gradient(90deg,#C58B83,#D58A80)", transform: "scaleX(0)" }}
               />
             </div>
-            <span className="font-mono text-[0.66rem]" style={{ color: tone === "light" ? "#625D53" : "#A6A29A" }} aria-hidden="true">
+            <span className="font-mono text-[0.66rem]" style={{ color: "#C4A094" }} aria-hidden="true">
               {String(items.length).padStart(2, "0")} MOMENTS
             </span>
           </div>
           {footerNote && (
-            <p className="mt-4 text-xs" style={{ color: tone === "light" ? "#625D53" : "#A6A29A" }}>
+            <p className="mt-4 text-xs" style={{ color: "#C4A094" }}>
               {footerNote}
             </p>
           )}
