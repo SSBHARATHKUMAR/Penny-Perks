@@ -82,8 +82,10 @@ export default function Careers() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading title="Why join Penny Perks" />
           <div className="grid items-stretch gap-6 lg:grid-cols-[0.85fr_1.5fr]">
-            <Reveal clip>
+            <Reveal dir="left">
               <PhotoFigure
+                direction="left"
+                parallax={1}
                 src="/images/code-desk.jpg"
                 alt="An engineer's desk with two monitors showing code and dashboards, a notebook, headphones and a phone — illustrative workspace photo."
                 caption="Illustrative workspace — build software real customers use, and own it end to end."
@@ -98,7 +100,7 @@ export default function Careers() {
               ["Flexible hours around college", "Built for students who are still studying."],
             ].map(([t, x], i) => (
               <Reveal key={t} delay={i * 0.08}>
-                <div className="card card-static p-6 h-full">
+                <div className="card card-static career-card p-6 h-full">
                   <span className="font-mono" style={{ color: "#67D5E8" }}>0{i + 1}</span>
                   <h3 className="font-display text-lg font-bold mt-3">{t}</h3>
                   <p className="mt-2 text-sm leading-relaxed" style={{ color: "#8996A8" }}>{x}</p>

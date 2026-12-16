@@ -35,7 +35,7 @@ export default function Services() {
           {SERVICES.map((s, i) => {
             const Icon = SERVICE_ICONS[i] || Globe;
             return (
-            <Reveal key={s.no} delay={i * 0.1}>
+            <Reveal key={s.no} delay={i * 0.1} dir={i % 2 === 0 ? "left" : "right"}>
               <div className="card card-accent group grid gap-4 p-7 md:grid-cols-[80px_1fr_auto] md:items-center md:p-9">
                 <span className="flex flex-col items-start gap-3">
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5" style={{ background: "rgba(103,213,232,0.12)", color: "#67D5E8" }} aria-hidden="true">
@@ -56,8 +56,10 @@ export default function Services() {
             );
           })}
         </div>
-        <Reveal clip className="lg:sticky lg:top-28">
+        <Reveal dir="right" className="lg:sticky lg:top-28">
           <PhotoFigure
+            direction="up"
+            parallax={1}
             src="/images/design-system.jpg"
             alt="A designer's desk with a large monitor showing mobile app designs and flows, colour swatches in Midnight Navy, Ice Blue and Soft Lavender — illustrative photo."
             caption="Designed and built end to end — interfaces shaped around how your team already works."

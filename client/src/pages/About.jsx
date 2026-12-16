@@ -23,7 +23,7 @@ export default function About() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading title="Our story" />
           <div className="grid items-start gap-10 lg:grid-cols-2">
-          <Reveal>
+          <Reveal dir="left">
             <div className="space-y-5 text-lg leading-relaxed" style={{ color: "#C9C6BF" }}>
               <p>
                 Penny Perks started with a simple observation: the small restaurants, schools and
@@ -38,8 +38,10 @@ export default function About() {
               </p>
             </div>
           </Reveal>
-          <Reveal clip delay={0.12}>
+          <Reveal dir="right" delay={0.12}>
             <PhotoFigure
+              direction="right"
+              parallax={1}
               src="/images/network-isometric.jpg"
               alt="Glass blocks connected by streams of light on dark platforms — illustrative artwork of connected systems."
               caption="Illustrative artwork — connected systems that keep people, counters and classrooms in sync."

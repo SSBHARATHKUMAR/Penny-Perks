@@ -132,9 +132,9 @@ export function LmsConceptVisual() {
         ))}
       </div>
 
-      <div className="mt-3 grid flex-1 grid-cols-4 gap-2" aria-hidden="true">
+      <div className="lms-books mt-3 grid flex-1 grid-cols-4 gap-2" aria-hidden="true">
         {BOOKS.map((b) => (
-          <div key={b.title} className="flex flex-col justify-between rounded-md p-2" style={{ background: b.bg, border: "1px solid rgba(255,255,255,0.08)" }}>
+          <div key={b.title} className="lms-book flex flex-col justify-between rounded-md p-2" style={{ background: b.bg, border: "1px solid rgba(255,255,255,0.08)" }}>
             <p className="font-serif text-[0.62rem] leading-tight" style={{ color: "#EAF0F8" }}>{b.title}</p>
             <p className="text-[0.52rem] leading-tight" style={{ color: "#A9B6CA" }}>{b.author}</p>
           </div>

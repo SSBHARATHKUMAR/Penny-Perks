@@ -46,8 +46,10 @@ export default function Technology() {
 
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-7xl">
-          <Reveal clip>
+          <Reveal dir="up" delay={0.05}>
             <PhotoFigure
+              direction="left"
+              parallax={2}
               src="/images/workflow-devices.jpg"
               alt="Workflow and operations screens across a monitor, laptop, tablets and a phone on a dark desk — illustrative preview."
               caption="Illustrative multi-device setup — the outlet PC, counter screens and phones stay in sync when internet is available, and keep working when it isn't."

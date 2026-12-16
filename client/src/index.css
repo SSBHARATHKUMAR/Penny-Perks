@@ -75,6 +75,155 @@ a {
   opacity: 1;
   transform: none;
 }
+/* Directional reveal variants (entrance from the side instead of below) */
+.reveal-dir-left {
+  transform: translateX(-30px);
+}
+.reveal-dir-right {
+  transform: translateX(30px);
+}
+
+/* ---------- PhotoFigure: mask reveal + scale settle + badge/caption ---------- */
+.photo-frame {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.photo-figure[data-dir="left"] .photo-frame {
+  clip-path: inset(0 100% 0 0);
+}
+.photo-figure[data-dir="right"] .photo-frame {
+  clip-path: inset(0 0 0 100%);
+}
+.photo-figure.is-visible .photo-frame {
+  clip-path: inset(0 0 0 0);
+}
+.photo-parallax {
+  will-change: transform;
+}
+.photo-img {
+  transform: scale(1.06);
+  transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.photo-figure.is-visible .photo-img {
+  transform: scale(1);
+}
+.photo-figure:hover .photo-img {
+  transform: scale(1.03);
+  transition-duration: 0.9s;
+}
+.photo-badge {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.96);
+  transition: opacity 0.55s ease 0.5s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+}
+.photo-figure.is-visible .photo-badge {
+  opacity: 1;
+  transform: none;
+}
+.photo-caption {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s ease 0.6s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.6s;
+}
+.photo-figure.is-visible .photo-caption {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Homepage showcase + experience media ---------- */
+.pos-showcase-media img {
+  transform: scale(1.06);
+  transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.is-visible .pos-showcase-media img {
+  transform: scale(1);
+}
+.pos-showcase-media:hover img {
+  transform: scale(1.03);
+  transition-duration: 0.9s;
+}
+.showcase-badge {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease 0.55s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+}
+.is-visible .showcase-badge {
+  opacity: 1;
+  transform: none;
+}
+.exp-media img {
+  transform: scale(1.08);
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.is-visible .exp-media img {
+  transform: scale(1);
+}
+.exp-waiter img {
+  transform: scale(1.14) translateY(14px);
+}
+.is-visible .exp-waiter img {
+  transform: scale(1.14) translateY(0);
+}
+.exp-waiter:hover img {
+  transform: scale(1.17) translateY(-6px);
+  transition-duration: 0.9s;
+}
+.exp-counter:hover img {
+  transform: scale(1.04);
+  transition-duration: 0.9s;
+}
+/* Kitchen ticket sequence */
+.k-line {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.k-line-2 {
+  transition-delay: 0.18s;
+}
+.k-line-3 {
+  transition-delay: 0.36s;
+}
+.is-visible .k-line {
+  opacity: 1;
+  transform: none;
+}
+.k-ready {
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.35s ease 0.5s, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s;
+}
+.is-visible .k-ready {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- LMS concept visual: books settle in progressively ---------- */
+.lms-book {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lms-books .lms-book:nth-child(2) {
+  transition-delay: 0.09s;
+}
+.lms-books .lms-book:nth-child(3) {
+  transition-delay: 0.18s;
+}
+.lms-books .lms-book:nth-child(4) {
+  transition-delay: 0.27s;
+}
+.is-visible .lms-book {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Careers cards: border/shadow only on hover (no layout move) ---------- */
+.career-card:hover {
+  border-color: rgba(103, 213, 232, 0.5);
+  box-shadow: 0 14px 30px rgba(2, 6, 16, 0.38);
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -84,6 +233,26 @@ a {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .reveal-dir-left,
+  .reveal-dir-right,
+  .photo-img,
+  .exp-media img,
+  .exp-waiter img,
+  .pos-showcase-media img {
+    transform: none;
+  }
+  .photo-frame {
+    clip-path: inset(0 0 0 0);
+  }
+  .photo-badge,
+  .photo-caption,
+  .showcase-badge,
+  .k-line,
+  .k-ready,
+  .lms-book {
+    opacity: 1;
+    transform: none;
   }
   *,
   *::before,
@@ -220,6 +389,25 @@ a {
 }
 .btn-text:hover svg {
   transform: translateX(3px);
+}
+/* Arrow drift + pressed state on the main button variants */
+.btn-primary svg,
+.btn-ghost svg,
+.btn-dark svg,
+.btn-secondary svg {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-primary:hover svg,
+.btn-ghost:hover svg,
+.btn-dark:hover svg,
+.btn-secondary:hover svg {
+  transform: translateX(3px);
+}
+.btn-primary:active,
+.btn-ghost:active,
+.btn-dark:active,
+.btn-secondary:active {
+  transform: translateY(0) scale(0.985);
 }
 /* Loading spinner (paired with busy label text) */
 .btn-spinner {

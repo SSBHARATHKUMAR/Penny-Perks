@@ -121,6 +121,7 @@ export default function Home() {
   const mockScrollRef = useRef(null);
   const mockRef = useRef(null);
   const headRef = useRef(null);
+  const glowRef = useRef(null);
 
   const finishIntro = () => {
     setIntroDone(true);
@@ -131,12 +132,13 @@ export default function Home() {
   useEffect(() => {
     if (!introDone || reduced) return;
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.fromTo(".hero-word", { yPercent: 115 }, { yPercent: 0, duration: 0.9, stagger: 0.07, ease: "power3.out" })
-        .fromTo(".hero-fade", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1 }, "-=0.45")
-        .fromTo(".hero-sub", { opacity: 0, filter: "blur(10px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.8 }, "-=0.5")
-        .fromTo(".hero-mock", { y: 70, opacity: 0, rotateX: 8, clipPath: "inset(0 0 100% 0)" }, { y: 0, opacity: 1, rotateX: 0, clipPath: "inset(0 0 0% 0)", duration: 1.15, ease: "power3.out" }, "-=0.55")
-        .fromTo(".hero-cta", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.12 }, "-=0.6");
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+      tl.fromTo(".hero-word", { yPercent: 118, rotate: 2 }, { yPercent: 0, rotate: 0, duration: 1.05, stagger: 0.085 }, 0)
+        .fromTo(".hero-fade", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75 }, 0.25)
+        .fromTo(".hero-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.85 }, 0.55)
+        .fromTo(".hero-glow", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1.7, ease: "power2.out" }, 0.45)
+        .fromTo(".hero-mock", { y: 64, opacity: 0, rotateX: 9, clipPath: "inset(0 0 100% 0)" }, { y: 0, opacity: 1, rotateX: 0, clipPath: "inset(0 0 0% 0)", duration: 1.3 }, 0.5)
+        .fromTo(".hero-cta", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, stagger: 0.12 }, 0.95);
     }, heroRef);
     return () => ctx.revert();
   }, [introDone, reduced]);
@@ -167,6 +169,13 @@ export default function Home() {
         gsap.to(headRef.current, {
           opacity: 0.3, ease: "none",
           scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.7 },
+        });
+      }
+      if (glowRef.current) {
+        // Ambient glow drifts opposite the scene for layered depth on scroll.
+        gsap.to(glowRef.current, {
+          y: 48, ease: "none",
+          scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.9 },
         });
       }
       // Gentle scroll parallax on marked visuals (transform-only, scrubbed).
@@ -224,7 +233,13 @@ export default function Home() {
             </div>
           </div>
           <div ref={mockRef} className="hero-mock relative" style={{ perspective: 1200 }}>
-            <div ref={mockScrollRef} style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
+            <div
+              ref={glowRef}
+              className="hero-glow pointer-events-none absolute -inset-8 rounded-[40px]"
+              aria-hidden="true"
+              style={{ background: "radial-gradient(55% 55% at 50% 42%, rgba(103,213,232,0.20), rgba(169,154,251,0.10) 55%, transparent 78%)" }}
+            />
+            <div ref={mockScrollRef} className="relative" style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
               <div style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
                 <div className="h-[430px] sm:h-[500px] lg:h-[540px]"><PosCinematicScene finalState /></div>
               </div>
@@ -329,15 +344,15 @@ export default function Home() {
             </Reveal>
             <div data-parallax>
               <Reveal clip delay={0.12}>
-                <Link to="/products/pos" className="group relative block overflow-hidden rounded-2xl transition-transform duration-500 hover:scale-[1.015]" style={{ border: "1px solid #2A3547" }} aria-label="Explore Penny Perks POS">
+                <Link to="/products/pos" className="pos-showcase-media group relative block overflow-hidden rounded-2xl transition-transform duration-500 hover:scale-[1.015]" style={{ border: "1px solid #2A3547" }} aria-label="Explore Penny Perks POS">
                   <img
                     src="/images/pos-billing.jpg"
                     alt="Penny Perks POS billing screen on a restaurant counter monitor — menu items, a Table 04 bill with GST and a KOT button — beside a tablet quick-order screen. Illustrative preview."
-                    className="block h-[300px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="block h-[300px] w-full object-cover"
                     loading="lazy"
                     decoding="async"
                   />
-                  <span className="absolute bottom-4 left-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest" style={{ background: "rgba(16,24,39,0.78)", color: "#67D5E8", border: "1px solid rgba(103,213,232,0.5)", backdropFilter: "blur(6px)" }}>
+                  <span className="showcase-badge absolute bottom-4 left-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest" style={{ background: "rgba(16,24,39,0.78)", color: "#67D5E8", border: "1px solid rgba(103,213,232,0.5)", backdropFilter: "blur(6px)" }}>
                     ILLUSTRATIVE PREVIEW
                   </span>
                 </Link>
@@ -458,7 +473,7 @@ export default function Home() {
             {/* Counter */}
             <Reveal>
               <div className="card card-static p-5 h-full">
-                <div data-parallax className="relative h-[210px] overflow-hidden rounded-2xl" style={{ border: "1px solid #2A3547" }}>
+                <div data-parallax className="exp-media exp-counter relative h-[210px] overflow-hidden rounded-2xl" style={{ border: "1px solid #2A3547" }}>
                   <img
                     src="/images/order-analytics.jpg"
                     alt="Order board and analytics screens across a counter monitor, tablets and phones — illustrative preview."
@@ -474,7 +489,7 @@ export default function Home() {
             {/* Waiter phone */}
             <Reveal delay={0.1}>
               <div className="card card-static p-5 h-full">
-                <div data-parallax className="relative h-[210px] overflow-hidden rounded-2xl" style={{ border: "1px solid #2A3547" }}>
+                <div data-parallax className="exp-media exp-waiter relative h-[210px] overflow-hidden rounded-2xl" style={{ border: "1px solid #2A3547" }}>
                   <img
                     src="/images/phones-ordering.jpg"
                     alt="Smartphones showing food ordering, activity and analytics screens — illustrative preview of phone-based ordering."
@@ -493,12 +508,12 @@ export default function Home() {
                 <div data-parallax className="flex h-[210px] items-center justify-center rounded-2xl" style={{ background: "linear-gradient(160deg,#1B2635,#101827)", border: "1px solid #2A3547" }} aria-hidden="true">
                   <div className="w-[80%] max-w-[220px] rounded-xl border p-1.5" style={{ background: "#0c0d10", borderColor: "#333842", boxShadow: "0 18px 30px rgba(0,0,0,0.5)" }}>
                     <div className="rounded-lg p-3" style={{ background: "#14161A" }}>
-                      <p className="flex items-center gap-1.5 text-[0.6rem] font-bold tracking-widest" style={{ color: "#A99AFB" }}>
+                      <p className="k-line flex items-center gap-1.5 text-[0.6rem] font-bold tracking-widest" style={{ color: "#A99AFB" }}>
                         <Printer size={11} /> KITCHEN · TABLE 4
                       </p>
-                      <p className="mt-2 font-mono text-[0.66rem]" style={{ color: "#EAF0F8" }}>1× Masala Dosa</p>
-                      <p className="font-mono text-[0.66rem]" style={{ color: "#EAF0F8" }}>1× Filter Coffee</p>
-                      <span className="mt-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.62rem] font-bold" style={{ background: "#67D5E8", color: "#101827" }}>
+                      <p className="k-line k-line-2 mt-2 font-mono text-[0.66rem]" style={{ color: "#EAF0F8" }}>1× Masala Dosa</p>
+                      <p className="k-line k-line-3 font-mono text-[0.66rem]" style={{ color: "#EAF0F8" }}>1× Filter Coffee</p>
+                      <span className="k-ready mt-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.62rem] font-bold" style={{ background: "#67D5E8", color: "#101827" }}>
                         <Check size={10} strokeWidth={3} /> Ready
                       </span>
                     </div>

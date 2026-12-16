@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   ArrowRight, BookOpen, Briefcase, ChevronDown, GraduationCap, Info, LayoutGrid,
@@ -109,8 +109,16 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
+  const compactRef = useRef(false);
   useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > 48);
+    // Only flip state when crossing the threshold — no re-render per scroll tick.
+    const onScroll = () => {
+      const next = window.scrollY > 48;
+      if (next !== compactRef.current) {
+        compactRef.current = next;
+        setCompact(next);
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -244,10 +252,10 @@ export default function Navbar() {
             aria-label="Site menu"
             className="fixed inset-0 z-[60] overflow-y-auto lg:hidden"
             style={{ background: "rgba(13,20,33,0.98)" }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduced ? 0.12 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: reduced ? 0 : -14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: reduced ? 0 : -10 }}
+            transition={{ duration: reduced ? 0.12 : 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="mx-auto max-w-6xl px-5 pb-16 pt-5">
               <div className="flex items-center justify-between">

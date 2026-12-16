@@ -232,6 +232,8 @@ export function PosPage() {
         <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-2">
           <div ref={showcaseRef}>
             <PhotoFigure
+              direction="up"
+              parallax={1}
               src="/images/dashboard-devices.jpg"
               alt="Sales dashboard with revenue charts and product performance shown across a monitor, tablet and phone — illustrative preview."
               badge="ILLUSTRATIVE PREVIEW"
@@ -303,8 +305,10 @@ export function LmsPage() {
       />
       <section className="px-5 pb-20">
         <div className="mx-auto grid max-w-7xl items-start gap-6 lg:grid-cols-2">
-          <Reveal clip className="lg:sticky lg:top-28">
+          <Reveal dir="left" className="lg:sticky lg:top-28">
             <PhotoFigure
+              direction="left"
+              parallax={1}
               src="/images/lms-dashboard.jpg"
               alt="Penny Perks LMS conceptual preview: a librarian dashboard with book collections, totals and an issue-and-return station, beside a student portal tablet in a library. Planned for 2027."
               badge="CONCEPT PREVIEW · COMING 2027"

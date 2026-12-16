@@ -20,7 +20,7 @@ const prefersReducedMotion = () =>
   typeof window.matchMedia === "function" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function Reveal({ children, className = "", as: Tag = "div", style, delay = 0, clip = false }) {
+export function Reveal({ children, className = "", as: Tag = "div", style, delay = 0, clip = false, dir }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
@@ -56,28 +56,74 @@ export function Reveal({ children, className = "", as: Tag = "div", style, delay
     };
   }, []);
   return (
-    <Tag ref={ref} className={`reveal ${clip ? "clip" : ""} ${className}`} style={{ ...style, transitionDelay: delay ? `${delay}s` : undefined }}>
+    <Tag ref={ref} className={`reveal ${clip ? "clip" : ""} ${dir === "left" || dir === "right" ? `reveal-dir-${dir}` : ""} ${className}`} style={{ ...style, transitionDelay: delay ? `${delay}s` : undefined }}>
       {children}
     </Tag>
   );
 }
 
-/* Framed editorial photograph with optional badge + caption. */
-export function PhotoFigure({ src, alt, caption, badge, className = "", imgClassName = "aspect-[16/10]" }) {
+/**
+ * Framed editorial photograph with a coordinated entrance: directional
+ * clip-mask reveal, image scale settle (1.06 → 1), delayed badge/caption,
+ * gentle hover zoom (CSS) and optional subtle scroll parallax (desktop
+ * fine-pointer only). Self-observing via a manual rect check so masks on
+ * ancestors cannot deadlock it; fully static for reduced-motion users.
+ */
+export function PhotoFigure({ src, alt, caption, badge, className = "", imgClassName = "aspect-[16/10]", direction = "up", parallax = 1 }) {
+  const figRef = useRef(null);
+  const innerRef = useRef(null);
+  useEffect(() => {
+    const fig = figRef.current;
+    if (!fig) return undefined;
+    if (prefersReducedMotion()) {
+      fig.classList.add("is-visible");
+      return undefined;
+    }
+    const amounts = [0, 10, 18];
+    const finePointer = typeof window.matchMedia === "function" && window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
+    const amt = finePointer ? (amounts[parallax] ?? 10) : 0;
+    let raf = 0;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = fig.getBoundingClientRect();
+      if (!fig.classList.contains("is-visible") && r.top < window.innerHeight * 0.88 && r.bottom > 0) {
+        fig.classList.add("is-visible");
+      }
+      if (amt && innerRef.current && r.bottom > 0 && r.top < window.innerHeight) {
+        const progress = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        const y = Math.max(-1, Math.min(1, progress)) * -amt;
+        innerRef.current.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(1.08)`;
+      }
+    };
+    const onScroll = () => {
+      if (!ticking) { ticking = true; raf = requestAnimationFrame(update); }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll, { passive: true });
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [parallax]);
   return (
-    <figure className={className}>
-      <div className="relative overflow-hidden rounded-[22px]" style={{ border: "1px solid #2A3547", background: "#101827" }}>
-        <img src={src} alt={alt} loading="lazy" decoding="async" className={`block w-full object-cover ${imgClassName}`} />
+    <figure ref={figRef} className={`photo-figure ${className}`} data-dir={direction}>
+      <div className="photo-frame relative overflow-hidden rounded-[22px]" style={{ border: "1px solid #2A3547", background: "#101827" }}>
+        <div ref={innerRef} className="photo-parallax">
+          <img src={src} alt={alt} loading="lazy" decoding="async" className={`photo-img block w-full object-cover ${imgClassName}`} />
+        </div>
         {badge && (
           <span
-            className="absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest"
+            className="photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest"
             style={{ background: "rgba(16,24,39,0.78)", color: "#A99AFB", border: "1px solid rgba(169,154,251,0.55)", backdropFilter: "blur(6px)" }}
           >
             {badge}
           </span>
         )}
       </div>
-      {caption && <figcaption className="mt-3 text-xs leading-relaxed" style={{ color: "#8996A8" }}>{caption}</figcaption>}
+      {caption && <figcaption className="photo-caption mt-3 text-xs leading-relaxed" style={{ color: "#8996A8" }}>{caption}</figcaption>}
     </figure>
   );
 }
