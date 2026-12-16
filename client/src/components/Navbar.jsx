@@ -197,7 +197,7 @@ export default function Navbar() {
                       />
                     </NavLink>
                     {item.children && (
-                      <div className="invisible absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                      <div className="invisible absolute left-1/2 top-full z-50 w-72 origin-top -translate-x-1/2 translate-y-1 scale-[0.98] pt-3 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:visible group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100">
                         <div className="rounded-2xl border p-2 shadow-2xl" style={{ background: "#141E2E", borderColor: "#2A3547" }}>
                           {item.children.map((c) => {
                             const Icon = ICONS[c.icon] || LayoutGrid;

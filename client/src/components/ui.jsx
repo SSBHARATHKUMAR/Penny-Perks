@@ -20,24 +20,43 @@ const prefersReducedMotion = () =>
   typeof window.matchMedia === "function" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function Reveal({ children, className = "", as: Tag = "div", style, delay = 0 }) {
+export function Reveal({ children, className = "", as: Tag = "div", style, delay = 0, clip = false }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+    if (!el) return undefined;
+    if (prefersReducedMotion()) {
       el.classList.add("is-visible");
-      return;
+      return undefined;
     }
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && el.classList.add("is-visible")),
-      { threshold: 0.12 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    // Manual rect check (not IntersectionObserver): a clip-path: inset(100%)
+    // element reports intersectionRatio 0 forever, which would deadlock
+    // clip reveals. Rect checks are immune to that.
+    let raf = 0;
+    let ticking = false;
+    const check = () => {
+      ticking = false;
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.88 && r.bottom > 0) {
+        el.classList.add("is-visible");
+        window.removeEventListener("scroll", onScroll, { passive: true });
+        window.removeEventListener("resize", onScroll);
+      }
+    };
+    const onScroll = () => {
+      if (!ticking) { ticking = true; raf = requestAnimationFrame(check); }
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll, { passive: true });
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={{ ...style, transitionDelay: delay ? `${delay}s` : undefined }}>
+    <Tag ref={ref} className={`reveal ${clip ? "clip" : ""} ${className}`} style={{ ...style, transitionDelay: delay ? `${delay}s` : undefined }}>
       {children}
     </Tag>
   );
@@ -117,7 +136,9 @@ export function SectionHeading({ eyebrow, title, serifLead }) {
   return (
     <div className="mb-10">
       {serifLead && <p className="font-serif italic text-xl md:text-2xl" style={{ color: "#A99AFB" }}>{serifLead}</p>}
-      <h2 className="font-display font-black tracking-tight mt-1" style={{ fontSize: "clamp(1.9rem, 4vw, 3.2rem)", lineHeight: 1.05 }}>{title}</h2>
+      <h2 className="font-display font-black tracking-tight mt-1" style={{ fontSize: "clamp(1.9rem, 4vw, 3.2rem)", lineHeight: 1.05 }}>
+        {typeof title === "string" ? <SplitWords text={title} /> : title}
+      </h2>
       {eyebrow && <p className="eyebrow mt-3">{eyebrow}</p>}
     </div>
   );

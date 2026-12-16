@@ -45,6 +45,7 @@ export function SplitWords({ text, className = "", delay = 0, once = true }) {
             transition={{ duration: 0.7, delay: delay + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
           >
             {word}
+            {i < words.length - 1 ? " " : ""}
           </motion.span>
         </span>
       ))}

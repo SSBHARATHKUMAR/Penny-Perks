@@ -135,7 +135,7 @@ export default function Home() {
       tl.fromTo(".hero-word", { yPercent: 115 }, { yPercent: 0, duration: 0.9, stagger: 0.07, ease: "power3.out" })
         .fromTo(".hero-fade", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1 }, "-=0.45")
         .fromTo(".hero-sub", { opacity: 0, filter: "blur(10px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.8 }, "-=0.5")
-        .fromTo(".hero-mock", { y: 70, opacity: 0, rotateX: 8 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.05, ease: "power3.out" }, "-=0.55")
+        .fromTo(".hero-mock", { y: 70, opacity: 0, rotateX: 8, clipPath: "inset(0 0 100% 0)" }, { y: 0, opacity: 1, rotateX: 0, clipPath: "inset(0 0 0% 0)", duration: 1.15, ease: "power3.out" }, "-=0.55")
         .fromTo(".hero-cta", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.12 }, "-=0.6");
     }, heroRef);
     return () => ctx.revert();
@@ -169,6 +169,13 @@ export default function Home() {
           scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.7 },
         });
       }
+      // Gentle scroll parallax on marked visuals (transform-only, scrubbed).
+      gsap.utils.toArray("[data-parallax]").forEach((el) => {
+        gsap.fromTo(el, { y: 26 }, {
+          y: -26, ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 },
+        });
+      });
     });
     return () => ctx.revert();
   }, [reduced]);
@@ -289,16 +296,27 @@ export default function Home() {
               <p className="mt-5 max-w-xl text-lg leading-relaxed" style={{ color: "#8996A8" }}>
                 A restaurant billing system designed to simplify daily operations, from offline-first billing and waiter ordering to kitchen ticket printing and GST-ready reporting.
               </p>
-              <ul className="mt-7 space-y-2.5 text-[0.95rem]" style={{ color: "#C7D2E4" }}>
+              <motion.ul
+                className="mt-7 space-y-2.5 text-[0.95rem]"
+                style={{ color: "#C7D2E4" }}
+                initial={reduced ? false : "hidden"}
+                whileInView="show"
+                viewport={{ once: true, amount: 0.4 }}
+                variants={{ show: { transition: { staggerChildren: 0.09 } } }}
+              >
                 {POS.features.slice(0, 5).map((f) => (
-                  <li key={f.title} className="flex items-center gap-2.5">
+                  <motion.li
+                    key={f.title}
+                    className="flex items-center gap-2.5"
+                    variants={{ hidden: { opacity: 0, x: -14 }, show: { opacity: 1, x: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } } }}
+                  >
                     <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full" style={{ background: "rgba(103,213,232,0.14)", color: "#67D5E8" }} aria-hidden="true">
                       <Check size={11} strokeWidth={3} />
                     </span>
                     {f.title}
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
+              </motion.ul>
               <p className="mt-7 font-mono text-sm" style={{ color: "#A99AFB" }}>
                 ₹12,000 per outlet per year · ₹5,000 one-time setup
               </p>
@@ -309,11 +327,13 @@ export default function Home() {
                 <span className="badge badge-brand">{POS.badge}</span>
               </div>
             </Reveal>
-            <Reveal delay={0.12}>
-              <Link to="/products/pos" className="block transition-transform duration-500 hover:scale-[1.015]" aria-label="Explore Penny Perks POS">
-                <PosBillingVisual />
-              </Link>
-            </Reveal>
+            <div data-parallax>
+              <Reveal clip delay={0.12}>
+                <Link to="/products/pos" className="block transition-transform duration-500 hover:scale-[1.015]" aria-label="Explore Penny Perks POS">
+                  <PosBillingVisual />
+                </Link>
+              </Reveal>
+            </div>
           </div>
 
           {/* LMS */}
@@ -326,27 +346,40 @@ export default function Home() {
               <p className="mt-5 max-w-xl text-lg leading-relaxed" style={{ color: "#8996A8" }}>
                 A modern library management experience designed to help educational institutions organize resources and simplify library operations.
               </p>
-              <ul className="mt-7 space-y-2.5 text-[0.95rem]" style={{ color: "#C7D2E4" }}>
+              <motion.ul
+                className="mt-7 space-y-2.5 text-[0.95rem]"
+                style={{ color: "#C7D2E4" }}
+                initial={reduced ? false : "hidden"}
+                whileInView="show"
+                viewport={{ once: true, amount: 0.4 }}
+                variants={{ show: { transition: { staggerChildren: 0.09 } } }}
+              >
                 {LMS.features.slice(0, 5).map((f) => (
-                  <li key={f} className="flex items-center gap-2.5">
+                  <motion.li
+                    key={f}
+                    className="flex items-center gap-2.5"
+                    variants={{ hidden: { opacity: 0, x: -14 }, show: { opacity: 1, x: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } } }}
+                  >
                     <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full" style={{ background: "rgba(169,154,251,0.14)", color: "#A99AFB" }} aria-hidden="true">
                       <Check size={11} strokeWidth={3} />
                     </span>
                     {f}
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
+              </motion.ul>
               <div className="mt-7">
                 <Link to="/products/lms" className="btn-ghost">
                   Join the early access list <ArrowRight size={16} aria-hidden className="card-arrow" />
                 </Link>
               </div>
             </Reveal>
-            <Reveal delay={0.12} className="lg:order-first">
-              <Link to="/products/lms" className="block transition-transform duration-500 hover:scale-[1.015]" aria-label="Join the Penny Perks LMS early access list">
-                <LmsConceptVisual />
-              </Link>
-            </Reveal>
+            <div data-parallax className="lg:order-first">
+              <Reveal clip delay={0.12}>
+                <Link to="/products/lms" className="block transition-transform duration-500 hover:scale-[1.015]" aria-label="Join the Penny Perks LMS early access list">
+                  <LmsConceptVisual />
+                </Link>
+              </Reveal>
+            </div>
           </div>
 
           {/* What's next */}
@@ -416,7 +449,7 @@ export default function Home() {
             {/* Counter */}
             <Reveal>
               <div className="card card-static p-5 h-full">
-                <div className="flex h-[210px] items-center justify-center rounded-2xl" style={{ background: "linear-gradient(160deg,#1B2635,#101827)", border: "1px solid #2A3547" }} aria-hidden="true">
+                <div data-parallax className="flex h-[210px] items-center justify-center rounded-2xl" style={{ background: "linear-gradient(160deg,#1B2635,#101827)", border: "1px solid #2A3547" }} aria-hidden="true">
                   <div className="w-[78%] rounded-xl border p-1.5" style={{ background: "#0c0d10", borderColor: "#3A4252", boxShadow: "0 18px 30px rgba(0,0,0,0.5)" }}>
                     <div className="rounded-lg p-2.5" style={{ background: "#EAF0F8", color: "#101827" }}>
                       <p className="text-[0.66rem] font-black">Penny Perks POS</p>
@@ -433,7 +466,7 @@ export default function Home() {
             {/* Waiter phone */}
             <Reveal delay={0.1}>
               <div className="card card-static p-5 h-full">
-                <div className="flex h-[210px] items-center justify-center rounded-2xl" style={{ background: "linear-gradient(160deg,#1B2635,#101827)", border: "1px solid #2A3547" }} aria-hidden="true">
+                <div data-parallax className="flex h-[210px] items-center justify-center rounded-2xl" style={{ background: "linear-gradient(160deg,#1B2635,#101827)", border: "1px solid #2A3547" }} aria-hidden="true">
                   <div className="w-[38%] max-w-[130px] rounded-[20px] border p-1.5" style={{ background: "#0c0d10", borderColor: "#333842", boxShadow: "0 18px 30px rgba(0,0,0,0.5)" }}>
                     <div className="rounded-[15px] p-2.5 text-center" style={{ background: "#17191E" }}>
                       <Smartphone className="mx-auto" size={15} style={{ color: "#67D5E8" }} />
@@ -453,7 +486,7 @@ export default function Home() {
             {/* Kitchen display */}
             <Reveal delay={0.2}>
               <div className="card card-static p-5 h-full">
-                <div className="flex h-[210px] items-center justify-center rounded-2xl" style={{ background: "linear-gradient(160deg,#1B2635,#101827)", border: "1px solid #2A3547" }} aria-hidden="true">
+                <div data-parallax className="flex h-[210px] items-center justify-center rounded-2xl" style={{ background: "linear-gradient(160deg,#1B2635,#101827)", border: "1px solid #2A3547" }} aria-hidden="true">
                   <div className="w-[80%] max-w-[220px] rounded-xl border p-1.5" style={{ background: "#0c0d10", borderColor: "#333842", boxShadow: "0 18px 30px rgba(0,0,0,0.5)" }}>
                     <div className="rounded-lg p-3" style={{ background: "#14161A" }}>
                       <p className="flex items-center gap-1.5 text-[0.6rem] font-bold tracking-widest" style={{ color: "#A99AFB" }}>

@@ -66,7 +66,7 @@ describe("public site", () => {
 
   it("renders the careers application form with resume upload", async () => {
     renderAt("/careers");
-    expect(await screen.findByText(/Application form/i)).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: /Application form/i })).toBeTruthy();
     expect(document.querySelector('input[type="file"]')).toBeTruthy();
   });
 
