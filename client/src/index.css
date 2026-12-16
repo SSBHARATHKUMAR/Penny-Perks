@@ -364,6 +364,9 @@ body {
   .hero-aurora {
     animation: none !important;
   }
+  .svc-word {
+    color: #35152F !important;
+  }
   *,
   *::before,
   *::after {
@@ -694,6 +697,67 @@ h2.font-display {
   font-family: "DM Serif Display", Georgia, serif;
   font-weight: 400;
   letter-spacing: -0.01em;
+}
+
+/* ---------- Kinetic typography ---------- */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+}
+.hero-line-inner {
+  display: block;
+  will-change: transform;
+}
+.hero-italic {
+  display: inline-block;
+  font-style: italic;
+  color: #D58A80;
+  will-change: transform, opacity;
+}
+.scroll-word {
+  display: block;
+  font-family: "DM Serif Display", Georgia, serif;
+  color: transparent;
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  white-space: nowrap;
+}
+/* Underline that draws itself in when the parent Reveal fires */
+.u-draw {
+  position: relative;
+  white-space: nowrap;
+}
+.u-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.02em;
+  width: 100%;
+  height: 0.055em;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C58B83, #D58A80);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+}
+.is-visible .u-draw::after {
+  transform: scaleX(1);
+}
+/* Soft rose highlight that sweeps across a phrase once */
+.highlight-sweep {
+  background-image: linear-gradient(110deg, rgba(213, 138, 128, 0), rgba(213, 138, 128, 0.38), rgba(213, 138, 128, 0));
+  background-repeat: no-repeat;
+  background-size: 0% 46%;
+  background-position: 0 84%;
+  transition: background-size 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+.is-visible .highlight-sweep {
+  background-size: 100% 46%;
 }
 
 /* ---------- Aurora hero: slow ambient gradient drift ---------- */

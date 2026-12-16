@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { usePrefersReducedMotion } from "../motion/primitives";
 import { ArrowRight } from "lucide-react";
 import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
+import { ScrollWord } from "../components/Kinetic";
 import { MILESTONES, SUPPORTED_BY, VALUES } from "../lib/content";
 
 export default function About() {
@@ -19,8 +20,9 @@ export default function About() {
         lead="Our story, mission, vision and the values behind every product we ship."
       />
 
-      <section className="px-5 pb-16">
-        <div className="mx-auto max-w-7xl">
+      <section className="relative overflow-hidden px-5 pb-16">
+        <ScrollWord tone="dark" className="absolute -right-8 top-2 text-[clamp(7rem,17vw,14rem)]">CREATE</ScrollWord>
+        <div className="relative mx-auto max-w-7xl">
           <SectionHeading title="Our story" />
           <div className="grid items-start gap-10 lg:grid-cols-2">
           <Reveal dir="left">

@@ -12,6 +12,7 @@ import { Card } from "../components/Card";
 import { FUTURE_PRODUCTS, LMS, POS, WHY } from "../lib/content";
 import WorkCarousel from "../components/WorkCarousel";
 import SupportMarquee from "../components/SupportMarquee";
+import { MaskedLines, ScrollWord, SplitChars } from "../components/Kinetic";
 import { usePrefersReducedMotion } from "../motion/primitives";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -135,12 +136,13 @@ export default function Home() {
     if (!introDone || reduced) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-      tl.fromTo(".hero-word", { yPercent: 118, rotate: 2 }, { yPercent: 0, rotate: 0, duration: 1.05, stagger: 0.085 }, 0)
-        .fromTo(".hero-fade", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75 }, 0.25)
-        .fromTo(".hero-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.85 }, 0.55)
+      tl.fromTo(".hero-line-inner", { yPercent: 115 }, { yPercent: 0, duration: 1.1, stagger: 0.14 }, 0)
+        .fromTo(".hero-italic", { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.5)" }, 0.62)
+        .fromTo(".hero-fade", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75 }, 0.2)
+        .fromTo(".hero-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.85 }, 0.7)
         .fromTo(".hero-glow", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1.7, ease: "power2.out" }, 0.45)
-        .fromTo(".hero-mock", { y: 64, opacity: 0, rotateX: 9, clipPath: "inset(0 0 100% 0)" }, { y: 0, opacity: 1, rotateX: 0, clipPath: "inset(0 0 0% 0)", duration: 1.3 }, 0.5)
-        .fromTo(".hero-cta", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, stagger: 0.12 }, 0.95);
+        .fromTo(".hero-mock", { y: 64, opacity: 0, rotateX: 9, clipPath: "inset(0 0 100% 0)" }, { y: 0, opacity: 1, rotateX: 0, clipPath: "inset(0 0 0% 0)", duration: 1.3 }, 0.55)
+        .fromTo(".hero-cta", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, stagger: 0.14 }, 1.05);
     }, heroRef);
     return () => ctx.revert();
   }, [introDone, reduced]);
@@ -178,6 +180,14 @@ export default function Home() {
         gsap.to(glowRef.current, {
           y: 48, ease: "none",
           scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.9 },
+        });
+      }
+      // Services heading: words settle from taupe to deep plum as it scrolls in.
+      const svcWords = gsap.utils.toArray(".svc-word");
+      if (svcWords.length) {
+        gsap.to(svcWords, {
+          color: "#35152F", stagger: 0.06, ease: "none",
+          scrollTrigger: { trigger: ".svc-heading", start: "top 80%", end: "center 45%", scrub: 0.5 },
         });
       }
       // Gentle scroll parallax on marked visuals (transform-only, scrubbed).
@@ -228,34 +238,30 @@ export default function Home() {
     };
   }, [reduced]);
 
-  const headlineWords = ["Technology", "that", "makes", "business", "flow."];
+
 
   return (
     <>
       <Seo
-        title="Penny Perks — Technology that makes business flow."
+        title="Penny Perks — Technology that moves business forward."
         description="From smarter restaurant operations to purpose-built digital experiences, we create software that helps businesses work better."
       />
       <AnimatePresence>{!introDone && <IntroOverlay onFinish={finishIntro} />}</AnimatePresence>
 
       {/* HERO */}
-      <section ref={heroRef} className="hero-aurora spotlight spotlight-animated relative overflow-hidden px-5 pt-36 pb-16 md:pt-44 md:pb-24">
+      <section ref={heroRef} className="hero-aurora spotlight spotlight-animated relative overflow-hidden px-5 pt-36 pb-16 md:pt-44 md:pb-24 flex flex-col justify-center lg:min-h-[100svh]">
         {/* illumination layer (CSS gradient in .spotlight::before) */}
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2">
           <div ref={headRef} style={{ willChange: "transform" }}>
-            <p className="eyebrow hero-fade">Technology built around you</p>
+            <p className="eyebrow hero-fade">Digital experiences · Software · Innovation</p>
             <h1
-              aria-label="Technology that makes business flow."
-              className="font-display font-black leading-[0.95] tracking-tight mt-5"
+              aria-label="Technology that moves business forward."
+              className="font-display leading-[0.98] mt-5"
               style={{ fontSize: "clamp(2.9rem, 6.5vw, 6.4rem)" }}
             >
-              {headlineWords.map((w, i) => (
-                <span key={i} aria-hidden="true" style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", paddingBottom: "0.09em", marginBottom: "-0.09em", marginRight: "0.22em" }}>
-                  <span className="hero-word inline-block" style={i >= 3 ? { color: "#D58A80" } : undefined}>
-                    {w}
-                  </span>
-                </span>
-              ))}
+              <span className="hero-line" aria-hidden="true"><span className="hero-line-inner">Technology</span></span>
+              <span className="hero-line" aria-hidden="true"><span className="hero-line-inner">that <em className="hero-italic">moves</em></span></span>
+              <span className="hero-line" aria-hidden="true"><span className="hero-line-inner">business forward.</span></span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed hero-sub" style={{ color: "#EAD9CE" }}>
               Thoughtful digital products and software experiences built around the way businesses work.
@@ -295,13 +301,19 @@ export default function Home() {
       </section>
 
             {/* INTRO — pearl editorial section with verified information + stats */}
-      <section className="px-5 py-20 md:py-28" style={{ background: "#F7F0E8" }}>
-        <div className="mx-auto max-w-7xl">
+      <section className="relative overflow-hidden px-5 py-20 md:py-28" style={{ background: "#F7F0E8" }}>
+        <ScrollWord className="absolute -right-8 top-6 text-[clamp(7rem,17vw,14rem)]">CRAFT</ScrollWord>
+        <div className="relative mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
             <Reveal>
               <p className="eyebrow">Who we are</p>
-              <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 5vw, 3.8rem)", lineHeight: 1.02, color: "#35152F" }}>
-                Built for the way<br />people actually work.
+              <h2 aria-label="Built for the way people actually work." className="font-display tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 5vw, 3.8rem)", lineHeight: 1.02, color: "#35152F" }}>
+                <MaskedLines
+                  lines={[
+                    "Built for the way",
+                    <span key="l2">people <em style={{ fontStyle: "italic", color: "#A85D55" }}>actually</em> work.</span>,
+                  ]}
+                />
               </h2>
             </Reveal>
             <Reveal delay={0.12}>
@@ -346,9 +358,9 @@ export default function Home() {
           {/* POS */}
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <Reveal>
-              <p className="eyebrow">Restaurant management</p>
+              <p className="eyebrow">01 — Restaurant management</p>
               <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}>
-                Every order.<br />Every table.<br /><span style={{ color: "#D58A80" }}>Under control.</span>
+                Every order.<br />Every table.<br /><span className="u-draw" style={{ color: "#D58A80" }}>Under control.</span>
               </h2>
               <p className="mt-5 max-w-xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
                 A restaurant billing system designed to simplify daily operations, from offline-first billing and waiter ordering to kitchen ticket printing and GST-ready reporting.
@@ -405,9 +417,9 @@ export default function Home() {
           {/* LMS */}
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <Reveal>
-              <p className="eyebrow" style={{ color: "#C58B83" }}>Coming 2027</p>
+              <p className="eyebrow" style={{ color: "#C58B83" }}>02 — Coming 2027</p>
               <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}>
-                Bring your library<br />into a <span style={{ color: "#C58B83" }}>smarter era.</span>
+                Bring your library<br />into a <span className="highlight-sweep" style={{ color: "#C58B83" }}>smarter era.</span>
               </h2>
               <p className="mt-5 max-w-xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
                 A modern library management experience designed to help educational institutions organize resources and simplify library operations.
@@ -491,12 +503,19 @@ export default function Home() {
       </section>
 
       {/* SERVICES — pearl light section, expanding white rows */}
-      <section className="px-5 py-20 md:py-28" style={{ background: "#F7F0E8" }}>
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+      <section className="relative overflow-hidden px-5 py-20 md:py-28" style={{ background: "#F7F0E8" }}>
+        <ScrollWord className="absolute -left-6 bottom-4 text-[clamp(7rem,17vw,14rem)]">BUILD</ScrollWord>
+        <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
           <div className="self-start lg:sticky lg:top-28">
-            <p className="eyebrow">Services</p>
-            <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02, color: "#35152F" }}>
-              From the first idea<br />to the finished product.
+            <p className="eyebrow">03 — Services</p>
+            <h2 aria-label="From the first idea to the finished product." className="svc-heading font-display tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}>
+              {["From", "the", "first", "idea"].map((w) => (
+                <span key={w} className="svc-word" aria-hidden="true" style={{ color: "#B39A8F" }}>{w} </span>
+              ))}
+              <br aria-hidden="true" />
+              {["to", "the", "finished", "product."].map((w) => (
+                <span key={w} className="svc-word" aria-hidden="true" style={{ color: "#B39A8F" }}>{w} </span>
+              ))}
             </h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed" style={{ color: "#6E4A54" }}>
               Alongside our products, we design and build custom software for institutions and businesses — web platforms, court display systems and business software shaped around how you already work.
@@ -523,7 +542,7 @@ export default function Home() {
       <section className="px-5 py-20 md:py-28">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 max-w-3xl">
-            <p className="eyebrow">One system</p>
+            <p className="eyebrow">04 — One system</p>
             <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}>
               One experience.<br />Different ways to work.
             </h2>
@@ -593,7 +612,7 @@ export default function Home() {
       <section className="px-5 py-20 md:py-24" style={{ background: "#F7F0E8" }}>
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 max-w-3xl">
-            <p className="eyebrow">Why Penny Perks</p>
+            <p className="eyebrow">05 — Why Penny Perks</p>
             <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02, color: "#35152F" }}>
               Technology should solve problems.<br />Not create more.
             </h2>
@@ -631,7 +650,7 @@ export default function Home() {
           <Reveal>
             <div className="grid gap-10 rounded-[28px] p-8 md:p-12 lg:grid-cols-2 lg:gap-16" style={{ background: "linear-gradient(135deg,#542638,#35152F 60%)", border: "1px solid #63384E" }}>
               <div>
-                <p className="eyebrow">Careers</p>
+                <p className="eyebrow">06 — Careers</p>
                 <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", lineHeight: 1.02 }}>
                   Good ideas need<br />great people.
                 </h2>
@@ -673,8 +692,10 @@ export default function Home() {
       >
         <Reveal className="relative mx-auto max-w-4xl text-center">
           <p className="font-mono text-xs font-bold tracking-[0.2em]" style={{ color: "#F0D7CC" }}>START A PROJECT</p>
-          <h2 className="font-display tracking-tight text-4xl md:text-6xl mt-4" style={{ color: "#F7F0E8" }}>
-            Have an idea?<br />Let&apos;s make it real.
+          <h2 aria-label="Have an idea? Let's make it real." className="font-display tracking-tight text-4xl md:text-6xl mt-4" style={{ color: "#F7F0E8" }}>
+            <SplitChars text="Have an idea?" />
+            <br aria-hidden="true" />
+            <SplitChars text="Let's make it real." delay={0.22} />
           </h2>
           <p className="mt-5 text-lg" style={{ color: "#EAD9CE" }}>
             Tell us what you&apos;re looking to build. Let&apos;s explore how the right technology can help.

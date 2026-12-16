@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import api from "../services/api";
 import { Field, FormStatus, Select, TextInput, Textarea } from "../components/forms";
 import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
+import { ScrollWord } from "../components/Kinetic";
 import { isEmail, isNonEmpty, validateFile, apiErrorMessage } from "../lib/validate";
 import { COMPANY } from "../lib/content";
 
@@ -78,8 +79,9 @@ export default function Careers() {
         lead="Build software that small businesses actually love. We are a young team that ships fast, talks to customers, and owns what it builds. If that sounds like you, we'd like to hear from you."
       />
 
-      <section className="px-5 pb-16">
-        <div className="mx-auto max-w-7xl">
+      <section className="relative overflow-hidden px-5 pb-16">
+        <ScrollWord tone="dark" className="absolute -left-6 top-24 text-[clamp(7rem,17vw,14rem)]">GROW</ScrollWord>
+        <div className="relative mx-auto max-w-7xl">
           <SectionHeading title="Why join Penny Perks" />
           <div className="grid items-stretch gap-6 lg:grid-cols-[0.85fr_1.5fr]">
             <Reveal dir="left">

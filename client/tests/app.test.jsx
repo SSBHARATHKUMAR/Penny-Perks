@@ -56,7 +56,7 @@ describe("validation helpers", () => {
 describe("public site", () => {
   it("renders the homepage hero and CTAs", async () => {
     renderAt("/");
-    expect(await screen.findByRole("heading", { name: /Technology that makes business flow/i })).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: /Technology that moves business forward/i })).toBeTruthy();
     expect(screen.getAllByText(/Explore our products/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/restaurant outlets running Penny Perks POS/i)).toBeTruthy();
     // No custom cursor system anywhere in the rendered tree.
