@@ -50,6 +50,7 @@ export default function Technology() {
             <PhotoFigure
               direction="left"
               parallax={2}
+              pattern="zoom"
               src="/images/workflow-devices.jpg"
               alt="Workflow and operations screens across a monitor, laptop, tablets and a phone on a dark desk — illustrative preview."
               caption="Illustrative multi-device setup — the outlet PC, counter screens and phones stay in sync when internet is available, and keep working when it isn't."
@@ -96,6 +97,7 @@ export default function Technology() {
               caption="Illustrative photo — engineered, tested and shipped by our own team, then supported locally."
               direction="left"
               parallax={1}
+              pattern="drift"
               tilt
               imgClassName="aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[320px]"
             />

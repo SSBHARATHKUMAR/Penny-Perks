@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
+import { OutlinedWord } from "../components/Kinetic";
 import PosCinematicStory from "../components/PosCinematicStory";
 import { Card, ProductCard } from "../components/Card";
 import { LmsConceptVisual, PosBillingVisual } from "../components/ProductVisuals";
@@ -258,6 +259,7 @@ export function PosPage() {
             <PhotoFigure
               direction="up"
               parallax={1}
+              pattern="drift"
               tilt
               src="/images/dashboard-devices.jpg"
               alt="Sales dashboard with revenue charts and product performance shown across a monitor, tablet and phone — illustrative preview."
@@ -295,8 +297,9 @@ export function PosPage() {
         </div>
       </section>
 
-      <section className="px-5 pb-20">
-        <div className="mx-auto max-w-7xl">
+      <section className="relative overflow-hidden px-5 pb-20">
+        <OutlinedWord tone="dark" className="absolute -right-6 top-2 text-[clamp(7rem,17vw,14rem)]">ORDER</OutlinedWord>
+        <div className="relative mx-auto max-w-7xl">
           <SectionHeading eyebrow="Illustrative interface previews" title="Up close: counter, phone and kitchen" />
           <div className="grid gap-6 md:grid-cols-3">
             {POS_CLOSEUPS.map((c, i) => (
@@ -311,6 +314,7 @@ export function PosPage() {
                   badge="ILLUSTRATIVE PREVIEW"
                   direction={c.direction}
                   parallax={1}
+                  pattern={["drift", "zoom", "parallax"][i] || "parallax"}
                   imgClassName="aspect-[4/3]"
                 />
               </Reveal>
@@ -358,6 +362,7 @@ export function LmsPage() {
             <PhotoFigure
               direction="left"
               parallax={1}
+              pattern="mask"
               src="/images/lms-dashboard.jpg"
               alt="Penny Perks LMS conceptual preview: a librarian dashboard with book collections, totals and an issue-and-return station, beside a student portal tablet in a library. Planned for 2027."
               badge="CONCEPT PREVIEW · COMING 2027"
@@ -368,8 +373,9 @@ export function LmsPage() {
           <Reveal delay={0.1}><LmsPreview /></Reveal>
         </div>
       </section>
-      <section className="px-5 pb-20">
-        <div className="mx-auto max-w-7xl">
+      <section className="relative overflow-hidden px-5 pb-20">
+        <OutlinedWord tone="dark" className="absolute -left-6 top-16 text-[clamp(7rem,17vw,14rem)]">GROW</OutlinedWord>
+        <div className="relative mx-auto max-w-7xl">
           <SectionHeading eyebrow="Concept preview — Coming 2027" title="For students and librarians" />
           <div className="grid gap-6 md:grid-cols-2">
             <Reveal dir="left">
@@ -383,6 +389,7 @@ export function LmsPage() {
                 badge="CONCEPT PREVIEW · 2027"
                 direction="left"
                 parallax={1}
+                pattern="zoom"
                 imgClassName="aspect-[4/3]"
               />
             </Reveal>
@@ -397,6 +404,7 @@ export function LmsPage() {
                 badge="CONCEPT PREVIEW · 2027"
                 direction="right"
                 parallax={1}
+                pattern="drift"
                 tilt
                 imgClassName="aspect-[4/3]"
               />

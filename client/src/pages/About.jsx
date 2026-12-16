@@ -44,6 +44,7 @@ export default function About() {
             <PhotoFigure
               direction="right"
               parallax={1}
+              pattern="zoom"
               src="/images/network-isometric.jpg"
               alt="Glass blocks connected by streams of light on dark platforms — illustrative artwork of connected systems."
               caption="Illustrative artwork — connected systems that keep people, counters and classrooms in sync."

@@ -5,14 +5,16 @@ import { ArrowRight, Check, Lock, ChevronDown, Printer } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
-import { PhotoFigure, Reveal, SectionHeading, Seo, StatCounter } from "../components/ui";
+import { MaskedImageSwap, Reveal, SectionBridge, SectionHeading, Seo, StatCounter } from "../components/ui";
 import { PosCinematicScene } from "../components/PosCinematicStory";
-import { LmsConceptVisual } from "../components/ProductVisuals";
+import { LmsConceptVisual, PosMiniPanel } from "../components/ProductVisuals";
 import { Card } from "../components/Card";
 import { FUTURE_PRODUCTS, LMS, POS, WHY } from "../lib/content";
 import WorkCarousel from "../components/WorkCarousel";
 import SupportMarquee from "../components/SupportMarquee";
-import { MaskedLines, ScrollWord, SplitChars } from "../components/Kinetic";
+import { ItalicEmphasis, MaskedLines, ScrollWord, SplitChars } from "../components/Kinetic";
+import { ShowcaseStage } from "../components/ProductShowcase";
+import HorizontalStory from "../components/HorizontalStory";
 import { usePrefersReducedMotion } from "../motion/primitives";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -142,18 +144,26 @@ export default function Home() {
     try { sessionStorage.setItem("pp_intro", "1"); } catch { /* private mode */ }
   };
 
-  /* Hero entrance timeline (starts after the intro overlay leaves). */
+  /* Hero entrance timeline (starts after the intro overlay leaves).
+     Choreography: gradient appears → label clip reveal → heading lines →
+     italic word scales → support copy words → visual clip-path →
+     independent layers settle → CTA stagger. */
   useEffect(() => {
     if (!introDone || reduced) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-      tl.fromTo(".hero-line-inner", { yPercent: 115 }, { yPercent: 0, duration: 1.1, stagger: 0.14 }, 0)
-        .fromTo(".hero-italic", { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.5)" }, 0.62)
-        .fromTo(".hero-fade", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75 }, 0.2)
-        .fromTo(".hero-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.85 }, 0.7)
-        .fromTo(".hero-glow", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1.7, ease: "power2.out" }, 0.45)
-        .fromTo(".hero-mock", { y: 64, opacity: 0, rotateX: 9, clipPath: "inset(0 0 100% 0)" }, { y: 0, opacity: 1, rotateX: 0, clipPath: "inset(0 0 0% 0)", duration: 1.3 }, 0.55)
-        .fromTo(".hero-cta", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, stagger: 0.14 }, 1.05);
+      const bg = heroRef.current?.querySelector(".hero-bg");
+      if (bg) {
+        tl.fromTo(bg, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 1.25, ease: "power2.out" }, 0);
+      }
+      tl.fromTo(".hero-fade", { yPercent: 118, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8 }, 0.2)
+        .fromTo(".hero-line-inner", { yPercent: 115 }, { yPercent: 0, duration: 1.05, stagger: 0.12 }, 0.32)
+        .fromTo(".hero-italic", { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: "power3.out" }, 0.76)
+        .fromTo(".hero-sub-word", { yPercent: 118, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.55, stagger: 0.035, ease: "power3.out" }, 0.8)
+        .fromTo(".hero-glow", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1.7, ease: "power2.out" }, 0.62)
+        .fromTo(".hero-mock", { y: 64, opacity: 0, rotateX: 9, clipPath: "inset(0 0 100% 0)" }, { y: 0, opacity: 1, rotateX: 0, clipPath: "inset(0 0 0% 0)", duration: 1.3 }, 0.68)
+        .fromTo(".hero-deco", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 1.15, ease: "power2.out" }, 0.9)
+        .fromTo(".hero-cta", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, stagger: 0.12 }, 1.2);
     }, heroRef);
     return () => ctx.revert();
   }, [introDone, reduced]);
@@ -163,20 +173,29 @@ export default function Home() {
     if (reduced) return;
     const ctx = gsap.context(() => {
       if (mockScrollRef.current) {
-        // Apple-style: product starts angled/foreshortened, rotates flat as you scroll into the hero.
+        // Product starts gently angled/foreshortened and settles flat as you scroll in.
         gsap.fromTo(
           mockScrollRef.current,
-          { rotationX: 10, scale: 0.95, y: 36 },
+          { rotationX: 8, scale: 0.97, y: 28 },
           {
             rotationX: 0, scale: 1, y: 0, ease: "none",
             scrollTrigger: { trigger: heroRef.current, start: "top 90%", end: "top 25%", scrub: 0.8 },
           }
         );
       }
-      if (mockRef.current) {
-        gsap.to(mockRef.current, {
-          y: -24, ease: "none",
+      const recede = heroRef.current?.querySelector(".hero-visual-recede");
+      if (recede) {
+        // Natural scroll transition: the whole visual recedes slightly as the story takes over.
+        gsap.to(recede, {
+          y: -30, scale: 0.94, opacity: 0.92, ease: "none",
           scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.7 },
+        });
+      }
+      const deco = heroRef.current?.querySelector(".hero-deco");
+      if (deco) {
+        gsap.to(deco, {
+          y: 26, ease: "none",
+          scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.9 },
         });
       }
       if (headRef.current) {
@@ -208,7 +227,7 @@ export default function Home() {
           scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 },
         });
       });
-    });
+    }, heroRef);
     return () => ctx.revert();
   }, [reduced]);
 
@@ -260,11 +279,15 @@ export default function Home() {
       <AnimatePresence>{!introDone && <IntroOverlay onFinish={finishIntro} />}</AnimatePresence>
 
       {/* HERO */}
-      <section ref={heroRef} className="hero-aurora spotlight spotlight-animated relative overflow-hidden px-5 pt-36 pb-16 md:pt-44 md:pb-24 flex flex-col justify-center lg:min-h-[100svh]">
+      <section ref={heroRef} className="hero-shell spotlight spotlight-animated relative overflow-hidden px-5 pt-36 pb-16 md:pt-44 md:pb-24 flex flex-col justify-center lg:min-h-[100svh]">
+        {/* Living Aurora gradient layer — fades in first, then drifts slowly */}
+        <div className="hero-bg hero-aurora" aria-hidden="true" />
         {/* illumination layer (CSS gradient in .spotlight::before) */}
-        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2">
+        <div className="relative z-[2] mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2">
           <div ref={headRef} style={{ willChange: "transform" }}>
-            <p className="eyebrow hero-fade">Digital experiences · Software · Innovation</p>
+            <span className="hero-label-mask">
+              <span className="eyebrow hero-fade" style={{ display: "block" }}>Digital experiences · Software · Innovation</span>
+            </span>
             <h1
               aria-label="Technology that moves business forward."
               className="font-display leading-[0.98] mt-5"
@@ -275,7 +298,11 @@ export default function Home() {
               <span className="hero-line" aria-hidden="true"><span className="hero-line-inner">business forward.</span></span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed hero-sub" style={{ color: "#EAD9CE" }}>
-              Thoughtful digital products and software experiences built around the way businesses work.
+              {"Thoughtful digital products and software experiences built around the way businesses work.".split(" ").map((w, i, arr) => (
+                <span key={i} className="hero-sub-mask">
+                  <span className="hero-sub-word">{w}{i < arr.length - 1 ? "\u00A0" : ""}</span>
+                </span>
+              ))}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <span className="hero-cta inline-block">
@@ -289,21 +316,30 @@ export default function Home() {
             </div>
           </div>
           <div ref={mockRef} className="hero-mock relative" style={{ perspective: 1200 }}>
-            <div
-              ref={glowRef}
-              className="hero-glow pointer-events-none absolute -inset-8 rounded-[40px]"
-              aria-hidden="true"
-              style={{ background: "radial-gradient(55% 55% at 50% 42%, rgba(213, 138, 128,0.20), rgba(197, 139, 131,0.10) 55%, transparent 78%)" }}
-            />
-            <div ref={mockScrollRef} className="relative" style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
-              <div ref={mouseRef} style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
-                <div className="h-[430px] sm:h-[500px] lg:h-[540px]"><PosCinematicScene finalState /></div>
+            <span className="hero-deco" aria-hidden="true">FLOW</span>
+            <div className="hero-visual-recede relative">
+              <div
+                ref={glowRef}
+                className="hero-glow pointer-events-none absolute -inset-8 rounded-[40px]"
+                aria-hidden="true"
+                style={{ background: "radial-gradient(55% 55% at 50% 42%, rgba(213, 138, 128,0.20), rgba(197, 139, 131,0.10) 55%, transparent 78%)" }}
+              />
+              <div ref={mockScrollRef} className="relative" style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
+                <div ref={mouseRef} style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
+                  <div className="h-[430px] sm:h-[500px] lg:h-[540px]"><PosCinematicScene finalState /></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
       </section>
+
+      <SectionBridge
+        from="linear-gradient(115deg,#35152F 0%,#542638 38%,#793B58 68%,#D58A80 100%)"
+        to="#F7F0E8"
+        variant="curve"
+      />
 
             {/* INTRO — pearl editorial section with verified information + stats */}
       <section className="relative overflow-hidden px-5 py-20 md:py-28" style={{ background: "#F7F0E8" }}>
@@ -316,7 +352,7 @@ export default function Home() {
                 <MaskedLines
                   lines={[
                     "Built for the way",
-                    <span key="l2">people <em style={{ fontStyle: "italic", color: "#A85D55" }}>actually</em> work.</span>,
+                    <span key="l2">people <ItalicEmphasis tone="light" delay={0.22}>actually</ItalicEmphasis> work.</span>,
                   ]}
                 />
               </h2>
@@ -344,6 +380,8 @@ export default function Home() {
       {/* STARTUP SUPPORT — official program logos */}
       <SupportMarquee />
 
+      <SectionBridge from="#F7F0E8" to="#35152F" variant="fade" />
+
       {/* MARQUEE — technology strip (pause on hover) */}
       <section className="marquee-hover overflow-hidden py-5" style={{ borderBottom: "1px solid #63384E" }} aria-label="Technology highlights">
         <div className="marquee marquee-slow font-mono text-sm tracking-widest" style={{ color: "#C58B83", opacity: 0.85 }}>
@@ -358,14 +396,24 @@ export default function Home() {
       </section>
 
       {/* PRODUCT SHOWCASE — alternating editorial rows */}
-      <section className="px-5 py-20 md:py-28">
+      <section className="relative overflow-hidden px-5 py-20 md:py-28">
         <div className="mx-auto max-w-7xl space-y-24 md:space-y-32">
-          {/* POS */}
+          {/* POS — visual reveals first, outlined CONTROL sits behind, ticket layer drifts slower */}
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <Reveal>
+            <Reveal delay={0.18}>
               <p className="eyebrow">01 — Restaurant management</p>
-              <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}>
-                Every order.<br />Every table.<br /><span className="u-draw" style={{ color: "#D58A80" }}>Under control.</span>
+              <h2
+                aria-label="Every order. Every table. Under control."
+                className="font-display font-black tracking-tight mt-4"
+                style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}
+              >
+                <MaskedLines
+                  lines={[
+                    "Every order.",
+                    "Every table.",
+                    <ItalicEmphasis key="control" tone="dark" delay={0.34}>Under control.</ItalicEmphasis>,
+                  ]}
+                />
               </h2>
               <p className="mt-5 max-w-xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
                 A restaurant billing system designed to simplify daily operations, from offline-first billing and waiter ordering to kitchen ticket printing and GST-ready reporting.
@@ -401,30 +449,42 @@ export default function Home() {
                 <span className="badge badge-brand">{POS.badge}</span>
               </div>
             </Reveal>
-            <div data-parallax>
-              <Reveal clip delay={0.12}>
-                <Link to="/products/pos" className="pos-showcase-media group relative block overflow-hidden rounded-2xl transition-transform duration-500 hover:scale-[1.015]" style={{ border: "1px solid #63384E" }} aria-label="Explore Penny Perks POS">
-                  <img
-                    src="/images/pos-billing.jpg"
-                    alt="Penny Perks POS billing screen on a restaurant counter monitor — menu items, a Table 04 bill with GST and a KOT button — beside a tablet quick-order screen. Illustrative preview."
-                    className="block h-[300px] w-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="showcase-badge absolute bottom-4 left-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest" style={{ background: "rgba(53, 21, 47,0.78)", color: "#D58A80", border: "1px solid rgba(213, 138, 128,0.5)", backdropFilter: "blur(6px)" }}>
-                    ILLUSTRATIVE PREVIEW
-                  </span>
-                </Link>
-              </Reveal>
-            </div>
+            <ShowcaseStage
+              word="CONTROL"
+              tone="dark"
+              floatClassName="bottom-6 -left-4 hidden w-[190px] lg:block"
+              secondary={<PosMiniPanel />}
+            >
+              <Link to="/products/pos" className="pos-showcase-media group relative block overflow-hidden rounded-[22px] transition-transform duration-500 hover:scale-[1.012]" style={{ border: "1px solid #63384E" }} aria-label="Explore Penny Perks POS">
+                <img
+                  src="/images/pos-billing.jpg"
+                  alt="Penny Perks POS billing screen on a restaurant counter monitor — menu items, a Table 04 bill with GST and a KOT button — beside a tablet quick-order screen. Illustrative preview."
+                  className="block h-[300px] w-full object-cover sm:h-[340px]"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="showcase-badge absolute bottom-4 left-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest" style={{ background: "rgba(53, 21, 47,0.78)", color: "#D58A80", border: "1px solid rgba(213, 138, 128,0.5)", backdropFilter: "blur(6px)" }}>
+                  ILLUSTRATIVE PREVIEW
+                </span>
+              </Link>
+            </ShowcaseStage>
           </div>
 
-          {/* LMS */}
+          {/* LMS — concept visual leads, panels stagger, outlined LEARN behind */}
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <Reveal>
+            <Reveal delay={0.18}>
               <p className="eyebrow" style={{ color: "#C58B83" }}>02 — Coming 2027</p>
-              <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}>
-                Bring your library<br />into a <span className="highlight-sweep" style={{ color: "#C58B83" }}>smarter era.</span>
+              <h2
+                aria-label="Bring your library into a smarter era."
+                className="font-display font-black tracking-tight mt-4"
+                style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}
+              >
+                <MaskedLines
+                  lines={[
+                    "Bring your library",
+                    <span key="lms-l2">into a <span className="highlight-sweep" style={{ color: "#C58B83" }}>smarter era.</span></span>,
+                  ]}
+                />
               </h2>
               <p className="mt-5 max-w-xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
                 A modern library management experience designed to help educational institutions organize resources and simplify library operations.
@@ -456,13 +516,11 @@ export default function Home() {
                 </Link>
               </div>
             </Reveal>
-            <div data-parallax className="lg:order-first">
-              <Reveal clip delay={0.12}>
-                <Link to="/products/lms" className="block transition-transform duration-500 hover:scale-[1.015]" aria-label="Join the Penny Perks LMS early access list">
-                  <LmsConceptVisual />
-                </Link>
-              </Reveal>
-            </div>
+            <ShowcaseStage word="LEARN" tone="dark" reverse className="lg:order-first">
+              <Link to="/products/lms" className="block transition-transform duration-500 hover:scale-[1.012]" aria-label="Join the Penny Perks LMS early access list">
+                <LmsConceptVisual />
+              </Link>
+            </ShowcaseStage>
           </div>
 
           {/* What's next */}
@@ -487,25 +545,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* VISUAL TRANSITION — one connected ecosystem, into services */}
+      {/* VISUAL TRANSITION — one connected setup, mask-wiping between related previews */}
       <section className="px-5 pb-20 md:pb-24" aria-label="One connected setup across counter, kitchen and phone screens">
         <div className="mx-auto max-w-7xl">
           <Reveal>
-            <PhotoFigure
+            <MaskedImageSwap
               src="/images/home-transition.jpg"
               webpSrc="/images/home-transition.webp"
               srcSet="/images/home-transition-700.jpg 700w, /images/home-transition.jpg 1200w"
               sizes="(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1200px"
               alt="Wide view of the same order workflow across a counter monitor, tablets and phones on a dark desk — illustrative preview."
+              revealSrc="/images/order-analytics.jpg"
+              revealAlt="Order board and analytics screens across a counter monitor, tablets and phones — illustrative preview."
               caption="One connected setup — counter, kitchen and phone views of the same order, in sync."
               badge="ILLUSTRATIVE PREVIEW"
-              direction="up"
-              parallax={2}
-              imgClassName="aspect-[21/9] object-[50%_30%]"
+              imgClassName="aspect-[16/10] md:aspect-[21/9]"
+              objectPosition="50% 35%"
             />
           </Reveal>
         </div>
       </section>
+
+      <SectionBridge from="#35152F" to="#F7F0E8" variant="curve" />
 
       {/* SERVICES — pearl light section, expanding white rows */}
       <section className="relative overflow-hidden px-5 py-20 md:py-28" style={{ background: "#F7F0E8" }}>
@@ -542,76 +603,95 @@ export default function Home() {
         </div>
       </section>
 
-      
-            {/* PRODUCT EXPERIENCE — one workflow across devices */}
-      <section className="px-5 py-20 md:py-28">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-12 max-w-3xl">
-            <p className="eyebrow">04 — One system</p>
-            <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}>
-              One experience.<br />Different ways to work.
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed" style={{ color: "#C4A094" }}>
-              The same order flows from the waiter&apos;s phone to the kitchen display to the bill — on every device, in sync.
-            </p>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {/* Counter */}
-            <Reveal>
-              <div className="card card-static p-5 h-full">
-                <div data-parallax className="exp-media exp-counter relative h-[210px] overflow-hidden rounded-2xl" style={{ border: "1px solid #63384E" }}>
-                  <img
-                    src="/images/order-analytics.jpg"
-                    alt="Order board and analytics screens across a counter monitor, tablets and phones — illustrative preview."
-                    className="absolute inset-0 h-full w-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <h3 className="font-display text-xl font-bold mt-5">At the counter</h3>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: "#C4A094" }}>Billing that keeps moving offline, with GST-ready reports at day close.</p>
+      <SectionBridge from="#F7F0E8" to="#35152F" variant="curve" />
+
+      {/* HORIZONTAL STORY — one workflow across counter, phone and kitchen */}
+      <HorizontalStory
+        eyebrow="04 — One system"
+        title="One experience. Different ways to work."
+        footerNote="The same order flows from the waiter's phone to the kitchen display to the bill — on every device, in sync."
+        items={[
+          {
+            no: "01",
+            title: "At the counter",
+            metric: "Offline-first",
+            text: "Billing keeps moving offline, with GST-ready reports at day close.",
+            media: (
+              <div className="exp-media exp-counter relative h-[200px] overflow-hidden">
+                <img
+                  src="/images/order-analytics.jpg"
+                  alt="Order board and analytics screens across a counter monitor, tablets and phones — illustrative preview."
+                  className="absolute inset-0 h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-            </Reveal>
-            {/* Waiter phone */}
-            <Reveal delay={0.1}>
-              <div className="card card-static p-5 h-full">
-                <div data-parallax className="exp-media exp-waiter relative h-[210px] overflow-hidden rounded-2xl" style={{ border: "1px solid #63384E" }}>
-                  <img
-                    src="/images/phones-ordering.jpg"
-                    alt="Smartphones showing food ordering, activity and analytics screens — illustrative preview of phone-based ordering."
-                    className="absolute inset-0 h-full w-full object-cover object-center"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <h3 className="font-display text-xl font-bold mt-5">In the waiter&apos;s hand</h3>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: "#C4A094" }}>Orders taken at the table, sent in seconds — no running back to the counter.</p>
+            ),
+          },
+          {
+            no: "02",
+            title: "In the waiter's hand",
+            metric: "Table-side",
+            text: "Orders taken at the table, sent in seconds — no running back to the counter.",
+            media: (
+              <div className="exp-media exp-waiter relative h-[200px] overflow-hidden">
+                <img
+                  src="/images/phones-ordering.jpg"
+                  alt="Smartphones showing food ordering, activity and analytics screens — illustrative preview of phone-based ordering."
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-            </Reveal>
-            {/* Kitchen display */}
-            <Reveal delay={0.2}>
-              <div className="card card-static p-5 h-full">
-                <div data-parallax className="flex h-[210px] items-center justify-center rounded-2xl" style={{ background: "linear-gradient(160deg,#542638,#35152F)", border: "1px solid #63384E" }} aria-hidden="true">
-                  <div className="w-[80%] max-w-[220px] rounded-xl border p-1.5" style={{ background: "#30212A", borderColor: "#7A5568", boxShadow: "0 18px 30px rgba(0,0,0,0.5)" }}>
-                    <div className="rounded-lg p-3" style={{ background: "#30212A" }}>
-                      <p className="k-line flex items-center gap-1.5 text-[0.6rem] font-bold tracking-widest" style={{ color: "#C58B83" }}>
-                        <Printer size={11} /> KITCHEN · TABLE 4
-                      </p>
-                      <p className="k-line k-line-2 mt-2 font-mono text-[0.66rem]" style={{ color: "#F7F0E8" }}>1× Masala Dosa</p>
-                      <p className="k-line k-line-3 font-mono text-[0.66rem]" style={{ color: "#F7F0E8" }}>1× Filter Coffee</p>
-                      <span className="k-ready mt-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.62rem] font-bold" style={{ background: "#D58A80", color: "#35152F" }}>
-                        <Check size={10} strokeWidth={3} /> Ready
-                      </span>
-                    </div>
+            ),
+          },
+          {
+            no: "03",
+            title: "In the kitchen",
+            metric: "Auto KOT",
+            text: "Tickets print automatically and move from preparing to ready, in view of the team.",
+            media: (
+              <div
+                className="flex h-[200px] items-center justify-center"
+                style={{ background: "linear-gradient(160deg,#542638,#35152F)" }}
+                aria-hidden="true"
+              >
+                <div className="w-[72%] max-w-[220px] rounded-xl border p-1.5" style={{ background: "#30212A", borderColor: "#7A5568", boxShadow: "0 18px 30px rgba(0,0,0,0.5)" }}>
+                  <div className="rounded-lg p-3" style={{ background: "#30212A" }}>
+                    <p className="k-line flex items-center gap-1.5 text-[0.6rem] font-bold tracking-widest" style={{ color: "#C58B83" }}>
+                      <Printer size={11} /> KITCHEN · TABLE 4
+                    </p>
+                    <p className="k-line k-line-2 mt-2 font-mono text-[0.66rem]" style={{ color: "#F7F0E8" }}>1× Masala Dosa</p>
+                    <p className="k-line k-line-3 font-mono text-[0.66rem]" style={{ color: "#F7F0E8" }}>1× Filter Coffee</p>
+                    <span className="k-ready mt-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.62rem] font-bold" style={{ background: "#D58A80", color: "#35152F" }}>
+                      <Check size={10} strokeWidth={3} /> Ready
+                    </span>
                   </div>
                 </div>
-                <h3 className="font-display text-xl font-bold mt-5">In the kitchen</h3>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: "#C4A094" }}>Tickets print automatically and move from preparing to ready, in view of the team.</p>
               </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+            ),
+          },
+          {
+            no: "04",
+            title: "At day close",
+            metric: "GST-ready",
+            text: "Sales and orders roll up into reports that make day close simpler to review.",
+            media: (
+              <div className="exp-media relative h-[200px] overflow-hidden">
+                <img
+                  src="/images/dashboard-devices.jpg"
+                  alt="Sales dashboard with revenue charts and product performance shown across a monitor, tablet and phone — illustrative preview."
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ),
+          },
+        ]}
+      />
+
+      <SectionBridge from="#35152F" to="#F7F0E8" variant="curve" />
 
 {/* WHY — pearl light section, white cards */}
       <section className="px-5 py-20 md:py-24" style={{ background: "#F7F0E8" }}>
@@ -619,7 +699,7 @@ export default function Home() {
           <div className="mb-12 max-w-3xl">
             <p className="eyebrow">05 — Why Penny Perks</p>
             <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02, color: "#35152F" }}>
-              Technology should solve problems.<br />Not create more.
+              Technology should solve problems.<br /><ItalicEmphasis tone="light" delay={0.15}>Not create more.</ItalicEmphasis>
             </h2>
             <p className="mt-5 text-lg leading-relaxed" style={{ color: "#6E4A54" }}>
               We build with our users — at their counters and in their classrooms — software that is simple, affordable and built for how Indian businesses actually work.
@@ -636,6 +716,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <SectionBridge from="#F7F0E8" to="#35152F" variant="slant" />
 
       {/* FEATURED WORK — draggable carousel */}
       <section className="px-5 pb-24">
@@ -657,7 +739,7 @@ export default function Home() {
               <div>
                 <p className="eyebrow">06 — Careers</p>
                 <h2 className="font-display font-black tracking-tight mt-4" style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", lineHeight: 1.02 }}>
-                  Good ideas need<br />great people.
+                  Good ideas need<br /><ItalicEmphasis tone="dark" delay={0.2}>great people.</ItalicEmphasis>
                 </h2>
                 <p className="mt-5 max-w-md text-lg leading-relaxed" style={{ color: "#C4A094" }}>
                   Interested in building useful technology and solving real-world problems? Explore opportunities to grow with Penny Perks.
@@ -690,10 +772,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FINAL CTA — Aurora Wine secondary gradient */}
+      {/* FINAL CTA — living Aurora gradient */}
       <section
-        className="relative overflow-hidden px-5 py-24 md:py-32"
-        style={{ background: "var(--grad-secondary)" }}
+        className="aurora-living spotlight relative overflow-hidden px-5 py-24 md:py-32"
       >
         <Reveal className="relative mx-auto max-w-4xl text-center">
           <p className="font-mono text-xs font-bold tracking-[0.2em]" style={{ color: "#F0D7CC" }}>START A PROJECT</p>

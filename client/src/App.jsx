@@ -1,11 +1,15 @@
 import React, { Suspense, useEffect, useRef } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SiteLayout from "./components/SiteLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Career from "./pages/Career";
 import NotFound from "./pages/NotFound";
 import { usePrefersReducedMotion } from "./motion/primitives";
+
+gsap.registerPlugin(ScrollTrigger);
 
 // Route-level code splitting for everything except the homepage shell.
 const Home = React.lazy(() => import("./pages/Home"));
@@ -92,11 +96,14 @@ function App() {
         if (disposed) return;
         lenis = new LenisCtor({ duration: 1.15, smoothWheel: true });
         lenisRef.current = lenis;
+        // Keep GSAP ScrollTrigger in step with Lenis' smoothed scroll position.
+        lenis.on("scroll", ScrollTrigger.update);
         const loop = (time) => {
           lenis.raf(time);
           raf = requestAnimationFrame(loop);
         };
         raf = requestAnimationFrame(loop);
+        ScrollTrigger.refresh();
       } catch {
         lenis = null; // native scrolling remains fully usable
       }
@@ -104,6 +111,7 @@ function App() {
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
+      try { lenis?.off?.("scroll", ScrollTrigger.update); } catch { /* noop */ }
       try { lenis?.destroy(); } catch { /* already gone */ }
       lenisRef.current = null;
     };
@@ -114,10 +122,17 @@ function App() {
     if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
   }, []);
 
-  /* New page → start at the top (instant, no animated jump). */
+  /* New page → start at the top (instant, no animated jump) and let
+     ScrollTrigger recalculate once the route's lazy content has mounted. */
   useEffect(() => {
     if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true });
     else window.scrollTo(0, 0);
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const timer = setTimeout(() => ScrollTrigger.refresh(), 260);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+    };
   }, [location.pathname]);
 
   return (

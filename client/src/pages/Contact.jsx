@@ -42,6 +42,7 @@ export default function Contact() {
                 badge="ILLUSTRATIVE PREVIEW"
                 direction="up"
                 parallax={1}
+                pattern="mask"
                 imgClassName="aspect-[4/3]"
               />
             </Reveal>

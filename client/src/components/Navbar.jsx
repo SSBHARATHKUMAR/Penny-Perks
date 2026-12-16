@@ -88,6 +88,9 @@ export default function Navbar() {
   const location = useLocation();
   const { user } = useAuth();
   const reduced = usePrefersReducedMotion();
+  const menuButtonRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const drawerRef = useRef(null);
 
   useEffect(() => { setOpen(false); }, [location.pathname]);
 
@@ -95,6 +98,42 @@ export default function Navbar() {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [open]);
+
+  /* Mobile drawer: Escape closes, focus moves in on open and returns to the
+     trigger on close, and Tab stays inside the dialog while it is open. */
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const focusTimer = setTimeout(() => closeButtonRef.current?.focus(), 80);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      clearTimeout(focusTimer);
+      const active = document.activeElement;
+      if (active === document.body || drawerRef.current?.contains(active)) {
+        requestAnimationFrame(() => menuButtonRef.current?.focus());
+      }
+    };
+  }, [open]);
+
+  const onDrawerKeyDown = (e) => {
+    if (e.key !== "Tab") return;
+    const root = drawerRef.current;
+    if (!root) return;
+    const nodes = root.querySelectorAll('a[href], button:not([disabled])');
+    if (!nodes.length) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
 
   const compactRef = useRef(false);
   useEffect(() => {
@@ -151,11 +190,13 @@ export default function Navbar() {
           >
             {/* Mobile menu toggle */}
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold lg:hidden"
+              aria-controls="mobile-menu"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors duration-200 hover:bg-[rgba(213,138,128,0.12)] lg:hidden"
               style={{ borderColor: "#C58B83", color: "#542638", background: "transparent" }}
             >
               {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
@@ -234,15 +275,18 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="mobile-menu"
+            ref={drawerRef}
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
             className="fixed inset-0 z-[60] overflow-y-auto lg:hidden"
-            style={{ background: "rgba(36, 16, 31,0.98)" }}
+            style={{ background: "linear-gradient(165deg, rgba(36, 16, 31,0.99) 0%, rgba(53, 21, 47,0.99) 100%)" }}
             initial={{ opacity: 0, y: reduced ? 0 : -14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reduced ? 0 : -10 }}
             transition={{ duration: reduced ? 0.12 : 0.4, ease: [0.22, 1, 0.36, 1] }}
+            onKeyDown={onDrawerKeyDown}
           >
             <div className="mx-auto max-w-6xl px-5 pb-16 pt-5">
               <div className="flex items-center justify-between">
@@ -253,10 +297,11 @@ export default function Navbar() {
                   </span>
                 </span>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
-                  className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold"
+                  className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-transform duration-200 active:scale-95"
                   style={{ background: "#D58A80", color: "#35152F" }}
                 >
                   <X size={17} aria-hidden /> Close

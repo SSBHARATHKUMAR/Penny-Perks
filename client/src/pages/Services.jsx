@@ -4,7 +4,8 @@ import { ArrowRight, Globe, MonitorPlay, Workflow } from "lucide-react";
 
 const SERVICE_ICONS = [Globe, MonitorPlay, Workflow];
 import { motion, useInView } from "framer-motion";
-import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
+import { PhotoFigure, Reveal, SectionHeading, Seo, PageHero } from "../components/ui";
+import HorizontalStory from "../components/HorizontalStory";
 import { usePrefersReducedMotion } from "../motion/primitives";
 import { SERVICES } from "../lib/content";
 
@@ -12,6 +13,7 @@ export default function Services() {
   const reduced = usePrefersReducedMotion();
   const listRef = useRef(null);
   const listInView = useInView(listRef, { once: true, amount: 0.3 });
+
   return (
     <>
       <Seo title="Services" description="Alongside our products, we design and build custom software for institutions and businesses." />
@@ -51,7 +53,6 @@ export default function Services() {
                   Talk to us <ArrowRight size={15} aria-hidden />
                 </Link>
               </div>
-              
             </Reveal>
             );
           })}
@@ -60,6 +61,7 @@ export default function Services() {
           <PhotoFigure
             direction="up"
             parallax={1}
+            pattern="zoom"
             src="/images/design-system.jpg"
             alt="A designer's desk with a large monitor showing mobile app designs and flows, colour swatches in Midnight Navy, Ice Blue and Soft Lavender — illustrative photo."
             caption="Designed and built end to end — interfaces shaped around how your team already works."
@@ -68,53 +70,75 @@ export default function Services() {
         </Reveal>
         </div>
       </section>
-      <section className="px-5 pb-16">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading eyebrow="How we work" title="From the first idea to a working product" />
-          <div className="grid gap-6 md:grid-cols-3">
-            <Reveal dir="left">
+
+      {/* Horizontal storytelling — process panels travel sideways as you scroll */}
+      <HorizontalStory
+        eyebrow="How we work"
+        title="From the first idea to a working product"
+        items={[
+          {
+            no: "01",
+            kicker: "Step one",
+            title: "Design",
+            metric: "Flows → screens",
+            text: "Flows and screens shaped around how your team already works, reviewed with you before a line of code is written.",
+            media: (
               <PhotoFigure
                 src="/images/design-close.jpg"
                 webpSrc="/images/design-close.webp"
                 srcSet="/images/design-close-700.jpg 700w, /images/design-close.jpg 1200w"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                sizes="(max-width: 900px) 86vw, 42vw"
                 alt="Close-up of a design tool on a large monitor showing mobile app flows and components — illustrative photo."
-                caption="Design — flows and screens shaped around how your team already works."
                 direction="left"
                 parallax={1}
-                imgClassName="aspect-[4/3]"
+                pattern="mask"
+                imgClassName="aspect-[16/10]"
               />
-            </Reveal>
-            <Reveal delay={0.12}>
+            ),
+          },
+          {
+            no: "02",
+            kicker: "Step two",
+            title: "Build",
+            metric: "Engineered in-house",
+            text: "Engineered, tested and shipped by our own team — the same engineers who support it after launch.",
+            media: (
               <PhotoFigure
                 src="/images/code-build-close.jpg"
                 webpSrc="/images/code-build-close.webp"
                 srcSet="/images/code-build-close-700.jpg 700w, /images/code-build-close.jpg 1200w"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                sizes="(max-width: 900px) 86vw, 42vw"
                 alt="A monitor showing an application interface beside a speaker and notebook on an engineer's desk — illustrative photo."
-                caption="Build — engineered, tested and shipped by our own team."
                 direction="up"
                 parallax={1}
-                imgClassName="aspect-[4/3]"
+                pattern="drift"
+                imgClassName="aspect-[16/10]"
               />
-            </Reveal>
-            <Reveal dir="right" delay={0.24}>
+            ),
+          },
+          {
+            no: "03",
+            kicker: "Step three",
+            title: "Launch & support",
+            metric: "Supported locally",
+            text: "A working product your team uses every day, with launch help and support from the people who built it.",
+            media: (
               <PhotoFigure
                 src="/images/product-ship-close.jpg"
                 webpSrc="/images/product-ship-close.webp"
                 srcSet="/images/product-ship-close-700.jpg 700w, /images/product-ship-close.jpg 1200w"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                sizes="(max-width: 900px) 86vw, 42vw"
                 alt="Close-up of a product dashboard showing performance charts and recent activity across screens — illustrative preview."
-                caption="Launch & support — a working product your team uses every day."
                 direction="right"
                 parallax={1}
+                pattern="parallax"
                 tilt
-                imgClassName="aspect-[4/3]"
+                imgClassName="aspect-[16/10]"
               />
-            </Reveal>
-          </div>
-        </div>
-      </section>
+            ),
+          },
+        ]}
+      />
 
       <section className="px-5 pb-10 text-center">
         <p className="text-lg" style={{ color: "#C4A094" }}>Have a workflow on paper or spreadsheets right now?</p>

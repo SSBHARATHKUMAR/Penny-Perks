@@ -88,6 +88,7 @@ export default function Careers() {
               <PhotoFigure
                 direction="left"
                 parallax={1}
+                pattern="drift"
                 src="/images/code-desk.jpg"
                 alt="An engineer's desk with two monitors showing code and dashboards, a notebook, headphones and a phone — illustrative workspace photo."
                 caption="Illustrative workspace — build software real customers use, and own it end to end."

@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { SplitWords } from "../motion/primitives";
+import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { WordReveal } from "./Kinetic";
+import { subscribeScrollFrame } from "../motion/hooks";
+import { usePrefersReducedMotion } from "../motion/primitives";
+
+gsap.registerPlugin(ScrollTrigger);
 
 /* Sets document title/meta description per page (lightweight SEO). */
 export function Seo({ title, description }) {
@@ -29,47 +36,83 @@ export function Reveal({ children, className = "", as: Tag = "div", style, delay
       el.classList.add("is-visible");
       return undefined;
     }
-    // Manual rect check (not IntersectionObserver): a clip-path: inset(100%)
-    // element reports intersectionRatio 0 forever, which would deadlock
-    // clip reveals. Rect checks are immune to that.
-    let raf = 0;
-    let ticking = false;
-    const check = () => {
-      ticking = false;
+    // Shared rAF-throttled rect check (one scroll listener for every Reveal).
+    // Manual rect checks stay immune to clip-path: inset(100%) elements
+    // deadlocking IntersectionObserver.
+    const unsubscribe = subscribeScrollFrame(() => {
       const r = el.getBoundingClientRect();
       if (r.top < window.innerHeight * 0.88 && r.bottom > 0) {
         el.classList.add("is-visible");
-        window.removeEventListener("scroll", onScroll, { passive: true });
-        window.removeEventListener("resize", onScroll);
+        unsubscribe();
       }
-    };
-    const onScroll = () => {
-      if (!ticking) { ticking = true; raf = requestAnimationFrame(check); }
-    };
-    check();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll, { passive: true });
-      window.removeEventListener("resize", onScroll);
-    };
+    });
+    return unsubscribe;
   }, []);
   return (
-    <Tag ref={ref} className={`reveal ${clip ? "clip" : ""} ${dir === "left" || dir === "right" ? `reveal-dir-${dir}` : ""} ${className}`} style={{ ...style, transitionDelay: delay ? `${delay}s` : undefined }}>
+    <Tag
+      ref={ref}
+      className={`reveal ${clip ? "clip" : ""} ${dir === "left" || dir === "right" ? `reveal-dir-${dir}` : ""} ${className}`}
+      style={{ ...style, transitionDelay: delay ? `${delay}s` : undefined }}
+    >
       {children}
     </Tag>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Editorial Section Bridge                                            */
+/* Curved / slanted / gradient surface connecting two sections; the    */
+/* incoming surface scales into place as the boundary enters.          */
+/* ------------------------------------------------------------------ */
+export function SectionBridge({ from = "#35152F", to = "#F7F0E8", variant = "curve", flip = false, height, className = "" }) {
+  const reduced = usePrefersReducedMotion();
+  return (
+    <div
+      className={`section-bridge section-bridge-${variant} ${flip ? "is-flip" : ""} ${className}`}
+      aria-hidden="true"
+      style={{ background: from, ...(height ? { height } : {}) }}
+    >
+      <motion.div
+        className="section-bridge-surface"
+        style={{
+          background: variant === "fade" ? `linear-gradient(180deg, ${from} 0%, ${to} 100%)` : to,
+        }}
+        initial={reduced ? false : { scaleY: 0.4, opacity: 0.55 }}
+        whileInView={{ scaleY: 1, opacity: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+      />
+    </div>
   );
 }
 
 /**
  * Framed editorial photograph with a coordinated entrance: directional
  * clip-mask reveal, image scale settle (1.06 → 1), delayed badge/caption,
- * gentle hover zoom (CSS) and optional subtle scroll parallax (desktop
- * fine-pointer only). Self-observing via a manual rect check so masks on
- * ancestors cannot deadlock it; fully static for reduced-motion users.
+ * gentle hover zoom (CSS) and subtle scroll-linked movement (desktop
+ * fine-pointer only). `pattern` differentiates the movement language:
+ *   parallax (default) — vertical drift + gentle scale
+ *   drift              — slight horizontal + vertical drift
+ *   zoom               — vertical drift + deeper slow scale
+ * Self-observing through the shared scroll ticker; fully static for
+ * reduced-motion users and touch screens.
  */
-export function PhotoFigure({ src, alt, caption, badge, className = "", imgClassName = "aspect-[16/10]", direction = "up", parallax = 1, webpSrc, srcSet, sizes, tilt = false }) {
+export function PhotoFigure({
+  src,
+  alt,
+  caption,
+  badge,
+  className = "",
+  imgClassName = "aspect-[16/10]",
+  direction = "up",
+  parallax = 1,
+  pattern = "parallax",
+  objectPosition,
+  webpSrc,
+  srcSet,
+  sizes,
+  tilt = false,
+}) {
   const figRef = useRef(null);
   const innerRef = useRef(null);
   const frameRef = useRef(null);
@@ -81,34 +124,33 @@ export function PhotoFigure({ src, alt, caption, badge, className = "", imgClass
       return undefined;
     }
     const amounts = [0, 10, 18];
-    const finePointer = typeof window.matchMedia === "function" && window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
-    const amt = finePointer ? (amounts[parallax] ?? 10) : 0;
-    let raf = 0;
-    let ticking = false;
-    const update = () => {
-      ticking = false;
+    const finePointer =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
+    const baseAmt = finePointer ? (amounts[parallax] ?? 10) : 0;
+    const patterns = {
+      parallax: { amp: baseAmt, x: 0, zoom: 0.02 },
+      drift: { amp: baseAmt * 0.6, x: 12, zoom: 0.025 },
+      zoom: { amp: baseAmt * 0.55, x: 0, zoom: 0.05 },
+      mask: { amp: baseAmt * 0.7, x: 0, zoom: 0.015 },
+    };
+    const spec = patterns[pattern] || patterns.parallax;
+    const unsubscribe = subscribeScrollFrame(() => {
       const r = fig.getBoundingClientRect();
       if (!fig.classList.contains("is-visible") && r.top < window.innerHeight * 0.88 && r.bottom > 0) {
         fig.classList.add("is-visible");
       }
-      if (amt && innerRef.current && r.bottom > 0 && r.top < window.innerHeight) {
-        const progress = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
-        const y = Math.max(-1, Math.min(1, progress)) * -amt;
-        innerRef.current.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(1.08)`;
+      if (spec.amp && innerRef.current && r.bottom > 0 && r.top < window.innerHeight) {
+        const raw = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        const progress = Math.max(-1, Math.min(1, raw));
+        const y = -progress * spec.amp;
+        const x = progress * spec.x;
+        const scale = 1.045 + (1 - Math.abs(progress)) * spec.zoom;
+        innerRef.current.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
       }
-    };
-    const onScroll = () => {
-      if (!ticking) { ticking = true; raf = requestAnimationFrame(update); }
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll, { passive: true });
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [parallax]);
+    });
+    return unsubscribe;
+  }, [parallax, pattern]);
   // Subtle pointer tilt on the frame only (desktop fine-pointer, direct DOM).
   const onTilt = (e) => {
     if (!tilt || prefersReducedMotion()) return;
@@ -123,20 +165,27 @@ export function PhotoFigure({ src, alt, caption, badge, className = "", imgClass
     if (frameRef.current) frameRef.current.style.transform = "";
   };
 
+  const imgStyle = objectPosition ? { objectPosition } : undefined;
   const img = (
     <img
       src={src}
       srcSet={srcSet}
-      sizes={srcSet ? (sizes || "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 700px") : undefined}
+      sizes={srcSet ? sizes || "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 700px" : undefined}
       alt={alt}
       loading="lazy"
       decoding="async"
       className={`photo-img block w-full object-cover ${imgClassName}`}
+      style={imgStyle}
     />
   );
 
   return (
-    <figure ref={figRef} className={`photo-figure ${tilt ? "photo-tilt" : ""} ${className}`} data-dir={direction}>
+    <figure
+      ref={figRef}
+      className={`photo-figure ${tilt ? "photo-tilt" : ""} ${className}`}
+      data-dir={direction}
+      data-pattern={pattern}
+    >
       <div
         ref={frameRef}
         className="photo-frame relative overflow-hidden rounded-[22px]"
@@ -154,16 +203,189 @@ export function PhotoFigure({ src, alt, caption, badge, className = "", imgClass
             img
           )}
         </div>
+        <span className="photo-sheen" aria-hidden="true" />
         {badge && (
           <span
             className="photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest"
-            style={{ background: "rgba(53, 21, 47,0.78)", color: "#C58B83", border: "1px solid rgba(197, 139, 131,0.55)", backdropFilter: "blur(6px)" }}
+            style={{
+              background: "rgba(53, 21, 47,0.78)",
+              color: "#C58B83",
+              border: "1px solid rgba(197, 139, 131,0.55)",
+              backdropFilter: "blur(6px)",
+            }}
           >
             {badge}
           </span>
         )}
       </div>
-      {caption && <figcaption className="photo-caption mt-3 text-xs leading-relaxed" style={{ color: "#C4A094" }}>{caption}</figcaption>}
+      {caption && (
+        <figcaption className="photo-caption mt-3 text-xs leading-relaxed" style={{ color: "#C4A094" }}>
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Masked image transition                                             */
+/* Two related images in one editorial frame; vertical scroll wipes    */
+/* the second image across the first with a clip-path mask while the   */
+/* base image settles its scale. Reduced motion shows a static frame.  */
+/* ------------------------------------------------------------------ */
+export function MaskedImageSwap({
+  src,
+  webpSrc,
+  srcSet,
+  sizes,
+  alt,
+  revealSrc,
+  revealWebpSrc,
+  revealSrcSet,
+  revealSizes,
+  revealAlt,
+  caption,
+  badge = "ILLUSTRATIVE PREVIEW",
+  className = "",
+  imgClassName = "aspect-[21/9]",
+  objectPosition = "50% 30%",
+}) {
+  const figRef = useRef(null);
+  const overlayRef = useRef(null);
+  const baseRef = useRef(null);
+  useEffect(() => {
+    const fig = figRef.current;
+    const overlay = overlayRef.current;
+    if (!fig || !overlay) return undefined;
+    if (prefersReducedMotion()) {
+      fig.classList.add("is-visible");
+      overlay.style.clipPath = "inset(0 0 0 0%)";
+      return undefined;
+    }
+    let io;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) {
+            fig.classList.add("is-visible");
+            io.disconnect();
+          }
+        },
+        { threshold: 0.15 }
+      );
+      io.observe(fig);
+    } else {
+      fig.classList.add("is-visible");
+    }
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        overlay,
+        { clipPath: "inset(0 0 0 100%)" },
+        {
+          clipPath: "inset(0 0 0 0%)",
+          ease: "none",
+          scrollTrigger: {
+            trigger: fig,
+            start: "top 82%",
+            end: "bottom 38%",
+            scrub: 0.65,
+          },
+        }
+      );
+      if (baseRef.current) {
+        gsap.fromTo(
+          baseRef.current,
+          { scale: 1.08 },
+          {
+            scale: 1.02,
+            ease: "none",
+            scrollTrigger: {
+              trigger: fig,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.8,
+            },
+          }
+        );
+      }
+    }, fig);
+    return () => {
+      io?.disconnect();
+      ctx.revert();
+    };
+  }, []);
+
+  const baseImg = (
+    <img
+      src={src}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes || "(max-width: 768px) 100vw, 1200px" : undefined}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      className="block h-full w-full object-cover"
+      style={{ objectPosition }}
+    />
+  );
+  const revealImg = (
+    <img
+      src={revealSrc}
+      srcSet={revealSrcSet}
+      sizes={revealSrcSet ? revealSizes || "(max-width: 768px) 100vw, 1200px" : undefined}
+      alt={revealAlt}
+      loading="lazy"
+      decoding="async"
+      className="block h-full w-full object-cover"
+      style={{ objectPosition }}
+    />
+  );
+
+  return (
+    <figure ref={figRef} className={`mask-swap-figure photo-figure ${className}`} data-pattern="mask">
+      <div
+        className={`mask-swap-frame relative overflow-hidden rounded-[22px] ${imgClassName}`}
+        style={{ border: "1px solid #63384E", background: "#35152F" }}
+      >
+        <div ref={baseRef} className="mask-swap-base">
+          {webpSrc ? (
+            <picture style={{ display: "block", height: "100%" }}>
+              <source srcSet={webpSrc} type="image/webp" />
+              {baseImg}
+            </picture>
+          ) : (
+            baseImg
+          )}
+        </div>
+        <div ref={overlayRef} className="mask-swap-overlay" style={{ clipPath: "inset(0 0 0 100%)" }}>
+          {revealWebpSrc ? (
+            <picture style={{ display: "block", height: "100%" }}>
+              <source srcSet={revealWebpSrc} type="image/webp" />
+              {revealImg}
+            </picture>
+          ) : (
+            revealImg
+          )}
+        </div>
+        <span className="photo-sheen" aria-hidden="true" />
+        {badge && (
+          <span
+            className="photo-badge absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest"
+            style={{
+              background: "rgba(53, 21, 47,0.78)",
+              color: "#C58B83",
+              border: "1px solid rgba(197, 139, 131,0.55)",
+              backdropFilter: "blur(6px)",
+            }}
+          >
+            {badge}
+          </span>
+        )}
+      </div>
+      {caption && (
+        <figcaption className="photo-caption mt-3 text-xs leading-relaxed" style={{ color: "#C4A094" }}>
+          {caption}
+        </figcaption>
+      )}
     </figure>
   );
 }
@@ -204,34 +426,51 @@ export function StatCounter({ value, suffix = "", label, footnote, tone = "dark"
         {display}
         {suffix}
       </div>
-      <p className="mt-2 text-base" style={{ color: light ? "#35152F" : "#F7F0E8" }}>{label}</p>
+      <p className="mt-2 text-base" style={{ color: light ? "#35152F" : "#F7F0E8" }}>
+        {label}
+      </p>
       <div
         aria-hidden="true"
         style={{
-          height: 3, width: 64, marginTop: 12, borderRadius: 999,
-          background: "linear-gradient(90deg,#D58A80,#C58B83)", transformOrigin: "left",
+          height: 3,
+          width: 64,
+          marginTop: 12,
+          borderRadius: 999,
+          background: "linear-gradient(90deg,#D58A80,#C58B83)",
+          transformOrigin: "left",
           boxShadow: "0 0 14px rgba(213, 138, 128,0.45)",
           transform: `scaleX(${value ? Math.min(1, display / value) : 1})`,
         }}
       />
-      {footnote && <p className="mt-2 text-xs" style={{ color: light ? "#6E4A54" : "#C4A094" }}>{footnote}</p>}
+      {footnote && (
+        <p className="mt-2 text-xs" style={{ color: light ? "#6E4A54" : "#C4A094" }}>
+          {footnote}
+        </p>
+      )}
     </div>
   );
 }
 
 export function PageHero({ eyebrow, title, lead, serifLead }) {
   return (
-    <section className="spotlight px-5 pt-36 pb-16 md:pt-44">
+    <section className="page-hero spotlight px-5 pt-36 pb-16 md:pt-44">
       <div className="mx-auto max-w-7xl">
         {serifLead && (
-          <p className="font-serif italic text-2xl md:text-3xl" style={{ color: "#C58B83" }}>{serifLead}</p>
+          <p className="font-serif italic text-2xl md:text-3xl" style={{ color: "#C58B83" }}>
+            {serifLead}
+          </p>
         )}
-        <h1 className="font-display font-black leading-[0.95] tracking-tight mt-2" style={{ fontSize: "clamp(2.6rem, 6vw, 4.6rem)" }}>
-          <SplitWords text={title} />
+        <h1
+          className="font-display font-black leading-[0.95] tracking-tight mt-2"
+          style={{ fontSize: "clamp(2.6rem, 6vw, 4.6rem)" }}
+        >
+          <WordReveal text={title} />
         </h1>
         {eyebrow && <p className="eyebrow mt-5">{eyebrow}</p>}
         {lead && (
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>{lead}</p>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
+            {lead}
+          </p>
         )}
       </div>
     </section>
@@ -241,9 +480,16 @@ export function PageHero({ eyebrow, title, lead, serifLead }) {
 export function SectionHeading({ eyebrow, title, serifLead }) {
   return (
     <div className="mb-10">
-      {serifLead && <p className="font-serif italic text-xl md:text-2xl" style={{ color: "#C58B83" }}>{serifLead}</p>}
-      <h2 className="font-display font-black tracking-tight mt-1" style={{ fontSize: "clamp(1.9rem, 4vw, 3.2rem)", lineHeight: 1.05 }}>
-        {typeof title === "string" ? <SplitWords text={title} /> : title}
+      {serifLead && (
+        <p className="font-serif italic text-xl md:text-2xl" style={{ color: "#C58B83" }}>
+          {serifLead}
+        </p>
+      )}
+      <h2
+        className="font-display font-black tracking-tight mt-1"
+        style={{ fontSize: "clamp(1.9rem, 4vw, 3.2rem)", lineHeight: 1.05 }}
+      >
+        {typeof title === "string" ? <WordReveal text={title} /> : title}
       </h2>
       {eyebrow && <p className="eyebrow mt-3">{eyebrow}</p>}
     </div>
