@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Lock, ChevronDown, Printer, Smartphone } from "lucide-react";
+import { ArrowRight, Check, Lock, ChevronDown, Printer } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal, SectionHeading, Seo, StatCounter } from "../components/ui";
 import { PosCinematicScene } from "../components/PosCinematicStory";
-import { LmsConceptVisual, PosBillingVisual } from "../components/ProductVisuals";
+import { LmsConceptVisual } from "../components/ProductVisuals";
 import { Card } from "../components/Card";
 import { FUTURE_PRODUCTS, LMS, POS, WHY } from "../lib/content";
 import WorkCarousel from "../components/WorkCarousel";
@@ -329,8 +329,17 @@ export default function Home() {
             </Reveal>
             <div data-parallax>
               <Reveal clip delay={0.12}>
-                <Link to="/products/pos" className="block transition-transform duration-500 hover:scale-[1.015]" aria-label="Explore Penny Perks POS">
-                  <PosBillingVisual />
+                <Link to="/products/pos" className="group relative block overflow-hidden rounded-2xl transition-transform duration-500 hover:scale-[1.015]" style={{ border: "1px solid #2A3547" }} aria-label="Explore Penny Perks POS">
+                  <img
+                    src="/images/pos-billing.jpg"
+                    alt="Penny Perks POS billing screen on a restaurant counter monitor — menu items, a Table 04 bill with GST and a KOT button — beside a tablet quick-order screen. Illustrative preview."
+                    className="block h-[300px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="absolute bottom-4 left-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest" style={{ background: "rgba(16,24,39,0.78)", color: "#67D5E8", border: "1px solid rgba(103,213,232,0.5)", backdropFilter: "blur(6px)" }}>
+                    ILLUSTRATIVE PREVIEW
+                  </span>
                 </Link>
               </Reveal>
             </div>
@@ -449,15 +458,14 @@ export default function Home() {
             {/* Counter */}
             <Reveal>
               <div className="card card-static p-5 h-full">
-                <div data-parallax className="flex h-[210px] items-center justify-center rounded-2xl" style={{ background: "linear-gradient(160deg,#1B2635,#101827)", border: "1px solid #2A3547" }} aria-hidden="true">
-                  <div className="w-[78%] rounded-xl border p-1.5" style={{ background: "#0c0d10", borderColor: "#3A4252", boxShadow: "0 18px 30px rgba(0,0,0,0.5)" }}>
-                    <div className="rounded-lg p-2.5" style={{ background: "#EAF0F8", color: "#101827" }}>
-                      <p className="text-[0.66rem] font-black">Penny Perks POS</p>
-                      <p className="mt-1.5 flex justify-between text-[0.64rem]"><span>Masala Dosa ×1</span><span className="font-mono">₹120</span></p>
-                      <p className="flex justify-between text-[0.64rem]"><span>Filter Coffee ×1</span><span className="font-mono">₹40</span></p>
-                      <p className="mt-1.5 flex justify-between border-t pt-1.5 text-[0.7rem] font-black" style={{ borderColor: "#CBD6E4" }}><span>Total</span><span className="font-mono" style={{ color: "#E85D1F" }}>₹336</span></p>
-                    </div>
-                  </div>
+                <div data-parallax className="relative h-[210px] overflow-hidden rounded-2xl" style={{ border: "1px solid #2A3547" }}>
+                  <img
+                    src="/images/order-analytics.jpg"
+                    alt="Order board and analytics screens across a counter monitor, tablets and phones — illustrative preview."
+                    className="absolute inset-0 h-full w-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <h3 className="font-display text-xl font-bold mt-5">At the counter</h3>
                 <p className="mt-2 text-sm leading-relaxed" style={{ color: "#8996A8" }}>Billing that keeps moving offline, with GST-ready reports at day close.</p>
@@ -466,18 +474,14 @@ export default function Home() {
             {/* Waiter phone */}
             <Reveal delay={0.1}>
               <div className="card card-static p-5 h-full">
-                <div data-parallax className="flex h-[210px] items-center justify-center rounded-2xl" style={{ background: "linear-gradient(160deg,#1B2635,#101827)", border: "1px solid #2A3547" }} aria-hidden="true">
-                  <div className="w-[38%] max-w-[130px] rounded-[20px] border p-1.5" style={{ background: "#0c0d10", borderColor: "#333842", boxShadow: "0 18px 30px rgba(0,0,0,0.5)" }}>
-                    <div className="rounded-[15px] p-2.5 text-center" style={{ background: "#17191E" }}>
-                      <Smartphone className="mx-auto" size={15} style={{ color: "#67D5E8" }} />
-                      <p className="mt-1.5 text-[0.6rem] font-bold tracking-widest" style={{ color: "#A99AFB" }}>NEW ORDER · T4</p>
-                      <p className="mt-1.5 text-[0.66rem] font-bold" style={{ color: "#EAF0F8" }}>Masala Dosa ×1</p>
-                      <p className="text-[0.66rem]" style={{ color: "#8996A8" }}>Filter Coffee ×1</p>
-                      <p className="mt-2 inline-flex items-center gap-1 rounded-full px-2 py-1 text-[0.58rem] font-bold" style={{ background: "rgba(103,213,232,0.16)", color: "#67D5E8" }}>
-                        <Check size={10} strokeWidth={3} /> Order sent
-                      </p>
-                    </div>
-                  </div>
+                <div data-parallax className="relative h-[210px] overflow-hidden rounded-2xl" style={{ border: "1px solid #2A3547" }}>
+                  <img
+                    src="/images/phones-ordering.jpg"
+                    alt="Smartphones showing food ordering, activity and analytics screens — illustrative preview of phone-based ordering."
+                    className="absolute inset-0 h-full w-full object-cover object-center"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <h3 className="font-display text-xl font-bold mt-5">In the waiter&apos;s hand</h3>
                 <p className="mt-2 text-sm leading-relaxed" style={{ color: "#8996A8" }}>Orders taken at the table, sent in seconds — no running back to the counter.</p>

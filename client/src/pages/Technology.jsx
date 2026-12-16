@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Reveal, SectionHeading, Seo, PageHero } from "../components/ui";
+import { PhotoFigure, Reveal, SectionHeading, Seo, PageHero } from "../components/ui";
 import { Card } from "../components/Card";
 import { usePrefersReducedMotion } from "../motion/primitives";
 
@@ -41,6 +41,19 @@ export default function Technology() {
               <p className="mt-2 leading-relaxed" style={{ color: "#8996A8" }}>{b.text}</p>
             </Card>
           ))}
+        </div>
+      </section>
+
+      <section className="px-5 pb-16">
+        <div className="mx-auto max-w-7xl">
+          <Reveal clip>
+            <PhotoFigure
+              src="/images/workflow-devices.jpg"
+              alt="Workflow and operations screens across a monitor, laptop, tablets and a phone on a dark desk — illustrative preview."
+              caption="Illustrative multi-device setup — the outlet PC, counter screens and phones stay in sync when internet is available, and keep working when it isn't."
+              imgClassName="aspect-[16/9] lg:aspect-[21/9]"
+            />
+          </Reveal>
         </div>
       </section>
 

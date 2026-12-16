@@ -8,8 +8,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
-import PosCinematicStory, { PosCinematicScene } from "../components/PosCinematicStory";
+import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
+import PosCinematicStory from "../components/PosCinematicStory";
 import { Card, ProductCard } from "../components/Card";
 import { LmsConceptVisual, PosBillingVisual } from "../components/ProductVisuals";
 import { usePrefersReducedMotion } from "../motion/primitives";
@@ -230,7 +230,15 @@ export function PosPage() {
       />
       <section className="px-5 pb-20">
         <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-2">
-          <div ref={showcaseRef}><div className="h-[430px] sm:h-[500px] lg:h-[540px]"><PosCinematicScene finalState /></div></div>
+          <div ref={showcaseRef}>
+            <PhotoFigure
+              src="/images/dashboard-devices.jpg"
+              alt="Sales dashboard with revenue charts and product performance shown across a monitor, tablet and phone — illustrative preview."
+              badge="ILLUSTRATIVE PREVIEW"
+              caption="Illustrative dashboard preview — daily sales, orders and GST-ready reports in one view, on the outlet's own screens."
+              imgClassName="aspect-[16/10]"
+            />
+          </div>
           <Reveal>
             <div className="card p-8">
               <p className="eyebrow">Pricing</p>
@@ -294,8 +302,17 @@ export function LmsPage() {
         lead={LMS.tagline}
       />
       <section className="px-5 pb-20">
-        <div className="mx-auto max-w-7xl">
-          <Reveal><LmsPreview /></Reveal>
+        <div className="mx-auto grid max-w-7xl items-start gap-6 lg:grid-cols-2">
+          <Reveal clip className="lg:sticky lg:top-28">
+            <PhotoFigure
+              src="/images/lms-dashboard.jpg"
+              alt="Penny Perks LMS conceptual preview: a librarian dashboard with book collections, totals and an issue-and-return station, beside a student portal tablet in a library. Planned for 2027."
+              badge="CONCEPT PREVIEW · COMING 2027"
+              caption="Concept preview of Penny Perks LMS (Coming 2027) — librarian dashboard, book collections and issue & return, designed for schools and colleges."
+              imgClassName="aspect-[16/10]"
+            />
+          </Reveal>
+          <Reveal delay={0.1}><LmsPreview /></Reveal>
         </div>
       </section>
       <section className="px-5 pb-20">

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { usePrefersReducedMotion } from "../motion/primitives";
 import { ArrowRight } from "lucide-react";
-import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
+import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
 import { MILESTONES, SUPPORTED_BY, VALUES } from "../lib/content";
 
 export default function About() {
@@ -22,8 +22,9 @@ export default function About() {
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-7xl">
           <SectionHeading title="Our story" />
+          <div className="grid items-start gap-10 lg:grid-cols-2">
           <Reveal>
-            <div className="max-w-3xl space-y-5 text-lg leading-relaxed" style={{ color: "#C9C6BF" }}>
+            <div className="space-y-5 text-lg leading-relaxed" style={{ color: "#C9C6BF" }}>
               <p>
                 Penny Perks started with a simple observation: the small restaurants, schools and
                 institutions around us were running on paper, spreadsheets, or software built for
@@ -37,6 +38,15 @@ export default function About() {
               </p>
             </div>
           </Reveal>
+          <Reveal clip delay={0.12}>
+            <PhotoFigure
+              src="/images/network-isometric.jpg"
+              alt="Glass blocks connected by streams of light on dark platforms — illustrative artwork of connected systems."
+              caption="Illustrative artwork — connected systems that keep people, counters and classrooms in sync."
+              imgClassName="aspect-[16/10]"
+            />
+          </Reveal>
+          </div>
         </div>
       </section>
 

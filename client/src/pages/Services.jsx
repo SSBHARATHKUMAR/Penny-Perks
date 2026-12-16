@@ -4,7 +4,7 @@ import { ArrowRight, Globe, MonitorPlay, Workflow } from "lucide-react";
 
 const SERVICE_ICONS = [Globe, MonitorPlay, Workflow];
 import { motion, useInView } from "framer-motion";
-import { PageHero, Reveal, Seo } from "../components/ui";
+import { PageHero, PhotoFigure, Reveal, Seo } from "../components/ui";
 import { usePrefersReducedMotion } from "../motion/primitives";
 import { SERVICES } from "../lib/content";
 
@@ -21,7 +21,8 @@ export default function Services() {
         lead="Alongside our products, we design and build custom software for institutions and businesses."
       />
       <section className="px-5 pb-16">
-        <div ref={listRef} className="relative mx-auto max-w-7xl space-y-5 pl-8 md:pl-14">
+        <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-[1.65fr_1fr]">
+        <div ref={listRef} className="relative space-y-5 pl-8 md:pl-14">
           {/* Connecting line draws through the service sequence */}
           <motion.div
             aria-hidden="true"
@@ -54,6 +55,15 @@ export default function Services() {
             </Reveal>
             );
           })}
+        </div>
+        <Reveal clip className="lg:sticky lg:top-28">
+          <PhotoFigure
+            src="/images/design-system.jpg"
+            alt="A designer's desk with a large monitor showing mobile app designs and flows, colour swatches in Midnight Navy, Ice Blue and Soft Lavender — illustrative photo."
+            caption="Designed and built end to end — interfaces shaped around how your team already works."
+            imgClassName="aspect-[16/10]"
+          />
+        </Reveal>
         </div>
       </section>
       <section className="px-5 pb-10 text-center">

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
 import { Field, FormStatus, Select, TextInput, Textarea } from "../components/forms";
-import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
+import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
 import { isEmail, isNonEmpty, validateFile, apiErrorMessage } from "../lib/validate";
 import { COMPANY } from "../lib/content";
 
@@ -81,7 +81,16 @@ export default function Careers() {
       <section className="px-5 pb-16">
         <div className="mx-auto max-w-7xl">
           <SectionHeading title="Why join Penny Perks" />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid items-stretch gap-6 lg:grid-cols-[0.85fr_1.5fr]">
+            <Reveal clip>
+              <PhotoFigure
+                src="/images/code-desk.jpg"
+                alt="An engineer's desk with two monitors showing code and dashboards, a notebook, headphones and a phone — illustrative workspace photo."
+                caption="Illustrative workspace — build software real customers use, and own it end to end."
+                imgClassName="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[320px]"
+              />
+            </Reveal>
+            <div className="grid gap-5 sm:grid-cols-2">
             {[
               ["Real users from day one", "Your work goes to real restaurants, schools and institutions — not a demo folder."],
               ["Ownership of whole features", "You own what you build, end to end."],
@@ -96,6 +105,7 @@ export default function Careers() {
                 </div>
               </Reveal>
             ))}
+            </div>
           </div>
         </div>
       </section>

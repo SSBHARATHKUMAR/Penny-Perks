@@ -62,6 +62,26 @@ export function Reveal({ children, className = "", as: Tag = "div", style, delay
   );
 }
 
+/* Framed editorial photograph with optional badge + caption. */
+export function PhotoFigure({ src, alt, caption, badge, className = "", imgClassName = "aspect-[16/10]" }) {
+  return (
+    <figure className={className}>
+      <div className="relative overflow-hidden rounded-[22px]" style={{ border: "1px solid #2A3547", background: "#101827" }}>
+        <img src={src} alt={alt} loading="lazy" decoding="async" className={`block w-full object-cover ${imgClassName}`} />
+        {badge && (
+          <span
+            className="absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest"
+            style={{ background: "rgba(16,24,39,0.78)", color: "#A99AFB", border: "1px solid rgba(169,154,251,0.55)", backdropFilter: "blur(6px)" }}
+          >
+            {badge}
+          </span>
+        )}
+      </div>
+      {caption && <figcaption className="mt-3 text-xs leading-relaxed" style={{ color: "#8996A8" }}>{caption}</figcaption>}
+    </figure>
+  );
+}
+
 /* Animated count-up when visible; instant value for reduced motion. */
 export function StatCounter({ value, suffix = "", label, footnote, tone = "dark" }) {
   const light = tone === "light";
