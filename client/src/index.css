@@ -881,16 +881,6 @@ h2.font-display {
   to { background-position: -80% 0; }
 }
 
-/* Scroll indicator dot travelling down a pill track */
-.scroll-dot {
-  animation: scroll-dot 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-@keyframes scroll-dot {
-  0% { transform: translateY(0); opacity: 1; }
-  70% { transform: translateY(16px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 0; }
-}
-
 /* Slow, quiet spotlight breathing behind heroes (opacity only) */
 @keyframes spotlight-pulse {
   0%, 100% { opacity: 0.8; }
@@ -1006,7 +996,7 @@ h2.font-display {
 /* Reduced motion already kills most of the above via the global block;
    make sure continuous decorative loops also stop. */
 @media (prefers-reduced-motion: reduce) {
-  .scroll-dot, .skeleton, .spotlight-animated::before, .marquee, .btn-spinner {
+  .skeleton, .spotlight-animated::before, .marquee, .btn-spinner {
     animation: none !important;
   }
 }

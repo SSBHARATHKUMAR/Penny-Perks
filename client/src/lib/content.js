@@ -6,10 +6,13 @@ export const COMPANY = {
   website: "https://pennyperks.in",
   emails: {
     general: "hello@pennyperks.in",
+    chair: "chair@pennyperks.in",
+    ceo: "ceo@pennyperks.in",
     sales: "sales@pennyperks.in",
     careers: "careers@pennyperks.in",
     support: "support@pennyperks.in",
   },
+  linkedin: "https://www.linkedin.com/company/pennyperks/",
   udyam: "UDYAM-TN-02-0514774",
   startupTn: "STN99649",
   location: "Tamil Nadu, India",

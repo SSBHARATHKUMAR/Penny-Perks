@@ -20,6 +20,8 @@ export default function Contact() {
                 <p className="eyebrow">Email us</p>
                 <ul className="mt-4 space-y-2 text-sm">
                   <li>General — <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a></li>
+                  <li>Chair — <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.chair}`}>{COMPANY.emails.chair}</a></li>
+                  <li>CEO — <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.ceo}`}>{COMPANY.emails.ceo}</a></li>
                   <li>Sales &amp; demos — <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.sales}`}>{COMPANY.emails.sales}</a></li>
                   <li>Careers — <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a></li>
                   <li>Support — <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a></li>

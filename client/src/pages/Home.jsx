@@ -292,12 +292,6 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="relative mx-auto mt-16 flex max-w-7xl items-center gap-3" aria-hidden="true" style={{ color: "#C4A094" }}>
-          <span className="relative block h-9 w-5 rounded-full" style={{ border: "1px solid #8A6A72" }}>
-            <span className="scroll-dot absolute left-1/2 top-1.5 block h-1.5 w-1.5 -translate-x-1/2 rounded-full" style={{ background: "#D58A80" }} />
-          </span>
-          <span className="font-mono text-xs tracking-widest">SCROLL</span>
-        </div>
       </section>
 
             {/* INTRO — pearl editorial section with verified information + stats */}

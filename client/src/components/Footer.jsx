@@ -61,20 +61,22 @@ export default function Footer() {
               <a
                 href={`mailto:${COMPANY.emails.general}`}
                 aria-label="Email Penny Perks"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full"
-                style={{ border: "1px solid #333" }}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:text-[#D58A80]"
+                style={{ border: "1px solid #63384E" }}
               >
                 <Mail size={17} />
               </a>
-              {/* LinkedIn URL to be added once the company page URL is confirmed */}
-              <span
-                aria-label="LinkedIn page coming soon"
-                title="LinkedIn page — URL to be confirmed"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full opacity-50"
-                style={{ border: "1px solid #333" }}
+              <a
+                href={COMPANY.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Penny Perks on LinkedIn"
+                title="Penny Perks on LinkedIn"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:text-[#D58A80]"
+                style={{ border: "1px solid #63384E" }}
               >
                 <LinkedinIcon size={17} />
-              </span>
+              </a>
             </div>
             <p className="mt-4 text-sm">
               <a href={`mailto:${COMPANY.emails.general}`} className="hover:text-[#C58B83]">
