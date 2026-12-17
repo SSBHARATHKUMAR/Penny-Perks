@@ -3,6 +3,7 @@ import api from "../services/api";
 import { Field, FormStatus, Select, TextInput, Textarea } from "../components/forms";
 import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
 import { ScrollWord } from "../components/Kinetic";
+import { photoSrcSet, photoWebp } from "../components/AuroraStory";
 import { isEmail, isNonEmpty, validateFile, apiErrorMessage } from "../lib/validate";
 import { COMPANY } from "../lib/content";
 
@@ -78,6 +79,27 @@ export default function Careers() {
         title="Careers"
         lead="Good work happens when good people build together. We’re a small team that ships fast, talks to customers, and owns what we build."
       />
+
+      {/* WORKPLACE BAND — wide collaborative photography under the hero */}
+      <section className="px-5 pb-16" aria-label="Inside a working team">
+        <div className="mx-auto max-w-7xl">
+          <Reveal>
+            <PhotoFigure
+              src="/images/photos/careers-workplace-800.jpg"
+              webpSrc={photoWebp("/images/photos/careers-workplace-800")}
+              srcSet={photoSrcSet("/images/photos/careers-workplace")}
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
+              alt="Teammates talking across desks with a laptop showing code in an open-plan workspace — illustrative photograph."
+              caption="Illustrative photograph — questions asked out loud, code reviewed together, features owned end to end."
+              direction="up"
+              pattern="drift"
+              parallax={2}
+              objectPosition="50% 42%"
+              imgClassName="aspect-[4/3] md:aspect-[21/9]"
+            />
+          </Reveal>
+        </div>
+      </section>
 
       <section className="relative overflow-hidden px-5 pb-16">
         <ScrollWord tone="dark" className="absolute -left-6 top-24 text-[clamp(7rem,17vw,14rem)]">GROW</ScrollWord>

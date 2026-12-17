@@ -5,6 +5,8 @@ import { ArrowRight, Globe, MonitorPlay, Workflow } from "lucide-react";
 const SERVICE_ICONS = [Globe, MonitorPlay, Workflow];
 import { motion, useInView } from "framer-motion";
 import { PhotoFigure, Reveal, Seo, PageHero } from "../components/ui";
+import { LayeredPhotos, photoSrcSet, photoWebp } from "../components/AuroraStory";
+import { MaskedLines, OverlapComposition, VariableWord } from "../components/Kinetic";
 import HorizontalStory from "../components/HorizontalStory";
 import { usePrefersReducedMotion } from "../motion/primitives";
 import { SERVICES } from "../lib/content";
@@ -68,6 +70,59 @@ export default function Services() {
             imgClassName="aspect-[16/10]"
           />
         </Reveal>
+        </div>
+      </section>
+
+      {/* SPLIT-SCREEN STORY — the people behind the build, layered photography */}
+      <section className="relative overflow-hidden px-5 pb-20" aria-label="Designed, built and supported by the same team">
+        <div className="relative mx-auto max-w-7xl">
+          <OverlapComposition word="BUILD" tone="dark">
+            <h2
+              aria-label="Designed, built and supported by the same team."
+              className="font-display font-black tracking-tight"
+              style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}
+            >
+              <MaskedLines
+                lines={[
+                  "Designed, built,",
+                  <span key="svc-built-l2">supported by<VariableWord travel={0}>{"\u00A0the same team."}</VariableWord></span>,
+                ]}
+              />
+            </h2>
+          </OverlapComposition>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
+            No hand-offs to an unseen vendor. The engineers who plan your product with you are the
+            ones who build it — and who pick up the phone after launch.
+          </p>
+          <div className="mt-12">
+            <LayeredPhotos
+              back={{
+                src: "/images/photos/services-engineering-800.jpg",
+                webpSrc: photoWebp("/images/photos/services-engineering-800"),
+                srcSet: photoSrcSet("/images/photos/services-engineering"),
+                sizes: "(max-width: 1024px) 100vw, 760px",
+                alt: "Two engineers reviewing code together on a laptop in a bright workspace — illustrative photograph.",
+                caption: "Illustrative photograph — building together, screens side by side.",
+                direction: "left",
+                pattern: "mask",
+                parallax: 1,
+                imgClassName: "aspect-[16/10]",
+              }}
+              front={{
+                src: "/images/photos/about-collaboration-800.jpg",
+                webpSrc: photoWebp("/images/photos/about-collaboration-800"),
+                srcSet: photoSrcSet("/images/photos/about-collaboration"),
+                sizes: "(max-width: 1024px) 100vw, 520px",
+                alt: "Hands around printed charts and a tablet during a planning discussion — illustrative photograph.",
+                caption: "Illustrative photograph — planning on paper and screen, with the people who will use it.",
+                direction: "right",
+                pattern: "drift",
+                parallax: 1,
+                objectPosition: "50% 45%",
+                imgClassName: "aspect-[4/3]",
+              }}
+            />
+          </div>
         </div>
       </section>
 

@@ -9,7 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
-import { OutlinedWord } from "../components/Kinetic";
+import { ItalicEmphasis, MaskedLines, OutlineToSolid, OutlinedWord } from "../components/Kinetic";
+import { LayeredPhotos, photoSrcSet, photoWebp } from "../components/AuroraStory";
 import PosCinematicStory from "../components/PosCinematicStory";
 import { Card, ProductCard } from "../components/Card";
 import { LmsConceptVisual, PosBillingVisual } from "../components/ProductVisuals";
@@ -71,9 +72,9 @@ function LmsPreview() {
     ["#5B3A52", "#B08A6E", "#C8A687", "#8A7A5F", "#B76E63", "#A87B5F"],
   ];
   return (
-    <div className="card p-6 md:p-8">
+    <div className="card min-w-0 max-w-full p-6 md:p-8">
       <p className="eyebrow">Illustrative preview</p>
-      <div className="mt-4 rounded-xl px-4 py-3 font-mono text-sm" style={{ background: "#35152F", border: "1px solid #63384E" }} aria-label={`Smart search example: ${phrase}`}>
+      <div className="mt-4 rounded-xl px-4 py-3 font-mono text-sm [overflow-wrap:anywhere]" style={{ background: "#35152F", border: "1px solid #63384E" }} aria-label={`Smart search example: ${phrase}`}>
         <span style={{ color: "#C58B83" }}>⌕</span> {typed}
         <span aria-hidden="true" style={{ color: "#D58A80" }}>|</span>
       </div>
@@ -323,6 +324,71 @@ export function PosPage() {
         </div>
       </section>
 
+      {/* ON THE FLOOR — real kitchen and counter photography, offset composition */}
+      <section className="relative overflow-hidden px-5 pb-20" aria-label="Built for the rush in the kitchen and at the counter">
+        <OutlineToSolid
+          tone="dark"
+          className="absolute -right-4 top-0 hidden font-display font-black md:block"
+          style={{ fontSize: "clamp(5rem, 14vw, 11rem)" }}
+        >
+          RUSH
+        </OutlineToSolid>
+        <div className="relative mx-auto max-w-7xl">
+          <Reveal>
+            <p className="eyebrow">On the floor</p>
+            <h2
+              aria-label="Built for the rush, ready when it peaks."
+              className="font-display font-black tracking-tight mt-4"
+              style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}
+            >
+              <MaskedLines
+                lines={[
+                  "Built for the rush,",
+                  <span key="rush-l2"><ItalicEmphasis tone="dark" delay={0.24}>ready</ItalicEmphasis> when it peaks.</span>,
+                ]}
+              />
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
+              The kitchen works from the same order the counter sees — and billing keeps moving
+              when the internet does not. This is the room Penny Perks POS was built for.
+            </p>
+          </Reveal>
+          <div className="mt-12 grid items-start gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <PhotoFigure
+                src="/images/photos/kitchen-kot-800.jpg"
+                webpSrc={photoWebp("/images/photos/kitchen-kot-800")}
+                srcSet={photoSrcSet("/images/photos/kitchen-kot")}
+                sizes="(max-width: 1024px) 100vw, 760px"
+                alt="A chef whisking a sauce at a stainless-steel kitchen pass with order tickets and pans — illustrative photograph."
+                caption="Illustrative photograph — the pass at peak service, where the KOT has to be right."
+                badge="ILLUSTRATIVE PHOTO"
+                direction="left"
+                pattern="zoom"
+                parallax={1}
+                imgClassName="aspect-[16/10]"
+              />
+            </div>
+            <div className="lg:col-span-5 lg:mt-20">
+              <PhotoFigure
+                src="/images/photos/counter-payment-800.jpg"
+                webpSrc={photoWebp("/images/photos/counter-payment-800")}
+                srcSet={photoSrcSet("/images/photos/counter-payment")}
+                sizes="(max-width: 1024px) 100vw, 520px"
+                alt="A card payment being tapped at a white counter terminal — illustrative photograph of a generic payment terminal, not Penny Perks hardware."
+                caption="Illustrative photograph — a generic counter terminal at the payment moment; Penny Perks POS runs on your own outlet PC."
+                badge="ILLUSTRATIVE PHOTO"
+                direction="right"
+                pattern="drift"
+                parallax={1}
+                objectPosition="58% 45%"
+                imgClassName="aspect-[4/3]"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       <PosCinematicStory />
 
       <section className="px-5 pb-20">
@@ -358,7 +424,7 @@ export function LmsPage() {
       />
       <section className="px-5 pb-20">
         <div className="mx-auto grid max-w-7xl items-start gap-6 lg:grid-cols-2">
-          <Reveal dir="left" className="lg:sticky lg:top-28">
+          <Reveal dir="left" className="min-w-0 lg:sticky lg:top-28">
             <PhotoFigure
               direction="left"
               parallax={1}
@@ -370,7 +436,7 @@ export function LmsPage() {
               imgClassName="aspect-[16/10]"
             />
           </Reveal>
-          <Reveal delay={0.1}><LmsPreview /></Reveal>
+          <Reveal delay={0.1} className="min-w-0"><LmsPreview /></Reveal>
         </div>
       </section>
       <section className="relative overflow-hidden px-5 pb-20">
@@ -409,6 +475,62 @@ export function LmsPage() {
                 imgClassName="aspect-[4/3]"
               />
             </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* WHERE LEARNING HAPPENS — layered photography, clearly a 2027 concept */}
+      <section className="relative overflow-hidden px-5 pb-20" aria-label="Learning spaces Penny Perks LMS is being designed for — Coming 2027">
+        <div className="relative mx-auto max-w-7xl">
+          <Reveal>
+            <p className="eyebrow" style={{ color: "#C58B83" }}>Where learning happens</p>
+            <h2
+              aria-label="Books, people, calm — the library, without the paperwork tangle."
+              className="font-display font-black tracking-tight mt-4"
+              style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}
+            >
+              <MaskedLines
+                lines={[
+                  "Books, people, calm —",
+                  <span key="lms-floor-l2">the library, <ItalicEmphasis tone="dark" delay={0.24}>without the tangle.</ItalicEmphasis></span>,
+                ]}
+              />
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
+              Penny Perks LMS is being designed around the real library: students finding books fast,
+              and librarians spending less time on registers. <strong style={{ color: "#F7F0E8" }}>Coming 2027.</strong>
+            </p>
+          </Reveal>
+          <div className="mt-12">
+            <LayeredPhotos
+              back={{
+                src: "/images/photos/students-collaborating-800.jpg",
+                webpSrc: photoWebp("/images/photos/students-collaborating-800"),
+                srcSet: photoSrcSet("/images/photos/students-collaborating"),
+                sizes: "(max-width: 1024px) 100vw, 760px",
+                alt: "Students collaborating around laptops at a table in a learning space — illustrative photograph. Penny Perks LMS is a concept arriving in 2027.",
+                caption: "Illustrative photograph — students learning together; the LMS digital experience is a concept preview, Coming 2027.",
+                badge: "CONCEPT · COMING 2027",
+                direction: "left",
+                pattern: "mask",
+                parallax: 1,
+                imgClassName: "aspect-[16/10]",
+              }}
+              front={{
+                src: "/images/photos/library-lms-800.jpg",
+                webpSrc: photoWebp("/images/photos/library-lms-800"),
+                srcSet: photoSrcSet("/images/photos/library-lms"),
+                sizes: "(max-width: 1024px) 100vw, 520px",
+                alt: "Wooden library shelves holding rows of hardcover books — illustrative photograph. Penny Perks LMS is a concept arriving in 2027.",
+                caption: "Illustrative photograph — the shelves the catalogue keeps track of. LMS arriving 2027.",
+                badge: "CONCEPT · COMING 2027",
+                direction: "right",
+                pattern: "zoom",
+                parallax: 1,
+                objectPosition: "50% 50%",
+                imgClassName: "aspect-[4/3]",
+              }}
+            />
           </div>
         </div>
       </section>

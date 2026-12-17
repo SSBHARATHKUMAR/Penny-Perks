@@ -5,14 +5,15 @@ import { ArrowRight, Check, Lock, ChevronDown, Printer } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
-import { MaskedImageSwap, Reveal, SectionBridge, SectionHeading, Seo, StatCounter } from "../components/ui";
+import { MaskedImageSwap, PhotoFigure, Reveal, SectionBridge, SectionHeading, Seo, StatCounter } from "../components/ui";
+import { ExpandingPhoto, photoSrcSet, photoWebp } from "../components/AuroraStory";
 import { PosCinematicScene } from "../components/PosCinematicStory";
 import { LmsConceptVisual, PosMiniPanel } from "../components/ProductVisuals";
 import { Card } from "../components/Card";
 import { FUTURE_PRODUCTS, LMS, POS, WHY } from "../lib/content";
 import WorkCarousel from "../components/WorkCarousel";
 import SupportMarquee from "../components/SupportMarquee";
-import { ItalicEmphasis, MaskedLines, ScrollWord, SplitChars } from "../components/Kinetic";
+import { ItalicEmphasis, MaskedLines, OutlineToSolid, OverlapComposition, ScrollWord, SplitChars } from "../components/Kinetic";
 import { ShowcaseStage } from "../components/ProductShowcase";
 import HorizontalStory from "../components/HorizontalStory";
 import { usePrefersReducedMotion } from "../motion/primitives";
@@ -324,6 +325,23 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            {/* Layered portrait — the kitchen behind the counter screen (large screens) */}
+            <figure
+              className="hero-deco hero-photo-layer absolute -bottom-8 -left-10 z-[3] hidden w-44 rotate-[-4deg] overflow-hidden rounded-2xl lg:block"
+              style={{ border: "1px solid rgba(213,138,128,0.45)" }}
+            >
+              <img
+                src="/images/photos/chef-kitchen-800.jpg"
+                srcSet="/images/photos/chef-kitchen-800.jpg 800w, /images/photos/chef-kitchen.jpg 1600w"
+                sizes="176px"
+                alt="A chef in whites plating a dish at a pass, lit warmly against a dark kitchen — illustrative photograph."
+                className="block aspect-[3/4] w-full object-cover"
+                loading="lazy"
+                decoding="async"
+                width={176}
+                height={235}
+              />
+            </figure>
           </div>
         </div>
 
@@ -366,6 +384,61 @@ export default function Home() {
             </Reveal>
             <Reveal delay={0.16}><StatCounter tone="light" value={100} suffix="%" label="offline-capable billing" /></Reveal>
             <Reveal delay={0.24}><StatCounter tone="light" value={9} label="engineers on the team" /></Reveal>
+          </div>
+
+          {/* ON THE FLOOR — asymmetric photography, each frame on its own motion pattern */}
+          <div className="mt-24">
+            <OverlapComposition word="SERVICE" tone="light">
+              <h3
+                aria-label="Where the day happens."
+                className="font-display tracking-tight"
+                style={{ fontSize: "clamp(1.9rem, 4vw, 3.1rem)", lineHeight: 1.02, color: "#35152F" }}
+              >
+                <MaskedLines
+                  lines={[
+                    "Where the day happens —",
+                    <span key="floor-l2">table, kitchen <ItalicEmphasis tone="light" delay={0.26}>and counter.</ItalicEmphasis></span>,
+                  ]}
+                />
+              </h3>
+            </OverlapComposition>
+            <div className="mt-10 grid items-start gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <PhotoFigure
+                  src="/images/photos/restaurant-dining-800.jpg"
+                  webpSrc={photoWebp("/images/photos/restaurant-dining-800")}
+                  srcSet={photoSrcSet("/images/photos/restaurant-dining")}
+                  sizes="(max-width: 1024px) 100vw, 760px"
+                  alt="A warm, copper-lit restaurant dining room with set tables and an open kitchen counter — illustrative photograph."
+                  caption="Illustrative photograph — a dining room set for service, copper light and all."
+                  direction="left"
+                  pattern="mask"
+                  parallax={1}
+                  imgClassName="aspect-[16/11]"
+                />
+              </div>
+              <div className="grid gap-6 lg:col-span-5">
+                <PhotoFigure
+                  src="/images/photos/restaurant-service-800.jpg"
+                  webpSrc={photoWebp("/images/photos/restaurant-service-800")}
+                  srcSet={photoSrcSet("/images/photos/restaurant-service")}
+                  sizes="(max-width: 1024px) 100vw, 520px"
+                  alt="Guests sharing plates at a restaurant table during a meal — illustrative photograph."
+                  caption="Illustrative photograph — the table at the centre of every order."
+                  direction="right"
+                  pattern="drift"
+                  parallax={1}
+                  objectPosition="35% 50%"
+                  imgClassName="aspect-[4/3]"
+                />
+                <Reveal delay={0.1}>
+                  <p className="text-lg leading-relaxed" style={{ color: "#6E4A54" }}>
+                    We build for this room: the rush at the pass, the quiet moment the bill lands
+                    right, and everything in between. <em className="font-serif italic" style={{ color: "#A85D55" }}>Software should keep up with service — never interrupt it.</em>
+                  </p>
+                </Reveal>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -555,6 +628,38 @@ export default function Home() {
               objectPosition="50% 35%"
             />
           </Reveal>
+        </div>
+      </section>
+
+      {/* EXPANDING PHOTOGRAPH — the counter opens up as you scroll */}
+      <section className="px-5 pb-20 md:pb-24" aria-label="The counter at service">
+        <div className="mx-auto max-w-7xl">
+          <Reveal>
+            <p className="eyebrow">The counter at service</p>
+            <h2
+              aria-label="One team. One screen. No shouting across the room."
+              className="font-display tracking-tight mt-4 max-w-3xl"
+              style={{ fontSize: "clamp(1.9rem, 4vw, 3.1rem)", lineHeight: 1.02 }}
+            >
+              <MaskedLines
+                lines={[
+                  "One team. One screen.",
+                  <span key="band-l2"><ItalicEmphasis tone="dark" delay={0.24}>No shouting</ItalicEmphasis> across the room.</span>,
+                ]}
+              />
+            </h2>
+          </Reveal>
+          <div className="mt-10">
+            <ExpandingPhoto
+              src="/images/photos/hero-restaurant-800.jpg"
+              webpSrc={photoWebp("/images/photos/hero-restaurant-800")}
+              srcSet={photoSrcSet("/images/photos/hero-restaurant")}
+              alt="A restaurant bar and counter lined with bottles and glasses under warm pendant lights — illustrative photograph."
+              caption="Illustrative photograph — the counter where every order begins and every bill ends."
+              imgClassName="aspect-[4/3] md:aspect-[21/9]"
+              objectPosition="50% 38%"
+            />
+          </div>
         </div>
       </section>
 
@@ -774,6 +879,13 @@ export default function Home() {
       <section
         className="aurora-living spotlight relative overflow-hidden px-5 py-24 md:py-32"
       >
+        <OutlineToSolid
+          tone="dark"
+          className="absolute right-2 top-4 hidden font-display font-black sm:block"
+          style={{ fontSize: "clamp(3.2rem, 9vw, 7rem)" }}
+        >
+          PERKS
+        </OutlineToSolid>
         <Reveal className="relative mx-auto max-w-4xl text-center">
           <p className="font-mono text-xs font-bold tracking-[0.2em]" style={{ color: "#F0D7CC" }}>START A PROJECT</p>
           <h2 aria-label="Have an idea? Let's make it real." className="font-display tracking-tight text-4xl md:text-6xl mt-4" style={{ color: "#F7F0E8" }}>

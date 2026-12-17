@@ -1,6 +1,8 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { PhotoFigure, Reveal, SectionHeading, Seo, PageHero } from "../components/ui";
+import { photoSrcSet, photoWebp } from "../components/AuroraStory";
+import { MaskedLines, OutlineToSolid, VariableWord } from "../components/Kinetic";
 import { Card } from "../components/Card";
 import { usePrefersReducedMotion } from "../motion/primitives";
 
@@ -60,8 +62,63 @@ export default function Technology() {
         </div>
       </section>
 
-      <section className="px-5 pb-16">
-        <div className="mx-auto max-w-7xl">
+      {/* WORKSPACE — engineering photography beside the offline-first principle */}
+      <section className="px-5 pb-16" aria-label="Where the software is engineered">
+        <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Reveal dir="left">
+              <PhotoFigure
+                src="/images/photos/technology-workspace-800.jpg"
+                webpSrc={photoWebp("/images/photos/technology-workspace-800")}
+                srcSet={photoSrcSet("/images/photos/technology-workspace")}
+                sizes="(max-width: 1024px) 100vw, 760px"
+                alt="A laptop showing code in a dark editor on a desk — illustrative photograph of a software engineering workspace."
+                caption="Illustrative photograph — engineered, tested and shipped by our own team in Tamil Nadu."
+                direction="left"
+                pattern="zoom"
+                parallax={1}
+                imgClassName="aspect-[16/10]"
+              />
+            </Reveal>
+          </div>
+          <Reveal dir="right" delay={0.1} className="lg:col-span-5 lg:mt-16">
+            <div className="card p-8">
+              <p className="eyebrow">The principle</p>
+              <h2
+                aria-label="Offline-first, by design."
+                className="font-display text-3xl font-black tracking-tight mt-3"
+                style={{ lineHeight: 1.05 }}
+              >
+                <MaskedLines
+                  lines={[
+                    "Offline-first,",
+                    <span key="tech-var-l2"><VariableWord>by design.</VariableWord></span>,
+                  ]}
+                />
+              </h2>
+              <p className="mt-4 leading-relaxed" style={{ color: "#C4A094" }}>
+                A busy counter cannot wait for the internet. So the outlet PC is the source of
+                truth: billing, orders and KOT printing run locally first — and sync securely
+                to the cloud only when a connection is there to carry them.
+              </p>
+              <p className="mt-3 leading-relaxed" style={{ color: "#C4A094" }}>
+                When the connection drops, nothing at the counter stops. When it returns,
+                everything reconciles — reports stay GST-ready either way.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden px-5 pb-16">
+        <OutlineToSolid
+          tone="dark"
+          className="absolute -right-4 top-2 hidden font-display font-black md:block"
+          style={{ fontSize: "clamp(5rem, 14vw, 11rem)" }}
+        >
+          SYNC
+        </OutlineToSolid>
+        <div className="relative mx-auto max-w-7xl">
           <SectionHeading serifLead="next up —" title="AI roadmap" />
           <p className="mb-6 max-w-3xl leading-relaxed" style={{ color: "#C4A094" }}>
             Next, we&apos;re bringing AI into the tools our customers already use. The items below are{" "}

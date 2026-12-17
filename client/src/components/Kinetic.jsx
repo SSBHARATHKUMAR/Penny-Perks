@@ -334,3 +334,130 @@ export function ScrollWord({
 
 /** Alias kept for callers that prefer the "ScrollText" name. */
 export const ScrollText = ScrollWord;
+
+/* ------------------------------------------------------------------ */
+/* Style 7 — Outline-to-solid transition                               */
+/* A large decorative word begins as a transparent outline and fills */
+/* to a solid Aurora tone as the section scrolls into view (scrubbed).*/
+/* Colour is animated from transparent; the stroke stays faint so   */
+/* the fill reads as the word "arriving". Purely decorative.         */
+/* ------------------------------------------------------------------ */
+export function OutlineToSolid({
+  children,
+  className = "",
+  style,
+  tone = "dark",
+  fill,
+  as: Tag = "span",
+}) {
+  const ref = useRef(null);
+  const reduced = usePrefersReducedMotion();
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduced) return undefined;
+    const solid = fill || (tone === "dark" ? "#D58A80" : "#793B58");
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { color: "rgba(0,0,0,0)", letterSpacing: "0.14em", scale: 0.965 },
+        {
+          color: solid,
+          letterSpacing: "0.02em",
+          scale: 1,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top 92%", end: "center 42%", scrub: 0.8 },
+        }
+      );
+    }, el);
+    return () => ctx.revert();
+  }, [reduced, tone, fill]);
+  const stroke = tone === "dark" ? "rgba(213, 138, 128, 0.45)" : "rgba(121, 59, 88, 0.35)";
+  const solidFill = fill || (tone === "dark" ? "#D58A80" : "#793B58");
+  return (
+    <Tag
+      ref={ref}
+      aria-hidden="true"
+      className={`outline-to-solid ${reduced ? "is-visible" : ""} ${className}`}
+      style={{
+        WebkitTextStroke: `1px ${stroke}`,
+        color: reduced ? solidFill : "rgba(0,0,0,0)",
+        pointerEvents: "none",
+        userSelect: "none",
+        ...style,
+      }}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Style 9 — Variable typography                                       */
+/* Scroll scrubs weight, tracking and a gentle horizontal settle —   */
+/* Manrope's loaded weights (400–800) make this a real variable       */
+/* gesture, not a fake. Short display phrases only.                  */
+/* ------------------------------------------------------------------ */
+export function VariableWord({
+  children,
+  className = "",
+  style,
+  fromWeight = 800,
+  toWeight = 400,
+  fromSpacing = "-0.01em",
+  toSpacing = "0.045em",
+  travel = 18,
+}) {
+  const ref = useRef(null);
+  const reduced = usePrefersReducedMotion();
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduced) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { fontWeight: fromWeight, letterSpacing: fromSpacing, x: -travel },
+        {
+          fontWeight: toWeight,
+          letterSpacing: toSpacing,
+          x: 0,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top 88%", end: "center 45%", scrub: 0.7 },
+        }
+      );
+    }, el);
+    return () => ctx.revert();
+  }, [reduced, fromWeight, toWeight, fromSpacing, toSpacing, travel]);
+  return (
+    <span
+      ref={ref}
+      aria-hidden="true"
+      className={`variable-word ${className}`}
+      style={{ display: "inline-block", willChange: "transform, letter-spacing", ...style }}
+    >
+      {children}
+    </span>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Style 8 — Typography overlap composition                            */
+/* A giant outlined word sits behind the section edge while the real   */
+/* headline overlaps its lower third. The decorative word is faint    */
+/* and clipped by the section; the headline is solid and on top, so   */
+/* nothing becomes unreadable at any viewport.                         */
+/* ------------------------------------------------------------------ */
+export function OverlapComposition({ word, tone = "dark", className = "", children, wordClassName = "" }) {
+  const stroke = tone === "dark" ? "rgba(213, 138, 128, 0.30)" : "rgba(121, 59, 88, 0.26)";
+  return (
+    <div className={`overlap-comp ${className}`}>
+      <span
+        aria-hidden="true"
+        className={`overlap-word font-display ${wordClassName}`}
+        style={{ WebkitTextStroke: `1px ${stroke}`, color: "transparent" }}
+      >
+        {word}
+      </span>
+      <div className="overlap-content">{children}</div>
+    </div>
+  );
+}

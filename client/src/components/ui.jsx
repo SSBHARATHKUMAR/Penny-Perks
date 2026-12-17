@@ -41,7 +41,9 @@ export function Reveal({ children, className = "", as: Tag = "div", style, delay
     // deadlocking IntersectionObserver.
     const unsubscribe = subscribeScrollFrame(() => {
       const r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.88 && r.bottom > 0) {
+      // Reveal on entry — or when already scrolled past (fast jump / anchor
+      // scrolls must never leave content stuck in its offset, invisible state).
+      if ((r.top < window.innerHeight * 0.88 && r.bottom > 0) || r.bottom < 0) {
         el.classList.add("is-visible");
         unsubscribe();
       }

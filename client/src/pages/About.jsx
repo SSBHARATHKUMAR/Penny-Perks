@@ -4,7 +4,8 @@ import { motion, useInView } from "framer-motion";
 import { usePrefersReducedMotion } from "../motion/primitives";
 import { ArrowRight } from "lucide-react";
 import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
-import { ScrollWord } from "../components/Kinetic";
+import { MaskedLines, OverlapComposition, ScrollWord } from "../components/Kinetic";
+import { photoSrcSet, photoWebp } from "../components/AuroraStory";
 import { MILESTONES, SUPPORTED_BY, VALUES } from "../lib/content";
 
 export default function About() {
@@ -52,6 +53,47 @@ export default function About() {
             />
           </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* THE PEOPLE — slow cinematic portrait beside the working story */}
+      <section className="relative overflow-hidden px-5 pb-16" aria-label="The people behind Penny Perks">
+        <div className="relative mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-12">
+          <Reveal dir="left" className="lg:col-span-5">
+            <OverlapComposition word="TEAM" tone="dark">
+              <h2
+                aria-label="Small team, real work, long memory."
+                className="font-display font-black tracking-tight"
+                style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", lineHeight: 1.02 }}
+              >
+                <MaskedLines lines={["Small team,", "real work,", "long memory."]} stagger={0.12} />
+              </h2>
+            </OverlapComposition>
+            <p className="mt-5 text-lg leading-relaxed" style={{ color: "#EAD9CE" }}>
+              Nine engineers, one habit: sit with the people who use the software —
+              at a restaurant counter, in a school office, beside a tribunal display —
+              and build exactly what that room needs.
+            </p>
+            <p className="mt-4 leading-relaxed" style={{ color: "#C4A094" }}>
+              It keeps the product honest. Every feature has to survive a busy Friday
+              service or a Monday-morning library rush before it ships.
+            </p>
+          </Reveal>
+          <Reveal dir="right" delay={0.12} className="lg:col-span-7 lg:mt-10">
+            <PhotoFigure
+              src="/images/photos/team-workspace-800.jpg"
+              webpSrc={photoWebp("/images/photos/team-workspace-800")}
+              srcSet={photoSrcSet("/images/photos/team-workspace")}
+              sizes="(max-width: 1024px) 100vw, 700px"
+              alt="Colleagues working on laptops together around a wooden table — illustrative photograph."
+              caption="Illustrative photograph — the way work actually happens here: around one table, on real problems."
+              direction="up"
+              pattern="zoom"
+              parallax={1}
+              objectPosition="50% 32%"
+              imgClassName="aspect-[4/3] lg:aspect-[16/11]"
+            />
+          </Reveal>
         </div>
       </section>
 

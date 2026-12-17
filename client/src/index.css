@@ -1525,3 +1525,92 @@ h2.font-display {
     transform: none;
   }
 }
+
+/* ---------- Aurora Motion 5.0: kinetic additions ---------- */
+/* Downward mask reveal (completes the directional set) */
+.photo-figure[data-dir="down"] .photo-frame {
+  clip-path: inset(100% 0 0 0);
+}
+
+/* ExpandingPhoto (Experience D) — GSAP scrubs clip-path; static by default */
+.expand-photo-frame {
+  will-change: clip-path;
+}
+.expand-photo-img {
+  will-change: transform;
+}
+.photo-badge.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Outline-to-solid + variable type (Styles 7 & 9) */
+.outline-to-solid {
+  display: inline-block;
+  line-height: 0.95;
+  will-change: color, letter-spacing, transform;
+}
+.outline-to-solid.is-visible {
+  color: inherit;
+}
+.variable-word {
+  will-change: transform, letter-spacing;
+}
+
+/* Typography overlap composition (Style 8) */
+.overlap-comp {
+  position: relative;
+}
+.overlap-word {
+  position: absolute;
+  left: -0.04em;
+  top: -0.62em;
+  font-size: clamp(4.2rem, 13vw, 10rem);
+  line-height: 0.9;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.overlap-content {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.55em;
+}
+@media (min-width: 1024px) {
+  .overlap-content {
+    margin-top: 0.9em;
+  }
+}
+@media (max-width: 640px) {
+  .overlap-word {
+    top: -0.5em;
+    font-size: clamp(3rem, 16vw, 4.5rem);
+  }
+}
+
+/* Layered photo pairs never cause horizontal overflow on overlap */
+.layered-photos {
+  max-width: 100%;
+}
+
+/* Hero layered portrait (Home) — hidden below the editorial overlap size */
+.hero-photo-layer {
+  box-shadow: 0 24px 48px rgba(20, 6, 18, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expand-photo-frame {
+    clip-path: none !important;
+  }
+  .expand-photo-img {
+    transform: none !important;
+  }
+  .outline-to-solid {
+    color: inherit !important;
+    transform: none !important;
+  }
+  .variable-word {
+    transform: none !important;
+  }
+}
