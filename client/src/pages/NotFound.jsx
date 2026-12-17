@@ -6,9 +6,9 @@ export default function NotFound() {
     <>
       <Seo title="Page not found" />
       <section className="spotlight px-5 pt-44 pb-24 text-center">
-        <p className="font-mono text-6xl font-bold" style={{ color: "#D58A80" }}>404</p>
+        <p className="font-mono text-6xl font-bold" style={{ color: "#3B82F6" }}>404</p>
         <h1 className="font-display text-4xl font-black mt-4">This page took the day off</h1>
-        <p className="mt-3" style={{ color: "#C4A094" }}>The page you&apos;re looking for doesn&apos;t exist (or moved).</p>
+        <p className="mt-3" style={{ color: "#94A3B8" }}>The page you&apos;re looking for doesn&apos;t exist (or moved).</p>
         <Link to="/" className="btn-primary mt-8">Back to home</Link>
       </section>
     </>

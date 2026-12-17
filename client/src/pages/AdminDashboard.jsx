@@ -34,9 +34,9 @@ function StatCard({ label, value, sub, index = 0 }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
     >
-      <p className="font-mono text-3xl font-bold" style={{ color: "#D58A80" }}>{value}</p>
+      <p className="font-mono text-3xl font-bold" style={{ color: "#3B82F6" }}>{value}</p>
       <p className="mt-1 font-semibold">{label}</p>
-      {sub && <p className="text-xs mt-1" style={{ color: "#C4A094" }}>{sub}</p>}
+      {sub && <p className="text-xs mt-1" style={{ color: "#94A3B8" }}>{sub}</p>}
     </motion.div>
   );
 }
@@ -44,7 +44,7 @@ function StatCard({ label, value, sub, index = 0 }) {
 function SearchBar({ value, onChange, placeholder }) {
   return (
     <div className="relative">
-      <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "#C4A094" }} aria-hidden />
+      <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "#94A3B8" }} aria-hidden />
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -178,14 +178,14 @@ export default function AdminDashboard() {
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card card-static p-5">
           <h3 className="font-display font-bold text-lg mb-3">Recent activity</h3>
-          <ul className="space-y-2 text-sm" style={{ color: "#EAD9CE" }}>
+          <ul className="space-y-2 text-sm" style={{ color: "#C3D2E8" }}>
             {(recent.notifications || []).slice(0, 6).map((n) => (
               <li key={n._id} className="flex justify-between gap-3">
                 <span>{n.title} — {n.message}</span>
-                <span className="font-mono text-xs shrink-0" style={{ color: "#C4A094" }}>{fmtDate(n.createdAt)}</span>
+                <span className="font-mono text-xs shrink-0" style={{ color: "#94A3B8" }}>{fmtDate(n.createdAt)}</span>
               </li>
             ))}
-            {(recent.notifications || []).length === 0 && <li style={{ color: "#C4A094" }}>No activity yet.</li>}
+            {(recent.notifications || []).length === 0 && <li style={{ color: "#94A3B8" }}>No activity yet.</li>}
           </ul>
         </div>
         <div className="card card-static p-5">
@@ -206,7 +206,7 @@ export default function AdminDashboard() {
               );
             })}
           </div>
-          <p className="mt-4 text-xs" style={{ color: "#C4A094" }}>Revenue figures come only from project payment records.</p>
+          <p className="mt-4 text-xs" style={{ color: "#94A3B8" }}>Revenue figures come only from project payment records.</p>
         </div>
       </div>
     </div>
@@ -228,13 +228,13 @@ export default function AdminDashboard() {
             {filteredInternships.map((a) => (
               <React.Fragment key={a._id}>
                 <tr>
-                  <td><strong>{a.fullName}</strong><br /><span style={{ color: "#C4A094" }}>{a.email}</span></td>
-                  <td>{a.college || "—"}<br /><span style={{ color: "#C4A094" }}>{a.position || a.internshipRole || "—"}</span></td>
+                  <td><strong>{a.fullName}</strong><br /><span style={{ color: "#94A3B8" }}>{a.email}</span></td>
+                  <td>{a.college || "—"}<br /><span style={{ color: "#94A3B8" }}>{a.position || a.internshipRole || "—"}</span></td>
                   <td>{(a.skills || []).join(", ") || "—"}</td>
                   <td><span className="badge badge-brand">{a.status}</span></td>
                   <td>{fmtDate(a.createdAt)}</td>
                   <td>
-                    <a className="inline-flex items-center gap-1 font-semibold hover:text-[#C58B83]" href={`${api.defaults.baseURL}/internships/${a._id}/resume`} target="_blank" rel="noreferrer">
+                    <a className="inline-flex items-center gap-1 font-semibold hover:text-[#60A5FA]" href={`${api.defaults.baseURL}/internships/${a._id}/resume`} target="_blank" rel="noreferrer">
                       <Download size={14} aria-hidden /> Resume
                     </a>
                   </td>
@@ -243,7 +243,7 @@ export default function AdminDashboard() {
                       <button className="btn-ghost" style={{ padding: "0.35rem 0.8rem" }} onClick={() => { setDetailId(detailId === a._id ? null : a._id); setNotesDraft((d) => ({ ...d, [a._id]: a.adminNotes || "" })); }}>
                         {detailId === a._id ? "Close" : "Details"}
                       </button>
-                      <button className="btn-ghost" style={{ padding: "0.35rem 0.8rem", color: "#E7B7A5" }} aria-label={`Delete ${a.fullName}`}
+                      <button className="btn-ghost" style={{ padding: "0.35rem 0.8rem", color: "#BFDBFE" }} aria-label={`Delete ${a.fullName}`}
                         onClick={() => window.confirm(`Delete application from ${a.fullName}?`) && act(() => api.delete(`/internships/${a._id}`), "Application deleted.")}>
                         <Trash2 size={14} aria-hidden />
                       </button>
@@ -252,14 +252,14 @@ export default function AdminDashboard() {
                 </tr>
                 {detailId === a._id && (
                   <tr>
-                    <td colSpan={7} style={{ background: "#35152F" }}>
+                    <td colSpan={7} style={{ background: "#080B12" }}>
                       <div className="grid gap-4 md:grid-cols-2 p-2 text-sm">
-                        <div className="space-y-1" style={{ color: "#EAD9CE" }}>
+                        <div className="space-y-1" style={{ color: "#C3D2E8" }}>
                           <p><strong>Phone:</strong> {a.phone || "—"} · <strong>Degree:</strong> {a.degree || "—"} · <strong>CGPA:</strong> {a.cgpa || "—"}</p>
                           <p><strong>GitHub:</strong> {a.github || "—"} · <strong>LinkedIn:</strong> {a.linkedin || "—"} · <strong>Portfolio:</strong> {a.portfolio || "—"}</p>
                           <p><strong>Experience:</strong> {a.experience || "—"}</p>
                           {a.coverLetter && <p><strong>Cover letter:</strong> {a.coverLetter}</p>}
-                          <p className="font-mono text-xs" style={{ color: "#C4A094" }}>{a.applicationId}</p>
+                          <p className="font-mono text-xs" style={{ color: "#94A3B8" }}>{a.applicationId}</p>
                         </div>
                         <div className="space-y-3">
                           <Field label="Update status">
@@ -280,7 +280,7 @@ export default function AdminDashboard() {
                 )}
               </React.Fragment>
             ))}
-            {filteredInternships.length === 0 && <tr><td colSpan={7} style={{ color: "#C4A094" }}>No applications match.</td></tr>}
+            {filteredInternships.length === 0 && <tr><td colSpan={7} style={{ color: "#94A3B8" }}>No applications match.</td></tr>}
           </tbody>
         </table>
       </div>
@@ -302,8 +302,8 @@ export default function AdminDashboard() {
             {filteredPricing.map((r) => (
               <React.Fragment key={r._id}>
                 <tr>
-                  <td><strong>{r.name}</strong><br /><span style={{ color: "#C4A094" }}>{r.email} {r.phone ? `· ${r.phone}` : ""}</span></td>
-                  <td>{r.company || "—"}<br /><span style={{ color: "#C4A094" }}>{r.projectType || r.source} · {r.city || ""}</span></td>
+                  <td><strong>{r.name}</strong><br /><span style={{ color: "#94A3B8" }}>{r.email} {r.phone ? `· ${r.phone}` : ""}</span></td>
+                  <td>{r.company || "—"}<br /><span style={{ color: "#94A3B8" }}>{r.projectType || r.source} · {r.city || ""}</span></td>
                   <td>{r.budget || "—"}</td>
                   <td><span className={`badge ${r.status === "Approved" ? "badge-brand" : ""}`}>{r.status}</span></td>
                   <td>{fmtDate(r.createdAt)}</td>
@@ -315,9 +315,9 @@ export default function AdminDashboard() {
                 </tr>
                 {detailId === r._id && (
                   <tr>
-                    <td colSpan={6} style={{ background: "#35152F" }}>
+                    <td colSpan={6} style={{ background: "#080B12" }}>
                       <div className="grid gap-4 md:grid-cols-2 p-2 text-sm">
-                        <div className="space-y-2" style={{ color: "#EAD9CE" }}>
+                        <div className="space-y-2" style={{ color: "#C3D2E8" }}>
                           <p><strong>Request ID:</strong> <span className="font-mono">{r.requestId}</span></p>
                           <p><strong>Business type:</strong> {r.businessType || "—"} · <strong>City:</strong> {r.city || "—"}</p>
                           <p><strong>Message:</strong> {r.message || r.description || "—"}</p>
@@ -337,7 +337,7 @@ export default function AdminDashboard() {
                               </button>
                             </>
                           ) : (
-                            <p style={{ color: "#C4A094" }}>This request is {r.status}{r.decidedAt ? ` (${fmtDate(r.decidedAt)})` : ""}. Approving again is safe — it reuses the same client account.</p>
+                            <p style={{ color: "#94A3B8" }}>This request is {r.status}{r.decidedAt ? ` (${fmtDate(r.decidedAt)})` : ""}. Approving again is safe — it reuses the same client account.</p>
                           )}
                           {r.status !== "Pending" && (
                             <button className="btn-ghost w-full" onClick={() => act(async () => {
@@ -354,11 +354,11 @@ export default function AdminDashboard() {
                 )}
               </React.Fragment>
             ))}
-            {filteredPricing.length === 0 && <tr><td colSpan={6} style={{ color: "#C4A094" }}>No requests match.</td></tr>}
+            {filteredPricing.length === 0 && <tr><td colSpan={6} style={{ color: "#94A3B8" }}>No requests match.</td></tr>}
           </tbody>
         </table>
       </div>
-      <p className="text-xs" style={{ color: "#C4A094" }}>Approving creates (or reuses) exactly one client account and emails a secure invitation — no password is ever shown here. Notes are saved together with the approve/reject decision.</p>
+      <p className="text-xs" style={{ color: "#94A3B8" }}>Approving creates (or reuses) exactly one client account and emails a secure invitation — no password is ever shown here. Notes are saved together with the approve/reject decision.</p>
     </div>
   );
 
@@ -381,7 +381,7 @@ export default function AdminDashboard() {
               const setDraft = (f, v) => setClientEdits((d) => ({ ...d, [c._id]: { ...(d[c._id] || {}), [f]: v, status: draft.status !== undefined ? draft.status : c.status } }));
               return (
                 <tr key={c._id}>
-                  <td><strong>{c.name}</strong><br /><span style={{ color: "#C4A094" }}>{c.email}</span><br /><span className="font-mono text-xs" style={{ color: "#C4A094" }}>{c.clientId || ""}</span></td>
+                  <td><strong>{c.name}</strong><br /><span style={{ color: "#94A3B8" }}>{c.email}</span><br /><span className="font-mono text-xs" style={{ color: "#94A3B8" }}>{c.clientId || ""}</span></td>
                   <td style={{ minWidth: 150 }}>
                     <TextInput value={val("company")} onChange={(e) => setDraft("company", e.target.value)} placeholder="Company" aria-label="Company" />
                     <TextInput value={val("phone")} onChange={(e) => setDraft("phone", e.target.value)} placeholder="Phone" aria-label="Phone" style={{ marginTop: 6 }} />
@@ -401,12 +401,12 @@ export default function AdminDashboard() {
                         Save
                       </button>
                     </div>
-                    {c.status === "Invited" && <p className="text-xs mt-1" style={{ color: "#C4A094" }}>Setting status to Invited re-emails the secure invitation link.</p>}
+                    {c.status === "Invited" && <p className="text-xs mt-1" style={{ color: "#94A3B8" }}>Setting status to Invited re-emails the secure invitation link.</p>}
                   </td>
                 </tr>
               );
             })}
-            {filteredClients.length === 0 && <tr><td colSpan={5} style={{ color: "#C4A094" }}>No clients match.</td></tr>}
+            {filteredClients.length === 0 && <tr><td colSpan={5} style={{ color: "#94A3B8" }}>No clients match.</td></tr>}
           </tbody>
         </table>
       </div>
@@ -456,14 +456,14 @@ export default function AdminDashboard() {
               const setDraft = (f, v) => setProjEdits((d) => ({ ...d, [p._id]: { ...(d[p._id] || {}), [f]: v } }));
               return (
                 <tr key={p._id}>
-                  <td><strong>{p.name}</strong><br /><span style={{ color: "#C4A094" }}>{p.projectType || ""} · due {fmtDate(p.expectedCompletion)}</span></td>
+                  <td><strong>{p.name}</strong><br /><span style={{ color: "#94A3B8" }}>{p.projectType || ""} · due {fmtDate(p.expectedCompletion)}</span></td>
                   <td>{clientName(p.client)}</td>
                   <td>
                     <span className="badge badge-brand">{p.status}</span>
                     <div className="progress-track mt-2" style={{ width: 140 }}><div className="progress-bar" style={{ width: `${p.progress || 0}%` }} /></div>
                     <span className="font-mono text-xs">{p.progress || 0}%</span>
                   </td>
-                  <td>{p.paymentStatus}<br /><span style={{ color: "#C4A094" }}>{money(p.amountPaid)} paid of {money(p.budget)}</span></td>
+                  <td>{p.paymentStatus}<br /><span style={{ color: "#94A3B8" }}>{money(p.amountPaid)} paid of {money(p.budget)}</span></td>
                   <td style={{ minWidth: 300 }}>
                     <div className="grid grid-cols-3 gap-2">
                       <Select value={val("status", p.status)} onChange={(e) => setDraft("status", e.target.value)} aria-label="Status">{["Planned", "Active", "OnHold", "Completed", "Cancelled"].map((s) => <option key={s}>{s}</option>)}</Select>
@@ -484,7 +484,7 @@ export default function AdminDashboard() {
                 </tr>
               );
             })}
-            {projects.length === 0 && <tr><td colSpan={5} style={{ color: "#C4A094" }}>No projects yet. Approve a pricing request, then create one above.</td></tr>}
+            {projects.length === 0 && <tr><td colSpan={5} style={{ color: "#94A3B8" }}>No projects yet. Approve a pricing request, then create one above.</td></tr>}
           </tbody>
         </table>
       </div>
@@ -497,19 +497,19 @@ export default function AdminDashboard() {
         <h3 className="font-display font-bold">Notification center</h3>
         <button className="btn-ghost" style={{ padding: "0.4rem 0.9rem" }} onClick={() => act(() => api.patch("/notifications/read-all"), "All marked read.")}>Mark all read</button>
       </div>
-      <ul className="divide-y" style={{ borderColor: "#63384E" }}>
+      <ul className="divide-y" style={{ borderColor: "#293449" }}>
         {notifications.map((n) => (
-          <li key={n._id} className="flex items-start justify-between gap-3 p-3" style={{ borderTop: "1px solid #30212A", opacity: n.isRead ? 0.65 : 1 }}>
+          <li key={n._id} className="flex items-start justify-between gap-3 p-3" style={{ borderTop: "1px solid #111827", opacity: n.isRead ? 0.65 : 1 }}>
             <div>
               <p className="font-semibold">{n.title}</p>
-              <p className="text-sm" style={{ color: "#C4A094" }}>{n.message} · {fmtDate(n.createdAt)}</p>
+              <p className="text-sm" style={{ color: "#94A3B8" }}>{n.message} · {fmtDate(n.createdAt)}</p>
             </div>
             {!n.isRead && (
               <button className="btn-ghost shrink-0" style={{ padding: "0.3rem 0.7rem" }} onClick={() => act(() => api.patch(`/notifications/${n._id}/read`))}>Mark read</button>
             )}
           </li>
         ))}
-        {notifications.length === 0 && <li className="p-4" style={{ color: "#C4A094" }}>No notifications yet.</li>}
+        {notifications.length === 0 && <li className="p-4" style={{ color: "#94A3B8" }}>No notifications yet.</li>}
       </ul>
     </div>
   );
@@ -520,7 +520,7 @@ export default function AdminDashboard() {
 
   const renderContent = () => (
     <div className="space-y-6">
-      <p className="text-sm" style={{ color: "#C4A094" }}>
+      <p className="text-sm" style={{ color: "#94A3B8" }}>
         This CMS manages the team page, careers listings and news/blog. Items are drafts until you publish them.
         Team profiles should only be published with each person&apos;s consent (real name, role, photo and LinkedIn).
       </p>
@@ -540,8 +540,8 @@ export default function AdminDashboard() {
         <table className="table-base min-w-[560px]"><thead><tr><th>Name</th><th>Role</th><th>State</th><th /></tr></thead>
           <tbody>{team.map((m) => (
             <tr key={m._id}><td>{m.name}</td><td>{m.designation}</td><td>{m.isPublished ? "Published" : "Draft"}</td>
-              <td><button className="btn-ghost" style={{ padding: "0.3rem 0.7rem", color: "#E7B7A5" }} onClick={() => window.confirm("Delete this team member?") && act(() => api.delete(`/content/admin/team/${m._id}`), "Deleted.")}><Trash2 size={14} aria-hidden /></button></td></tr>
-          ))}{team.length === 0 && <tr><td colSpan={4} style={{ color: "#C4A094" }}>No team members yet.</td></tr>}</tbody></table>
+              <td><button className="btn-ghost" style={{ padding: "0.3rem 0.7rem", color: "#BFDBFE" }} onClick={() => window.confirm("Delete this team member?") && act(() => api.delete(`/content/admin/team/${m._id}`), "Deleted.")}><Trash2 size={14} aria-hidden /></button></td></tr>
+          ))}{team.length === 0 && <tr><td colSpan={4} style={{ color: "#94A3B8" }}>No team members yet.</td></tr>}</tbody></table>
       </div>
 
       <form className="card p-5 grid gap-3 md:grid-cols-3" onSubmit={(e) => { e.preventDefault(); act(() => api.post("/content/admin/jobs", jobForm), "Job opening saved."); }}>
@@ -558,8 +558,8 @@ export default function AdminDashboard() {
         <table className="table-base min-w-[560px]"><thead><tr><th>Title</th><th>State</th><th /></tr></thead>
           <tbody>{jobs.map((j) => (
             <tr key={j._id}><td>{j.title}</td><td>{j.isPublished ? "Published" : "Draft"}</td>
-              <td><button className="btn-ghost" style={{ padding: "0.3rem 0.7rem", color: "#E7B7A5" }} onClick={() => window.confirm("Delete this job opening?") && act(() => api.delete(`/content/admin/jobs/${j._id}`), "Deleted.")}><Trash2 size={14} aria-hidden /></button></td></tr>
-          ))}{jobs.length === 0 && <tr><td colSpan={3} style={{ color: "#C4A094" }}>No job openings yet.</td></tr>}</tbody></table>
+              <td><button className="btn-ghost" style={{ padding: "0.3rem 0.7rem", color: "#BFDBFE" }} onClick={() => window.confirm("Delete this job opening?") && act(() => api.delete(`/content/admin/jobs/${j._id}`), "Deleted.")}><Trash2 size={14} aria-hidden /></button></td></tr>
+          ))}{jobs.length === 0 && <tr><td colSpan={3} style={{ color: "#94A3B8" }}>No job openings yet.</td></tr>}</tbody></table>
       </div>
 
       <form className="card p-5 grid gap-3 md:grid-cols-3" onSubmit={(e) => { e.preventDefault(); act(() => api.post("/content/admin/posts", postForm), "Post saved."); }}>
@@ -578,8 +578,8 @@ export default function AdminDashboard() {
         <table className="table-base min-w-[560px]"><thead><tr><th>Post</th><th>Type</th><th>State</th><th /></tr></thead>
           <tbody>{posts.map((p) => (
             <tr key={p._id}><td>{p.title}</td><td>{p.type}</td><td>{p.status}</td>
-              <td><button className="btn-ghost" style={{ padding: "0.3rem 0.7rem", color: "#E7B7A5" }} onClick={() => window.confirm("Delete this post?") && act(() => api.delete(`/content/admin/posts/${p._id}`), "Deleted.")}><Trash2 size={14} aria-hidden /></button></td></tr>
-          ))}{posts.length === 0 && <tr><td colSpan={4} style={{ color: "#C4A094" }}>No posts yet.</td></tr>}</tbody></table>
+              <td><button className="btn-ghost" style={{ padding: "0.3rem 0.7rem", color: "#BFDBFE" }} onClick={() => window.confirm("Delete this post?") && act(() => api.delete(`/content/admin/posts/${p._id}`), "Deleted.")}><Trash2 size={14} aria-hidden /></button></td></tr>
+          ))}{posts.length === 0 && <tr><td colSpan={4} style={{ color: "#94A3B8" }}>No posts yet.</td></tr>}</tbody></table>
       </div>
     </div>
   );
@@ -604,11 +604,11 @@ export default function AdminDashboard() {
       </form>
       <div className="card p-6">
         <h3 className="font-display font-bold text-lg">Your account</h3>
-        <p className="mt-3 text-sm leading-relaxed" style={{ color: "#C4A094" }}>
-          Signed in as <strong style={{ color: "#F7F0E8" }}>{user?.account?.email}</strong> ({user?.role}).
+        <p className="mt-3 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>
+          Signed in as <strong style={{ color: "#F4F7FC" }}>{user?.account?.email}</strong> ({user?.role}).
           Sensitive admin actions (approvals, status changes, deletions) are recorded in the server audit log.
         </p>
-        <p className="mt-3 text-sm" style={{ color: "#C4A094" }}>
+        <p className="mt-3 text-sm" style={{ color: "#94A3B8" }}>
           Server configuration (database, JWT secret, email) is managed through <span className="font-mono">server/.env</span> — see <span className="font-mono">server/.env.example</span>.
         </p>
       </div>
@@ -631,37 +631,37 @@ export default function AdminDashboard() {
   const switchTab = (id) => { setTab(id); setQ(""); setStatusFilter(""); setDetailId(null); };
 
   return (
-    <div className="min-h-screen" style={{ background: "#35152F", color: "#F7F0E8" }}>
+    <div className="min-h-screen" style={{ background: "#080B12", color: "#F4F7FC" }}>
       <Seo title="Admin dashboard" />
       <div className="flex">
-        <aside className="hidden lg:flex w-64 shrink-0 flex-col min-h-screen sticky top-0 p-4" style={{ borderRight: "1px solid #63384E", background: "#24101F" }} aria-label="Admin navigation">
-          <Link to="/" className="font-display text-xl font-black px-2 py-2 inline-flex items-center gap-2.5"><img src="/images/logo-pp.png" alt="" width={35} height={32} loading="lazy" decoding="async" style={{ height: 32, width: "auto", display: "block" }} />Penny<span style={{ color: "#D58A80" }}> Perks</span></Link>
-          <p className="px-2 text-xs font-mono mb-4" style={{ color: "#C4A094" }}>ADMIN PORTAL</p>
+        <aside className="hidden lg:flex w-64 shrink-0 flex-col min-h-screen sticky top-0 p-4" style={{ borderRight: "1px solid #293449", background: "#080B12" }} aria-label="Admin navigation">
+          <Link to="/" className="font-display text-xl font-black px-2 py-2 inline-flex items-center gap-2.5"><img src="/images/logo-pp.png" alt="" width={35} height={32} loading="lazy" decoding="async" style={{ height: 32, width: "auto", display: "block" }} />Penny<span style={{ color: "#3B82F6" }}> Perks</span></Link>
+          <p className="px-2 text-xs font-mono mb-4" style={{ color: "#94A3B8" }}>ADMIN PORTAL</p>
           <nav className="space-y-1">
             {TABS.map(({ id, label, icon: Icon }) => (
               <button key={id} onClick={() => switchTab(id)} aria-current={tab === id ? "page" : undefined}
                 className="relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold overflow-hidden"
-                style={tab === id ? { color: "#35152F" } : { color: "#EAD9CE" }}>
+                style={tab === id ? { color: "#080B12" } : { color: "#C3D2E8" }}>
                 {tab === id && (
                   <motion.span
                     layoutId="admin-active-tab"
                     className="absolute inset-0 rounded-xl"
-                    style={{ background: "#D58A80" }}
+                    style={{ background: "#3B82F6" }}
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     aria-hidden="true"
                   />
                 )}
                 <span className="relative flex items-center gap-3"><Icon size={17} aria-hidden /> {label}</span>
                 {id === "notifications" && unread > 0 && (
-                  <span className="ml-auto rounded-full px-2 py-0.5 text-xs font-mono" style={{ background: "#35152F", color: "#C58B83" }}>{unread}</span>
+                  <span className="ml-auto rounded-full px-2 py-0.5 text-xs font-mono" style={{ background: "#080B12", color: "#60A5FA" }}>{unread}</span>
                 )}
                 {id === "pricing" && (stats?.pendingPricingRequests || 0) > 0 && (
-                  <span className="ml-auto rounded-full px-2 py-0.5 text-xs font-mono" style={{ background: "#35152F", color: "#C58B83" }}>{stats.pendingPricingRequests}</span>
+                  <span className="ml-auto rounded-full px-2 py-0.5 text-xs font-mono" style={{ background: "#080B12", color: "#60A5FA" }}>{stats.pendingPricingRequests}</span>
                 )}
               </button>
             ))}
           </nav>
-          <button onClick={onLogout} className="mt-auto flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold" style={{ color: "#E7B7A5" }}>
+          <button onClick={onLogout} className="mt-auto flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold" style={{ color: "#BFDBFE" }}>
             <LogOut size={17} aria-hidden /> Logout
           </button>
         </aside>
@@ -670,26 +670,26 @@ export default function AdminDashboard() {
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
               <h1 className="font-display text-3xl font-black">{TABS.find((t) => t.id === tab)?.label}</h1>
-              <p className="text-sm mt-1" style={{ color: "#C4A094" }}>Welcome, {user?.account?.name || "Admin"} · {user?.account?.email}</p>
+              <p className="text-sm mt-1" style={{ color: "#94A3B8" }}>Welcome, {user?.account?.name || "Admin"} · {user?.account?.email}</p>
             </div>
             <div className="flex gap-2">
               <Link to="/" className="btn-ghost" style={{ padding: "0.5rem 1rem" }}>View website</Link>
-              <button onClick={onLogout} className="lg:hidden btn-ghost" style={{ padding: "0.5rem 1rem", color: "#E7B7A5" }}>Logout</button>
+              <button onClick={onLogout} className="lg:hidden btn-ghost" style={{ padding: "0.5rem 1rem", color: "#BFDBFE" }}>Logout</button>
             </div>
           </div>
 
           {/* Mobile tab bar */}
           <nav className="lg:hidden flex gap-2 overflow-x-auto pb-4" aria-label="Admin sections">
             {TABS.map(({ id, label }) => (
-              <button key={id} onClick={() => switchTab(id)} className="btn-ghost shrink-0" style={tab === id ? { background: "#D58A80", color: "#FFFFFF", borderColor: "#D58A80", padding: "0.45rem 0.9rem" } : { padding: "0.45rem 0.9rem" }}>
+              <button key={id} onClick={() => switchTab(id)} className="btn-ghost shrink-0" style={tab === id ? { background: "#3B82F6", color: "#FFFFFF", borderColor: "#3B82F6", padding: "0.45rem 0.9rem" } : { padding: "0.45rem 0.9rem" }}>
                 {label}
               </button>
             ))}
           </nav>
 
           <FormStatus error={error} />
-          {notice && <p role="status" className="rounded-xl px-4 py-3 text-sm mb-4" style={{ border: "1px solid #6E7F5C", color: "#D8C3AC", background: "#2A2027" }}>{notice}</p>}
-          {pwMsg && <p role="status" className="rounded-xl px-4 py-3 text-sm mb-4" style={{ border: "1px solid #6E7F5C", color: "#D8C3AC", background: "#2A2027" }}>{pwMsg}</p>}
+          {notice && <p role="status" className="rounded-xl px-4 py-3 text-sm mb-4" style={{ border: "1px solid #64748B", color: "#BFDBFE", background: "#111827" }}>{notice}</p>}
+          {pwMsg && <p role="status" className="rounded-xl px-4 py-3 text-sm mb-4" style={{ border: "1px solid #64748B", color: "#BFDBFE", background: "#111827" }}>{pwMsg}</p>}
 
           {loading ? (
             <div className="space-y-4" aria-label="Loading workspace">

@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
+import { PageHero, PhotoFigure, Reveal, SectionBridge, SectionHeading, Seo } from "../components/ui";
 import { ItalicEmphasis, MaskedLines, OutlineToSolid, OutlinedWord } from "../components/Kinetic";
 import { LayeredPhotos, photoSrcSet, photoWebp } from "../components/AuroraStory";
 import PosCinematicStory from "../components/PosCinematicStory";
@@ -28,7 +28,7 @@ function FaqItem({ q, a }) {
         className="flex w-full items-center justify-between gap-4 p-5 text-left"
       >
         <span className="font-display font-bold">{q}</span>
-        <ChevronDown size={18} aria-hidden style={{ color: "#D58A80", flexShrink: 0, transition: "transform 0.35s cubic-bezier(0.22,1,0.36,1)", transform: open ? "rotate(180deg)" : "none" }} />
+        <ChevronDown size={18} aria-hidden style={{ color: "#3B82F6", flexShrink: 0, transition: "transform 0.35s cubic-bezier(0.22,1,0.36,1)", transform: open ? "rotate(180deg)" : "none" }} />
       </button>
       <AnimatePresence initial={false}>
         {open && (
@@ -39,7 +39,7 @@ function FaqItem({ q, a }) {
             transition={{ duration: reduced ? 0.01 : 0.4, ease: [0.22, 1, 0.36, 1] }}
             style={{ overflow: "hidden" }}
           >
-            <p className="px-5 pb-5 leading-relaxed" style={{ color: "#C4A094" }}>{a}</p>
+            <p className="px-5 pb-5 leading-relaxed" style={{ color: "#94A3B8" }}>{a}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -68,17 +68,17 @@ function LmsPreview() {
   }, [reduced]);
 
   const shelves = [
-    ["#9A6248", "#B76E63", "#5B3A52", "#8A7A5F", "#B08A6E", "#6E4A3A"],
-    ["#5B3A52", "#B08A6E", "#C8A687", "#8A7A5F", "#B76E63", "#A87B5F"],
+    ["#2563EB", "#3B82F6", "#93C5FD", "#94A3B8", "#BFDBFE", "#CBD5E1"],
+    ["#60A5FA", "#93C5FD", "#BFDBFE", "#3B82F6", "#2563EB", "#94A3B8"],
   ];
   return (
     <div className="card min-w-0 max-w-full p-6 md:p-8">
       <p className="eyebrow">Illustrative preview</p>
-      <div className="mt-4 rounded-xl px-4 py-3 font-mono text-sm [overflow-wrap:anywhere]" style={{ background: "#35152F", border: "1px solid #63384E" }} aria-label={`Smart search example: ${phrase}`}>
-        <span style={{ color: "#C58B83" }}>⌕</span> {typed}
-        <span aria-hidden="true" style={{ color: "#D58A80" }}>|</span>
+      <div className="mt-4 rounded-xl px-4 py-3 font-mono text-sm [overflow-wrap:anywhere]" style={{ background: "#F4F7FC", border: "1px solid #D9E2F2", color: "#080B12" }} aria-label={`Smart search example: ${phrase}`}>
+        <span style={{ color: "#2563EB" }}>⌕</span> {typed}
+        <span aria-hidden="true" style={{ color: "#2563EB" }}>|</span>
       </div>
-      <p className="mt-2 text-xs" style={{ color: "#C4A094" }}>Natural-language smart search is in development for Penny Perks LMS (Coming 2027).</p>
+      <p className="mt-2 text-xs" style={{ color: "#475569" }}>Natural-language smart search is in development for Penny Perks LMS (Coming 2027).</p>
       <AnimatePresence>
         {typed === phrase && (
           <motion.ul
@@ -95,9 +95,9 @@ function LmsPreview() {
                 variants={{ hidden: { opacity: 0, y: 14, scale: 0.98 }, show: { opacity: 1, y: 0, scale: 1 } }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="rounded-xl px-4 py-3 text-sm flex items-center justify-between gap-3"
-                style={{ background: "#542638", border: "1px solid #63384E" }}
+                style={{ background: "#F8FAFE", border: "1px solid #D9E2F2", color: "#080B12" }}
               >
-                <span><strong>{t}</strong><span className="block text-xs" style={{ color: "#C4A094" }}>Available · Library shelf 4</span></span>
+                <span><strong>{t}</strong><span className="block text-xs" style={{ color: "#475569" }}>Available · Library shelf 4</span></span>
                 <span className="badge badge-brand shrink-0">Found</span>
               </motion.li>
             ))}
@@ -105,7 +105,7 @@ function LmsPreview() {
         )}
       </AnimatePresence>
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <button type="button" className="btn-ghost" style={{ padding: "0.55rem 1.1rem" }} onClick={() => setIssued((v) => !v)} aria-pressed={issued}>
+        <button type="button" className="btn-primary" style={{ padding: "0.55rem 1.1rem" }} onClick={() => setIssued((v) => !v)} aria-pressed={issued}>
           {issued ? "Return book" : "Issue a book"}
         </button>
         <AnimatePresence mode="wait" initial={false}>
@@ -139,10 +139,10 @@ function LmsPreview() {
               />
             ))}
           </div>
-          <div style={{ height: 8, background: "#6E4A3A", borderRadius: 3, marginTop: 2 }} aria-hidden="true" />
+          <div style={{ height: 8, background: "#CBD5E1", borderRadius: 3, marginTop: 2 }} aria-hidden="true" />
         </div>
       ))}
-      <p className="mt-5 text-sm" style={{ color: "#C4A094" }}>
+      <p className="mt-5 text-sm" style={{ color: "#475569" }}>
         Cataloguing, issue &amp; return with fines, student/staff logins and librarian reports — arriving 2027.
       </p>
     </div>
@@ -186,11 +186,11 @@ export function ProductsIndex() {
 
         <div className="mx-auto max-w-7xl mt-16">
           <SectionHeading eyebrow="What's next at Penny Perks" title="We're building more." />
-          <p style={{ color: "#C4A094" }} className="mb-6">Be the first to know.</p>
+          <p style={{ color: "#94A3B8" }} className="mb-6">Be the first to know.</p>
           <div className="grid gap-4 sm:grid-cols-3">
             {FUTURE_PRODUCTS.map((name) => (
               <div key={name} className="card p-6 text-center">
-                <Lock className="mx-auto" size={18} style={{ color: "#D58A80" }} aria-hidden />
+                <Lock className="mx-auto" size={18} style={{ color: "#3B82F6" }} aria-hidden />
                 <p className="mt-3 font-display font-bold">{name}</p>
                 <p className="badge mt-2">Coming soon</p>
               </div>
@@ -274,12 +274,12 @@ export function PosPage() {
           <Reveal>
             <div className="card p-8">
               <p className="eyebrow">Pricing</p>
-              <p className="font-display text-4xl font-black mt-3">₹12,000 <span className="text-base font-semibold" style={{ color: "#C4A094" }}>per outlet / year</span></p>
-              <p className="mt-2 font-mono" style={{ color: "#C58B83" }}>One-time setup fee: ₹5,000</p>
-              <p className="mt-4 leading-relaxed" style={{ color: "#C4A094" }}>
+              <p className="font-display text-4xl font-black mt-3">₹12,000 <span className="text-base font-semibold" style={{ color: "#94A3B8" }}>per outlet / year</span></p>
+              <p className="mt-2 font-mono" style={{ color: "#60A5FA" }}>One-time setup fee: ₹5,000</p>
+              <p className="mt-4 leading-relaxed" style={{ color: "#94A3B8" }}>
                 Includes updates and support. One clear yearly price, with no per-transaction fees.
               </p>
-              <p className="mt-4 text-sm rounded-xl px-4 py-3" style={{ border: "1px solid #333", color: "#EAD9CE" }}>{POS.comingSoon}</p>
+              <p className="mt-4 text-sm rounded-xl px-4 py-3" style={{ border: "1px solid #293449", color: "#C3D2E8" }}>{POS.comingSoon}</p>
               <Link to="/contact" className="btn-primary mt-6">Book a free demo <ArrowRight size={16} aria-hidden /></Link>
             </div>
           </Reveal>
@@ -293,7 +293,7 @@ export function PosPage() {
             {POS.features.map((f, i) => (
               <Card key={f.title} delay={i * 0.08} direction="scale" staticCard className="p-6">
                 <h3 className="font-display text-xl font-bold">{f.title}</h3>
-                <p className="mt-2 leading-relaxed" style={{ color: "#C4A094" }}>{f.text}</p>
+                <p className="mt-2 leading-relaxed" style={{ color: "#94A3B8" }}>{f.text}</p>
               </Card>
             ))}
           </div>
@@ -350,7 +350,7 @@ export function PosPage() {
                 ]}
               />
             </h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#94A3B8" }}>
               The kitchen works from the same order the counter sees — and billing keeps moving
               when the internet does not. This is the room Penny Perks POS was built for.
             </p>
@@ -418,150 +418,156 @@ export function LmsPage() {
   return (
     <>
       <Seo title="Penny Perks LMS — Coming 2027" description="A modern library system for schools and colleges: cataloguing, issue/return, fines, smart search and librarian reports. Join early access." />
-      <PageHero
-        eyebrow="Coming 2027"
-        serifLead="a modern library system —"
-        title="Penny Perks LMS"
-        lead={LMS.tagline}
-      />
-      <section className="px-5 pb-20">
-        <div className="mx-auto grid max-w-7xl items-start gap-6 lg:grid-cols-2">
-          <Reveal dir="left" className="min-w-0 lg:sticky lg:top-28">
-            <PhotoFigure
-              direction="left"
-              parallax={1}
-              pattern="mask"
-              src="/images/lms-dashboard.jpg"
-              alt="Penny Perks LMS conceptual preview: a librarian dashboard with book collections, totals and an issue-and-return station, beside a student portal tablet in a library. Planned for 2027."
-              badge="CONCEPT PREVIEW · COMING 2027"
-              caption="Concept preview of Penny Perks LMS (Coming 2027) — librarian dashboard, book collections and issue & return, designed for schools and colleges."
-              imgClassName="aspect-[16/10]"
-            />
-          </Reveal>
-          <Reveal delay={0.1} className="min-w-0"><LmsPreview /></Reveal>
-        </div>
-      </section>
-      <section className="relative overflow-hidden px-5 pb-20">
-        <OutlinedWord tone="dark" className="absolute -left-6 top-16 text-[clamp(7rem,17vw,14rem)]">GROW</OutlinedWord>
-        <div className="relative mx-auto max-w-7xl">
-          <SectionHeading eyebrow="Concept preview — Coming 2027" title="For students and librarians" />
-          <div className="grid gap-6 md:grid-cols-2">
-            <Reveal dir="left">
+      <div className="lms-light" style={{ background: "#F4F7FC", color: "#080B12" }}>
+        <PageHero
+          light
+          eyebrow="Coming 2027"
+          serifLead="a modern library system —"
+          title="Penny Perks LMS"
+          lead={LMS.tagline}
+        />
+        <section className="px-5 pb-20">
+          <div className="mx-auto grid max-w-7xl items-start gap-6 lg:grid-cols-2">
+            <Reveal dir="left" className="min-w-0 lg:sticky lg:top-28">
               <PhotoFigure
-                src="/images/lms-catalogue-close.jpg"
-                webpSrc="/images/lms-catalogue-close.webp"
-                srcSet="/images/lms-catalogue-close-700.jpg 700w, /images/lms-catalogue-close.jpg 1200w"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
-                alt="Close-up of the Penny Perks LMS concept preview: a digital book collection grid with categories and availability labels. Planned for 2027."
-                caption="Book catalogue & collections — search, categories and availability at a glance."
-                badge="CONCEPT PREVIEW · 2027"
                 direction="left"
                 parallax={1}
-                pattern="zoom"
-                imgClassName="aspect-[4/3]"
+                pattern="mask"
+                src="/images/lms-dashboard.jpg"
+                alt="Penny Perks LMS conceptual preview: a librarian dashboard with book collections, totals and an issue-and-return station, beside a student portal tablet in a library. Planned for 2027."
+                badge="CONCEPT PREVIEW · COMING 2027"
+                caption="Concept preview of Penny Perks LMS (Coming 2027) — librarian dashboard, book collections and issue & return, designed for schools and colleges."
+                imgClassName="aspect-[16/10]"
               />
             </Reveal>
-            <Reveal dir="right" delay={0.12}>
-              <PhotoFigure
-                src="/images/lms-student-close.jpg"
-                webpSrc="/images/lms-student-close.webp"
-                srcSet="/images/lms-student-close-700.jpg 700w, /images/lms-student-close.jpg 1200w"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
-                alt="Close-up of the Penny Perks LMS student portal concept preview on a tablet: borrowed books, a return QR code and book details. Planned for 2027."
-                caption="Student portal — borrowed books, due dates and return by QR code."
-                badge="CONCEPT PREVIEW · 2027"
-                direction="right"
-                parallax={1}
-                pattern="drift"
-                tilt
-                imgClassName="aspect-[4/3]"
-              />
-            </Reveal>
+            <Reveal delay={0.1} className="min-w-0"><LmsPreview /></Reveal>
           </div>
-        </div>
-      </section>
-
-      {/* WHERE LEARNING HAPPENS — layered photography, clearly a 2027 concept */}
-      <section className="relative overflow-hidden px-5 pb-20" aria-label="Learning spaces Penny Perks LMS is being designed for — Coming 2027">
-        <div className="relative mx-auto max-w-7xl">
-          <Reveal>
-            <p className="eyebrow" style={{ color: "#C58B83" }}>Where learning happens</p>
-            <h2
-              aria-label="Books, people, calm — the library, without the paperwork tangle."
-              className="font-display font-black tracking-tight mt-4"
-              style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}
-            >
-              <MaskedLines
-                lines={[
-                  "Books, people, calm —",
-                  <span key="lms-floor-l2">the library, <ItalicEmphasis tone="dark" delay={0.24}>without the tangle.</ItalicEmphasis></span>,
-                ]}
-              />
-            </h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
-              Penny Perks LMS is being designed around the real library: students finding books fast,
-              and librarians spending less time on registers. <strong style={{ color: "#F7F0E8" }}>Coming 2027.</strong>
-            </p>
-          </Reveal>
-          <div className="mt-12">
-            <LayeredPhotos
-              back={{
-                src: "/images/photos/students-collaborating-800.jpg",
-                webpSrc: photoWebp("/images/photos/students-collaborating-800"),
-                srcSet: photoSrcSet("/images/photos/students-collaborating"),
-                sizes: "(max-width: 1024px) 100vw, 760px",
-                alt: "Students collaborating around laptops at a table in a learning space — illustrative photograph. Penny Perks LMS is a concept arriving in 2027.",
-                caption: "Illustrative photograph — students learning together; the LMS digital experience is a concept preview, Coming 2027.",
-                badge: "CONCEPT · COMING 2027",
-                direction: "left",
-                pattern: "mask",
-                parallax: 1,
-                imgClassName: "aspect-[16/10]",
-              }}
-              front={{
-                src: "/images/photos/library-lms-800.jpg",
-                webpSrc: photoWebp("/images/photos/library-lms-800"),
-                srcSet: photoSrcSet("/images/photos/library-lms"),
-                sizes: "(max-width: 1024px) 100vw, 520px",
-                alt: "Wooden library shelves holding rows of hardcover books — illustrative photograph. Penny Perks LMS is a concept arriving in 2027.",
-                caption: "Illustrative photograph — the shelves the catalogue keeps track of. LMS arriving 2027.",
-                badge: "CONCEPT · COMING 2027",
-                direction: "right",
-                pattern: "zoom",
-                parallax: 1,
-                objectPosition: "50% 50%",
-                imgClassName: "aspect-[4/3]",
-              }}
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="px-5 pb-20">
-        <div className="mx-auto max-w-7xl grid gap-10 lg:grid-cols-2">
-          <Reveal>
-            <div className="card p-8 h-full">
-              <h2 className="font-display text-2xl font-black">What it will do</h2>
-              <ul className="mt-5 space-y-3" style={{ color: "#EAD9CE" }}>
-                {LMS.features.map((f) => (
-                  <li key={f} className="flex gap-3"><span style={{ color: "#D58A80" }}>—</span>{f}</li>
-                ))}
-              </ul>
-              <p className="mt-6 text-sm rounded-xl px-4 py-3" style={{ border: "1px solid #333", color: "#EAD9CE" }}>
-                {LMS.inDevelopment}
-              </p>
-              <p className="mt-4" style={{ color: "#C4A094" }}>{LMS.audience}</p>
-              <p className="mt-2 text-sm" style={{ color: "#C4A094" }}>
-                Pricing: per-institution yearly price, to be announced before launch.
-              </p>
+        </section>
+        <section className="relative overflow-hidden px-5 py-20" style={{ background: "#FFFFFF" }}>
+          <OutlinedWord tone="light" className="absolute -left-6 top-16 text-[clamp(7rem,17vw,14rem)]">GROW</OutlinedWord>
+          <div className="relative mx-auto max-w-7xl">
+            <SectionHeading eyebrow="Concept preview — Coming 2027" title="For students and librarians" />
+            <div className="grid gap-6 md:grid-cols-2">
+              <Reveal dir="left">
+                <PhotoFigure
+                  src="/images/lms-catalogue-close.jpg"
+                  webpSrc="/images/lms-catalogue-close.webp"
+                  srcSet="/images/lms-catalogue-close-700.jpg 700w, /images/lms-catalogue-close.jpg 1200w"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                  alt="Close-up of the Penny Perks LMS concept preview: a digital book collection grid with categories and availability labels. Planned for 2027."
+                  caption="Book catalogue & collections — search, categories and availability at a glance."
+                  badge="CONCEPT PREVIEW · 2027"
+                  direction="left"
+                  parallax={1}
+                  pattern="zoom"
+                  imgClassName="aspect-[4/3]"
+                />
+              </Reveal>
+              <Reveal dir="right" delay={0.12}>
+                <PhotoFigure
+                  src="/images/lms-student-close.jpg"
+                  webpSrc="/images/lms-student-close.webp"
+                  srcSet="/images/lms-student-close-700.jpg 700w, /images/lms-student-close.jpg 1200w"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                  alt="Close-up of the Penny Perks LMS student portal concept preview on a tablet: borrowed books, a return QR code and book details. Planned for 2027."
+                  caption="Student portal — borrowed books, due dates and return by QR code."
+                  badge="CONCEPT PREVIEW · 2027"
+                  direction="right"
+                  parallax={1}
+                  pattern="drift"
+                  tilt
+                  imgClassName="aspect-[4/3]"
+                />
+              </Reveal>
             </div>
-          </Reveal>
-          <Reveal>
-            <h2 className="font-display text-2xl font-black mb-5">Join the early access list</h2>
-            <DemoForm variant="lms" />
-          </Reveal>
-        </div>
-      </section>
+          </div>
+        </section>
+
+        {/* WHERE LEARNING HAPPENS — layered photography, clearly a 2027 concept */}
+        <section className="relative overflow-hidden px-5 py-20" aria-label="Learning spaces Penny Perks LMS is being designed for — Coming 2027" style={{ background: "var(--grad-soft)" }}>
+          <div className="relative mx-auto max-w-7xl">
+            <Reveal>
+              <p className="eyebrow">Where learning happens</p>
+              <h2
+                aria-label="Books, people, calm — the library, without the paperwork tangle."
+                className="font-display font-black tracking-tight mt-4"
+                style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02, color: "#080B12" }}
+              >
+                <MaskedLines
+                  lines={[
+                    "Books, people, calm —",
+                    <span key="lms-floor-l2">the library, <ItalicEmphasis tone="light" delay={0.24}>without the tangle.</ItalicEmphasis></span>,
+                  ]}
+                />
+              </h2>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#475569" }}>
+                Penny Perks LMS is being designed around the real library: students finding books fast,
+                and librarians spending less time on registers. <strong style={{ color: "#080B12" }}>Coming 2027.</strong>
+              </p>
+            </Reveal>
+            <div className="mt-12">
+              <LayeredPhotos
+                back={{
+                  src: "/images/photos/students-collaborating-800.jpg",
+                  webpSrc: photoWebp("/images/photos/students-collaborating-800"),
+                  srcSet: photoSrcSet("/images/photos/students-collaborating"),
+                  sizes: "(max-width: 1024px) 100vw, 760px",
+                  alt: "Students collaborating around laptops at a table in a learning space — illustrative photograph. Penny Perks LMS is a concept arriving in 2027.",
+                  caption: "Illustrative photograph — students learning together; the LMS digital experience is a concept preview, Coming 2027.",
+                  badge: "CONCEPT · COMING 2027",
+                  direction: "left",
+                  pattern: "mask",
+                  parallax: 1,
+                  imgClassName: "aspect-[16/10]",
+                }}
+                front={{
+                  src: "/images/photos/library-lms-800.jpg",
+                  webpSrc: photoWebp("/images/photos/library-lms-800"),
+                  srcSet: photoSrcSet("/images/photos/library-lms"),
+                  sizes: "(max-width: 1024px) 100vw, 520px",
+                  alt: "Wooden library shelves holding rows of hardcover books — illustrative photograph. Penny Perks LMS is a concept arriving in 2027.",
+                  caption: "Illustrative photograph — the shelves the catalogue keeps track of. LMS arriving 2027.",
+                  badge: "CONCEPT · COMING 2027",
+                  direction: "right",
+                  pattern: "zoom",
+                  parallax: 1,
+                  objectPosition: "50% 50%",
+                  imgClassName: "aspect-[4/3]",
+                }}
+              />
+            </div>
+          </div>
+        </section>
+
+        <section className="px-5 py-20 pb-24">
+          <div className="mx-auto max-w-7xl grid gap-10 lg:grid-cols-2">
+            <Reveal>
+              <div className="card p-8 h-full">
+                <h2 className="font-display text-2xl font-black">What it will do</h2>
+                <ul className="mt-5 space-y-3" style={{ color: "#1E293B" }}>
+                  {LMS.features.map((f) => (
+                    <li key={f} className="flex gap-3"><span style={{ color: "#2563EB" }}>—</span>{f}</li>
+                  ))}
+                </ul>
+                <p className="mt-6 text-sm rounded-xl px-4 py-3" style={{ border: "1px solid #BFDBFE", background: "#EFF6FF", color: "#1E3A8A" }}>
+                  {LMS.inDevelopment}
+                </p>
+                <p className="mt-4" style={{ color: "#475569" }}>{LMS.audience}</p>
+                <p className="mt-2 text-sm" style={{ color: "#475569" }}>
+                  Pricing: per-institution yearly price, to be announced before launch.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal>
+              <h2 className="font-display text-2xl font-black mb-5">Join the early access list</h2>
+              <div className="lms-form-dark">
+                <DemoForm variant="lms" />
+              </div>
+            </Reveal>
+          </div>
+        </section>
+        <SectionBridge from="#F4F7FC" to="#080B12" />
+      </div>
     </>
   );
 }

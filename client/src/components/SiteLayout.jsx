@@ -3,7 +3,7 @@ import Footer from "./Footer";
 
 export default function SiteLayout({ children }) {
   return (
-    <div className="min-h-screen" style={{ background: "#35152F", color: "#F7F0E8" }}>
+    <div className="min-h-screen" style={{ background: "#080B12", color: "#F4F7FC" }}>
       <Navbar />
       <main>{children}</main>
       <Footer />

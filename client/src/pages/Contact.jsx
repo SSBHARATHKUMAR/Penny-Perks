@@ -19,14 +19,14 @@ export default function Contact() {
               <div className="card p-6">
                 <p className="eyebrow">Email us</p>
                 <ul className="mt-4 space-y-2 text-sm">
-                  <li>General — <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a></li>
-                  <li>Chair — <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.chair}`}>{COMPANY.emails.chair}</a></li>
-                  <li>CEO — <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.ceo}`}>{COMPANY.emails.ceo}</a></li>
-                  <li>Sales &amp; demos — <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.sales}`}>{COMPANY.emails.sales}</a></li>
-                  <li>Careers — <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a></li>
-                  <li>Support — <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a></li>
+                  <li>General — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a></li>
+                  <li>Chair — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.chair}`}>{COMPANY.emails.chair}</a></li>
+                  <li>CEO — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.ceo}`}>{COMPANY.emails.ceo}</a></li>
+                  <li>Sales &amp; demos — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.sales}`}>{COMPANY.emails.sales}</a></li>
+                  <li>Careers — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a></li>
+                  <li>Support — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a></li>
                 </ul>
-                <p className="mt-4 flex items-center gap-2 text-sm" style={{ color: "#C4A094" }}>
+                <p className="mt-4 flex items-center gap-2 text-sm" style={{ color: "#94A3B8" }}>
                   <Mail size={15} aria-hidden /> We usually reply within one business day.
                 </p>
               </div>
@@ -49,10 +49,10 @@ export default function Contact() {
             <Reveal delay={0.16}>
               <div className="card p-6">
                 <p className="eyebrow">Elsewhere</p>
-                <ul className="mt-4 space-y-2 text-sm" style={{ color: "#EAD9CE" }}>
+                <ul className="mt-4 space-y-2 text-sm" style={{ color: "#C3D2E8" }}>
                   <li>Based in {COMPANY.location}.</li>
                   <li>WhatsApp business number — to be announced here once confirmed.</li>
-                  <li>Client login — <a href="/client/login" className="font-semibold hover:text-[#C58B83]">sign in to your dashboard</a></li>
+                  <li>Client login — <a href="/client/login" className="font-semibold hover:text-[#60A5FA]">sign in to your dashboard</a></li>
                 </ul>
               </div>
             </Reveal>

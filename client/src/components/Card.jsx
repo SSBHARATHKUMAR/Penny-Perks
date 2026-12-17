@@ -25,7 +25,7 @@ export function Card({ children, className = "", style, delay = 0, staticCard = 
   const smallScreen = typeof window !== "undefined" && window.innerWidth < 640;
   return (
     <motion.div
-      className="h-full"
+      className="h-full min-w-0"
       initial={reduced ? false : smallScreen ? DIRECTIONS.up : DIRECTIONS[direction] || DIRECTIONS.up}
       whileInView={{ opacity: 1, y: 0, x: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.25 }}
@@ -93,7 +93,7 @@ export function ProductCard({ to, badge, badgeBrand = true, title, titleAs: Titl
 
   return (
     <motion.div
-      className="h-full"
+      className="h-full min-w-0"
       initial={reduced ? false : { opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
@@ -102,15 +102,15 @@ export function ProductCard({ to, badge, badgeBrand = true, title, titleAs: Titl
       <Link
         ref={cardRef}
         to={to}
-        className="card card-accent group flex h-full flex-col p-8"
+        className="card card-accent group flex h-full min-w-0 flex-col p-8"
         onMouseMove={onMove}
         onMouseLeave={onLeave}
       >
         <span className={`badge self-start ${badgeBrand ? "badge-brand" : ""}`}>{badge}</span>
         <TitleTag className="font-display text-3xl font-black mt-4">{title}</TitleTag>
-        <p className="card-tagline mt-2 text-lg" style={{ color: "#C4A094" }}>{tagline}</p>
+        <p className="card-tagline mt-2 text-lg" style={{ color: "#94A3B8" }}>{tagline}</p>
         {meta && (
-          <p className="mt-3 font-mono text-sm" style={{ color: "#C58B83" }}>{meta}</p>
+          <p className="mt-3 font-mono text-sm" style={{ color: "#60A5FA" }}>{meta}</p>
         )}
         <div className="card-visual-scale relative mt-6 overflow-hidden rounded-2xl">
           <div className="card-visual-bg" aria-hidden="true" />
@@ -120,7 +120,7 @@ export function ProductCard({ to, badge, badgeBrand = true, title, titleAs: Titl
             </div>
           </div>
         </div>
-        <span className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold" style={{ color: "#C58B83" }}>
+        <span className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold" style={{ color: "#60A5FA" }}>
           {cta} <ArrowRight size={16} aria-hidden className="card-arrow" />
         </span>
       </Link>

@@ -31,7 +31,7 @@ export default function Services() {
           <motion.div
             aria-hidden="true"
             className="absolute bottom-8 left-3 top-8 w-[2px] rounded-full md:left-5"
-            style={{ background: "linear-gradient(180deg,#D58A80,#C58B83)", transformOrigin: "top", boxShadow: "0 0 10px rgba(213, 138, 128,0.4)" }}
+            style={{ background: "linear-gradient(180deg,#3B82F6,#60A5FA)", transformOrigin: "top", boxShadow: "0 0 10px rgba(59, 130, 246,0.4)" }}
             initial={{ scaleY: reduced ? 1 : 0 }}
             animate={{ scaleY: listInView || reduced ? 1 : 0 }}
             transition={{ duration: reduced ? 0.01 : 1.6, ease: [0.22, 1, 0.36, 1] }}
@@ -42,14 +42,14 @@ export default function Services() {
             <Reveal key={s.no} delay={i * 0.1} dir={i % 2 === 0 ? "left" : "right"}>
               <div className="card card-accent group grid gap-4 p-7 md:grid-cols-[80px_1fr_auto] md:items-center md:p-9">
                 <span className="flex flex-col items-start gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5" style={{ background: "rgba(213, 138, 128,0.12)", color: "#D58A80" }} aria-hidden="true">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5" style={{ background: "rgba(59, 130, 246,0.12)", color: "#3B82F6" }} aria-hidden="true">
                     <Icon size={20} />
                   </span>
-                  <span className="font-mono text-2xl transition-all duration-500 group-hover:translate-x-2 group-hover:text-[#C58B83]" style={{ color: "#D58A80" }}>{s.no}</span>
+                  <span className="font-mono text-2xl transition-all duration-500 group-hover:translate-x-2 group-hover:text-[#60A5FA]" style={{ color: "#3B82F6" }}>{s.no}</span>
                 </span>
                 <div>
                   <h2 className="font-display text-2xl md:text-3xl font-black">{s.title}</h2>
-                  <p className="mt-2 max-w-2xl leading-relaxed" style={{ color: "#C4A094" }}>{s.text}</p>
+                  <p className="mt-2 max-w-2xl leading-relaxed" style={{ color: "#94A3B8" }}>{s.text}</p>
                 </div>
                 <Link to="/contact" className="btn-ghost" aria-label={`Discuss ${s.title}`}>
                   Talk to us <ArrowRight size={15} aria-hidden />
@@ -65,7 +65,7 @@ export default function Services() {
             parallax={1}
             pattern="zoom"
             src="/images/design-system.jpg"
-            alt="A designer's desk with a large monitor showing mobile app designs and flows, colour swatches in Midnight Navy, Ice Blue and Soft Lavender — illustrative photo."
+            alt="A designer's desk with a large monitor showing mobile app designs and flows, colour swatches in Midnight Navy, Electric Blue and Ice Blue — illustrative photo."
             caption="Designed and built end to end — interfaces shaped around how your team already works."
             imgClassName="aspect-[16/10]"
           />
@@ -90,7 +90,7 @@ export default function Services() {
               />
             </h2>
           </OverlapComposition>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#94A3B8" }}>
             No hand-offs to an unseen vendor. The engineers who plan your product with you are the
             ones who build it — and who pick up the phone after launch.
           </p>
@@ -199,7 +199,7 @@ export default function Services() {
       />
 
       <section className="px-5 pb-10 text-center">
-        <p className="text-lg" style={{ color: "#C4A094" }}>Have a workflow on paper or spreadsheets right now?</p>
+        <p className="text-lg" style={{ color: "#94A3B8" }}>Have a workflow on paper or spreadsheets right now?</p>
         <Link to="/pricing" className="btn-primary mt-5">Request a quote <ArrowRight size={16} aria-hidden /></Link>
       </section>
     </>

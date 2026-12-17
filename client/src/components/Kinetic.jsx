@@ -178,7 +178,7 @@ export function ItalicEmphasis({
   const ref = useRef(null);
   const inView = useInView(ref, { once, amount: 0.4 });
   const visible = reduced || inView;
-  const toneColor = tone === "dark" ? "#D58A80" : tone === "light" ? "#A85D55" : undefined;
+  const toneColor = tone === "dark" ? "#3B82F6" : tone === "light" ? "#2563EB" : undefined;
   return (
     <em
       ref={ref}
@@ -238,7 +238,7 @@ export function OutlinedWord({
     return () => ctx.revert();
   }, [reduced, drift, driftDistance]);
 
-  const stroke = tone === "dark" ? "rgba(213, 138, 128, 0.36)" : "rgba(121, 59, 88, 0.22)";
+  const stroke = tone === "dark" ? "rgba(59, 130, 246, 0.36)" : "rgba(37, 99, 235, 0.22)";
 
   return (
     <span
@@ -323,7 +323,7 @@ export function ScrollWord({
       aria-hidden="true"
       className={`scroll-word ${className}`}
       style={{
-        WebkitTextStroke: `1px ${tone === "dark" ? "rgba(213, 138, 128, 0.30)" : "rgba(121, 59, 88, 0.20)"}`,
+        WebkitTextStroke: `1px ${tone === "dark" ? "rgba(59, 130, 246, 0.30)" : "rgba(37, 99, 235, 0.20)"}`,
         ...style,
       }}
     >
@@ -355,7 +355,7 @@ export function OutlineToSolid({
   useEffect(() => {
     const el = ref.current;
     if (!el || reduced) return undefined;
-    const solid = fill || (tone === "dark" ? "#D58A80" : "#793B58");
+    const solid = fill || (tone === "dark" ? "#3B82F6" : "#2563EB");
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
@@ -371,8 +371,8 @@ export function OutlineToSolid({
     }, el);
     return () => ctx.revert();
   }, [reduced, tone, fill]);
-  const stroke = tone === "dark" ? "rgba(213, 138, 128, 0.45)" : "rgba(121, 59, 88, 0.35)";
-  const solidFill = fill || (tone === "dark" ? "#D58A80" : "#793B58");
+  const stroke = tone === "dark" ? "rgba(59, 130, 246, 0.45)" : "rgba(37, 99, 235, 0.35)";
+  const solidFill = fill || (tone === "dark" ? "#3B82F6" : "#2563EB");
   return (
     <Tag
       ref={ref}
@@ -394,7 +394,7 @@ export function OutlineToSolid({
 /* ------------------------------------------------------------------ */
 /* Style 9 — Variable typography                                       */
 /* Scroll scrubs weight, tracking and a gentle horizontal settle —   */
-/* Manrope's loaded weights (400–800) make this a real variable       */
+/* Inter's loaded weights (400–800) make this a real variable         */
 /* gesture, not a fake. Short display phrases only.                  */
 /* ------------------------------------------------------------------ */
 export function VariableWord({
@@ -447,7 +447,7 @@ export function VariableWord({
 /* nothing becomes unreadable at any viewport.                         */
 /* ------------------------------------------------------------------ */
 export function OverlapComposition({ word, tone = "dark", className = "", children, wordClassName = "" }) {
-  const stroke = tone === "dark" ? "rgba(213, 138, 128, 0.30)" : "rgba(121, 59, 88, 0.26)";
+  const stroke = tone === "dark" ? "rgba(59, 130, 246, 0.30)" : "rgba(37, 99, 235, 0.26)";
   return (
     <div className={`overlap-comp ${className}`}>
       <span

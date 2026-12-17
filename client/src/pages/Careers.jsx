@@ -126,9 +126,9 @@ export default function Careers() {
             ].map(([t, x], i) => (
               <Reveal key={t} delay={i * 0.08}>
                 <div className="card card-static career-card p-6 h-full">
-                  <span className="font-mono" style={{ color: "#D58A80" }}>0{i + 1}</span>
+                  <span className="font-mono" style={{ color: "#3B82F6" }}>0{i + 1}</span>
                   <h3 className="font-display text-lg font-bold mt-3">{t}</h3>
-                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "#C4A094" }}>{x}</p>
+                  <p className="mt-2 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>{x}</p>
                 </div>
               </Reveal>
             ))}
@@ -143,13 +143,13 @@ export default function Careers() {
           {jobs.length === 0 ? (
             <Reveal>
               <div className="card p-7">
-                <p className="leading-relaxed" style={{ color: "#C4A094" }}>
+                <p className="leading-relaxed" style={{ color: "#94A3B8" }}>
                   No specific openings are listed right now. We still welcome general applications —
                   especially for software engineering (full-stack), sales &amp; customer success, and design
                   internships. Use the form below, or write to{" "}
-                  <a className="font-semibold hover:text-[#C58B83]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a>.
+                  <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a>.
                 </p>
-                <p className="mt-3 text-sm" style={{ color: "#C4A094" }}>
+                <p className="mt-3 text-sm" style={{ color: "#94A3B8" }}>
                   Stipend, location and duration for each role are confirmed in writing before you start.
                 </p>
               </div>
@@ -161,9 +161,9 @@ export default function Careers() {
                   <div className="card card-static p-6 h-full">
                     <span className="badge">{j.type}</span>
                     <h3 className="font-display text-xl font-bold mt-3">{j.title}</h3>
-                    <p className="mt-1 text-sm font-mono" style={{ color: "#C58B83" }}>{[j.department, j.location].filter(Boolean).join(" · ")}</p>
-                    {j.description && <p className="mt-3 text-sm leading-relaxed" style={{ color: "#C4A094" }}>{j.description}</p>}
-                    {j.requirements && <p className="mt-2 text-sm leading-relaxed" style={{ color: "#C4A094" }}>You&apos;ll need: {j.requirements}</p>}
+                    <p className="mt-1 text-sm font-mono" style={{ color: "#60A5FA" }}>{[j.department, j.location].filter(Boolean).join(" · ")}</p>
+                    {j.description && <p className="mt-3 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>{j.description}</p>}
+                    {j.requirements && <p className="mt-2 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>You&apos;ll need: {j.requirements}</p>}
                     <a href="#apply" className="btn-text mt-4">Apply for this role <span aria-hidden="true">→</span></a>
                   </div>
                 </Reveal>
@@ -184,9 +184,9 @@ export default function Careers() {
           <SectionHeading serifLead="apply now —" title="Application form" />
           <form onSubmit={submit} noValidate className="card space-y-4 p-6 md:p-8" aria-label="Internship application form">
             <div>
-              <div className="flex items-center justify-between text-xs font-mono" style={{ color: "#C4A094" }}>
+              <div className="flex items-center justify-between text-xs font-mono" style={{ color: "#94A3B8" }}>
                 <span>APPLICATION PROGRESS</span>
-                <span style={{ color: "#C58B83" }}>{Math.round(([form.fullName, form.email, form.phone, form.college].filter((v) => v.trim()).length / 4) * 100)}%</span>
+                <span style={{ color: "#60A5FA" }}>{Math.round(([form.fullName, form.email, form.phone, form.college].filter((v) => v.trim()).length / 4) * 100)}%</span>
               </div>
               <div className="progress-track mt-2" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(([form.fullName, form.email, form.phone, form.college].filter((v) => v.trim()).length / 4) * 100)} aria-label="Application completion">
                 <div
@@ -248,8 +248,8 @@ export default function Careers() {
                
                 style={{
                   borderRadius: 14,
-                  border: dragOver ? "2px dashed #D58A80" : "1px dashed #8A6A72",
-                  background: dragOver ? "rgba(213, 138, 128,0.08)" : "transparent",
+                  border: dragOver ? "2px dashed #3B82F6" : "1px dashed #94A3B8",
+                  background: dragOver ? "rgba(59, 130, 246,0.08)" : "transparent",
                   padding: 6,
                   transition: "all 0.25s ease",
                   transform: dragOver ? "scale(1.01)" : "none",

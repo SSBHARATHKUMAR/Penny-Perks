@@ -36,10 +36,10 @@ function LogoGroup({ hidden = false }) {
 
 export default function SupportMarquee() {
   return (
-    <section aria-label="Supported by startup programs from MongoDB, Auth0, Notion and Zoho for MSME" style={{ background: "#F7F0E8" }}>
-      <div className="mx-auto max-w-7xl px-5 py-12 md:py-16" style={{ borderTop: "1px solid #E3CDBD" }}>
+    <section aria-label="Supported by startup programs from MongoDB, Auth0, Notion and Zoho for MSME" style={{ background: "#F4F7FC" }}>
+      <div className="mx-auto max-w-7xl px-5 py-12 md:py-16" style={{ borderTop: "1px solid #D9E2F2" }}>
         <Reveal>
-          <p className="text-center font-display text-lg font-bold tracking-tight md:text-xl" style={{ color: "#35152F" }}>
+          <p className="text-center font-display text-lg font-bold tracking-tight md:text-xl" style={{ color: "#080B12" }}>
             Supported by startup programs from
           </p>
         </Reveal>
