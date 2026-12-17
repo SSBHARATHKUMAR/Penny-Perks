@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import LinkedinIcon from "../components/linkedin";
 import api from "../services/api";
 import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
@@ -8,7 +8,7 @@ import { COMPANY, LEADERSHIP } from "../lib/content";
 /**
  * Team profiles are managed by admins (/api/content/team, draft by default).
  * Nothing is shown until a real, consented profile is published — we do not
- * fabricate names, photos or biographies. The published CEO profile is
+ * fabricate names, photos or biographies. Published leadership profiles are
  * defined in content.js alongside the company contact details.
  */
 export default function Team() {
@@ -90,13 +90,25 @@ export default function Team() {
           <p className="eyebrow">Leadership</p>
           <h2 className="font-display text-3xl font-black md:text-4xl mt-3">{m.name}</h2>
           <p className="mt-2 text-lg font-semibold" style={{ color: "#60A5FA" }}>{m.designation}</p>
-          <a
-            href={`mailto:${m.email || COMPANY.emails.ceo}`}
-            className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors hover:border-[#3B82F6] hover:text-[#60A5FA]"
-            style={{ borderColor: "#293449", color: "#F4F7FC" }}
-          >
-            <Mail size={16} aria-hidden /> {m.email || COMPANY.emails.ceo}
-          </a>
+          {m.focus && <p className="mt-2 leading-relaxed" style={{ color: "#C3D2E8" }}>{m.focus}</p>}
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={`mailto:${m.email || COMPANY.emails.ceo}`}
+              className="inline-flex w-fit items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors hover:border-[#3B82F6] hover:text-[#60A5FA]"
+              style={{ borderColor: "#293449", color: "#F4F7FC" }}
+            >
+              <Mail size={16} aria-hidden /> {m.email || COMPANY.emails.ceo}
+            </a>
+            {m.phone && (
+              <a
+                href={`tel:${m.phone}`}
+                className="inline-flex w-fit items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors hover:border-[#3B82F6] hover:text-[#60A5FA]"
+                style={{ borderColor: "#293449", color: "#F4F7FC" }}
+              >
+                <Phone size={16} aria-hidden /> {m.phone}
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>

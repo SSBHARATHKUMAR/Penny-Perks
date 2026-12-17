@@ -36,6 +36,17 @@ export const LEADERSHIP = [
     photoWebp: "/images/photos/bhavesh-b-n.webp",
     photoWebpSmall: "/images/photos/bhavesh-b-n-800.webp",
   },
+  {
+    name: "Naveen V",
+    designation: "Founder",
+    focus: "Corporate affairs and Administration",
+    phone: "9094935582",
+    email: COMPANY.emails.chair,
+    photoUrl: "/images/photos/naveen-v.jpg",
+    photoUrlSmall: "/images/photos/naveen-v-800.jpg",
+    photoWebp: "/images/photos/naveen-v.webp",
+    photoWebpSmall: "/images/photos/naveen-v-800.webp",
+  },
 ];
 
 export const POS = {
