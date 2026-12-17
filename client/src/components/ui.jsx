@@ -454,10 +454,74 @@ export function StatCounter({ value, suffix = "", label, footnote, tone = "dark"
   );
 }
 
-export function PageHero({ eyebrow, title, lead, serifLead }) {
+/* The existing Penny Perks company mark — same transparent logo asset
+   the navbar and intro overlay use (/images/logo-pp). Height scales
+   via CSS; width stays auto so proportions are never distorted. */
+export function BrandMark({ className = "" }) {
+  return (
+    <picture className={`brand-mark inline-flex shrink-0 items-center ${className}`} aria-hidden="true">
+      <source srcSet="/images/logo-pp.webp" type="image/webp" />
+      <img
+        src="/images/logo-pp.png"
+        alt=""
+        width={41}
+        height={38}
+        decoding="async"
+        style={{ height: "clamp(42px, 6vw, 56px)", width: "auto", display: "block" }}
+      />
+    </picture>
+  );
+}
+
+/**
+ * Animated company-logo entrance for page heroes (used on POS).
+ * Choreography, once on mount: mark scales/fades in → wordmark reveals
+ * left-to-right through a clip mask → one restrained rose-gold sweep
+ * crosses the wordmark → everything settles. The asset is a raster
+ * logo, so there is no stroke-draw; reduced-motion users (and no-JS)
+ * get the finished logo immediately.
+ */
+export function AnimatedBrandLogo({ className = "" }) {
+  const reduced = usePrefersReducedMotion();
+  return (
+    <div
+      role="img"
+      aria-label="Penny Perks"
+      className={`brand-logo-entrance ${className}`}
+      style={{ marginBottom: "1.6rem" }}
+    >
+      <span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center", gap: "0.85rem" }}>
+        <motion.span
+          style={{ display: "inline-flex", willChange: "transform, opacity" }}
+          initial={reduced ? false : { opacity: 0, scale: 0.88 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <BrandMark />
+        </motion.span>
+        <span className="brand-wordmark-mask">
+          <motion.span
+            className="font-display font-black brand-wordmark"
+            style={{ display: "inline-block", fontSize: "clamp(1.45rem, 3.4vw, 2rem)", letterSpacing: "-0.02em", lineHeight: 1, color: "#F7F0E8", willChange: "clip-path, transform" }}
+            initial={reduced ? false : { clipPath: "inset(0 100% 0 0)", x: -10 }}
+            animate={{ clipPath: "inset(0 0% 0 0)", x: 0 }}
+            transition={{ duration: 0.85, delay: 0.35, ease: [0.76, 0, 0.24, 1] }}
+          >
+            Penny<span style={{ color: "#D58A80" }}> Perks</span>
+          </motion.span>
+          <span className="brand-sweep" aria-hidden="true" />
+        </span>
+      </span>
+    </div>
+  );
+}
+
+export function PageHero({ eyebrow, title, lead, serifLead, brand = false, titleDelay = 0 }) {
+  const reduced = usePrefersReducedMotion();
   return (
     <section className="page-hero spotlight px-5 pt-36 pb-16 md:pt-44">
       <div className="mx-auto max-w-7xl">
+        {brand && <AnimatedBrandLogo />}
         {serifLead && (
           <p className="font-serif italic text-2xl md:text-3xl" style={{ color: "#C58B83" }}>
             {serifLead}
@@ -467,13 +531,25 @@ export function PageHero({ eyebrow, title, lead, serifLead }) {
           className="font-display font-black leading-[0.95] tracking-tight mt-2"
           style={{ fontSize: "clamp(2.6rem, 6vw, 4.6rem)" }}
         >
-          <WordReveal text={title} />
+          <WordReveal text={title} delay={titleDelay} />
         </h1>
         {eyebrow && <p className="eyebrow mt-5">{eyebrow}</p>}
         {lead && (
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
-            {lead}
-          </p>
+          brand ? (
+            <motion.p
+              className="mt-5 max-w-2xl text-lg leading-relaxed"
+              style={{ color: "#C4A094" }}
+              initial={reduced ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: titleDelay + 0.45, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {lead}
+            </motion.p>
+          ) : (
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#C4A094" }}>
+              {lead}
+            </p>
+          )
         )}
       </div>
     </section>

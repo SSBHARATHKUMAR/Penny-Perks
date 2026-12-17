@@ -264,9 +264,6 @@ export default function Navbar() {
                   Dashboard
                 </Link>
               )}
-              <Link to="/contact" className="btn-primary btn-pill shrink-0 whitespace-nowrap" style={{ padding: "0.55rem clamp(0.55rem, 2.6vw, 1.1rem)", fontSize: "clamp(0.68rem, 3vw, 1rem)" }}>
-                Let&apos;s Talk <ArrowRight size={15} aria-hidden />
-              </Link>
             </div>
           </div>
         </div>
@@ -337,9 +334,6 @@ export default function Navbar() {
                   <Link to="/client/login" className="link-sweep" style={{ color: "#F7F0E8" }}>Client login</Link>
                   <Link to="/admin/login" className="link-sweep" style={{ color: "#F7F0E8" }}>Admin login</Link>
                 </div>
-                <Link to="/contact" className="btn-primary mt-8 w-full sm:w-auto">
-                  Let&apos;s Talk <ArrowRight size={16} aria-hidden />
-                </Link>
               </div>
             </div>
           </motion.div>

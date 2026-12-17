@@ -249,6 +249,8 @@ export function PosPage() {
     <>
       <Seo title="Penny Perks POS — Fast, offline-first billing" description="Offline billing on your outlet PC, waiter phone ordering, automatic KOTs, Swiggy & Zomato in one screen, GST-ready reports. ₹12,000/outlet/year." />
       <PageHero
+        brand
+        titleDelay={0.95}
         eyebrow={POS.badge}
         serifLead="fast, offline-first billing for restaurants —"
         title="Penny Perks POS"

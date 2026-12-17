@@ -1599,6 +1599,37 @@ h2.font-display {
   box-shadow: 0 24px 48px rgba(20, 6, 18, 0.45);
 }
 
+/* Animated brand logo (POS hero) — wordmark mask + one rose-gold sweep */
+.brand-mark {
+  filter: drop-shadow(0 0 14px rgba(213, 138, 128, 0.35));
+}
+.brand-wordmark-mask {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.brand-sweep {
+  position: absolute;
+  inset: -12% -25%;
+  background: linear-gradient(100deg, transparent 32%, rgba(213, 138, 128, 0.5) 50%, transparent 68%);
+  transform: translateX(-135%) skewX(-12deg);
+  animation: brand-sweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.9s 1 forwards;
+  pointer-events: none;
+}
+@keyframes brand-sweep {
+  to {
+    transform: translateX(135%) skewX(-12deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-sweep {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .expand-photo-frame {
     clip-path: none !important;
