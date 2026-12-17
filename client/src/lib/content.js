@@ -26,6 +26,18 @@ export const SUPPORTED_BY = [
   "Zoho for MSME",
 ];
 
+export const LEADERSHIP = [
+  {
+    name: "Bhavesh B N",
+    designation: "CEO",
+    email: COMPANY.emails.ceo,
+    photoUrl: "/images/photos/bhavesh-b-n.jpg",
+    photoUrlSmall: "/images/photos/bhavesh-b-n-800.jpg",
+    photoWebp: "/images/photos/bhavesh-b-n.webp",
+    photoWebpSmall: "/images/photos/bhavesh-b-n-800.webp",
+  },
+];
+
 export const POS = {
   name: "Penny Perks POS",
   tagline: "Fast, offline-first billing for restaurants.",
