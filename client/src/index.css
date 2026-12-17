@@ -1129,30 +1129,61 @@ h2.font-display {
   animation: aurora-drift 28s ease-in-out infinite alternate;
 }
 
-/* ---------- Section bridges ---------- */
+/* ---------- Section bridges: animated diagonal transition ---------- */
+/* Sharp asymmetrical diagonal wedge (incoming colour) over the        */
+/* outgoing colour. The wedge rises from the bottom corner so the      */
+/* diagonal edge travels across the viewport on entrance. Slope and    */
+/* height step down at tablet/mobile so the angle stays editorial.     */
 .section-bridge {
+  --bridge-rise: 8%;
   position: relative;
   width: 100%;
-  height: clamp(54px, 6.5vw, 104px);
+  height: clamp(72px, 10vw, 168px);
   overflow: hidden;
   pointer-events: none;
 }
 .section-bridge-surface {
   position: absolute;
   inset: 0;
-  transform-origin: 50% 100%;
-  will-change: transform, opacity;
+  clip-path: polygon(0 100%, 100% var(--bridge-rise), 100% 100%);
+  will-change: clip-path;
 }
-.section-bridge-curve .section-bridge-surface {
-  border-top-left-radius: 50% 100%;
-  border-top-right-radius: 50% 100%;
+.section-bridge.is-flip .section-bridge-surface {
+  clip-path: polygon(100% 100%, 0 var(--bridge-rise), 0 100%);
 }
-.section-bridge-curve.is-flip .section-bridge-surface {
-  transform-origin: 50% 0%;
-  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+.section-bridge-surface.bridge-pre {
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%);
+  transition: clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.section-bridge-slant .section-bridge-surface {
-  clip-path: polygon(0 100%, 100% 10%, 100% 100%);
+.section-bridge.is-flip .section-bridge-surface.bridge-pre {
+  clip-path: polygon(100% 100%, 0 100%, 0 100%);
+}
+.section-bridge-surface.bridge-pre.is-visible {
+  clip-path: polygon(0 100%, 100% var(--bridge-rise), 100% 100%);
+}
+.section-bridge.is-flip .section-bridge-surface.bridge-pre.is-visible {
+  clip-path: polygon(100% 100%, 0 var(--bridge-rise), 0 100%);
+}
+@media (max-width: 768px) {
+  .section-bridge {
+    --bridge-rise: 14%;
+    height: clamp(64px, 12vw, 120px);
+  }
+}
+@media (max-width: 480px) {
+  .section-bridge {
+    --bridge-rise: 20%;
+    height: clamp(56px, 15vw, 84px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-bridge-surface.bridge-pre {
+    transition: none;
+    clip-path: polygon(0 100%, 100% var(--bridge-rise), 100% 100%);
+  }
+  .section-bridge.is-flip .section-bridge-surface.bridge-pre {
+    clip-path: polygon(100% 100%, 0 var(--bridge-rise), 0 100%);
+  }
 }
 
 /* ---------- Animated italic emphasis ---------- */

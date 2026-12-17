@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -62,28 +62,58 @@ export function Reveal({ children, className = "", as: Tag = "div", style, delay
 }
 
 /* ------------------------------------------------------------------ */
-/* Editorial Section Bridge                                            */
-/* Curved / slanted / gradient surface connecting two sections; the    */
-/* incoming surface scales into place as the boundary enters.          */
+/* Editorial Section Bridge — animated diagonal transition             */
+/* A sharp asymmetrical diagonal cut between the outgoing section      */
+/* colour (wrapper) and the incoming section colour (surface wedge).   */
+/* On entrance the wedge is revealed through a diagonal clip-path      */
+/* mask: the collapsed wedge along the bottom edge opens so the        */
+/* diagonal edge travels across the viewport and settles. The next     */
+/* section's own Reveal content then staggers in beneath it.           */
+/* Default (no-JS / reduced motion): the finished diagonal, static.    */
 /* ------------------------------------------------------------------ */
-export function SectionBridge({ from = "#35152F", to = "#F7F0E8", variant = "curve", flip = false, height, className = "" }) {
+export function SectionBridge({ from = "#35152F", to = "#F7F0E8", flip = false, height, className = "" }) {
   const reduced = usePrefersReducedMotion();
+  const rootRef = useRef(null);
+  const surfaceRef = useRef(null);
+
+  // Arm the collapsed wedge before first paint (motion users only), so
+  // the finished diagonal never flashes before the reveal.
+  useLayoutEffect(() => {
+    if (reduced) return;
+    surfaceRef.current?.classList.add("bridge-pre");
+  }, [reduced]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const surface = surfaceRef.current;
+    if (!root || !surface || reduced || !surface.classList.contains("bridge-pre")) return undefined;
+    if (typeof IntersectionObserver === "undefined") {
+      surface.classList.add("is-visible");
+      return undefined;
+    }
+    // Observe the wrapper, not the surface: the collapsed clip-path makes
+    // the surface's own intersection area zero, so it would never fire.
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          surface.classList.add("is-visible");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.18 }
+    );
+    io.observe(root);
+    return () => io.disconnect();
+  }, [reduced]);
+
   return (
     <div
-      className={`section-bridge section-bridge-${variant} ${flip ? "is-flip" : ""} ${className}`}
+      ref={rootRef}
+      className={`section-bridge ${flip ? "is-flip" : ""} ${className}`}
       aria-hidden="true"
       style={{ background: from, ...(height ? { height } : {}) }}
     >
-      <motion.div
-        className="section-bridge-surface"
-        style={{
-          background: variant === "fade" ? `linear-gradient(180deg, ${from} 0%, ${to} 100%)` : to,
-        }}
-        initial={reduced ? false : { scaleY: 0.4, opacity: 0.55 }}
-        whileInView={{ scaleY: 1, opacity: 1 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
-      />
+      <div ref={surfaceRef} className="section-bridge-surface" style={{ background: to }} />
     </div>
   );
 }

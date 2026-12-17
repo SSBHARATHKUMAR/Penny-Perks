@@ -350,7 +350,6 @@ export default function Home() {
       <SectionBridge
         from="linear-gradient(115deg,#35152F 0%,#542638 38%,#793B58 68%,#D58A80 100%)"
         to="#F7F0E8"
-        variant="curve"
       />
 
             {/* INTRO — who we are */}
@@ -446,7 +445,7 @@ export default function Home() {
       {/* STARTUP SUPPORT — official program logos */}
       <SupportMarquee />
 
-      <SectionBridge from="#F7F0E8" to="#35152F" variant="fade" />
+      <SectionBridge from="#F7F0E8" to="#35152F" />
 
       {/* MARQUEE — technology strip (pause on hover) */}
       <section className="marquee-hover overflow-hidden py-5" style={{ borderBottom: "1px solid #63384E" }} aria-label="Technology highlights">
@@ -663,7 +662,7 @@ export default function Home() {
         </div>
       </section>
 
-      <SectionBridge from="#35152F" to="#F7F0E8" variant="curve" />
+      <SectionBridge from="#35152F" to="#F7F0E8" />
 
       {/* SERVICES — pearl light section, expanding white rows */}
       <section className="relative overflow-hidden px-5 py-20 md:py-28" style={{ background: "#F7F0E8" }}>
@@ -700,7 +699,7 @@ export default function Home() {
         </div>
       </section>
 
-      <SectionBridge from="#F7F0E8" to="#35152F" variant="curve" />
+      <SectionBridge from="#F7F0E8" to="#35152F" />
 
       {/* HORIZONTAL STORY — one workflow across counter, phone and kitchen */}
       <HorizontalStory
@@ -794,7 +793,7 @@ export default function Home() {
         ]}
       />
 
-      <SectionBridge from="#35152F" to="#F7F0E8" variant="curve" />
+      <SectionBridge from="#35152F" to="#F7F0E8" />
 
 {/* WHY — pearl light section, white cards */}
       <section className="px-5 py-20 md:py-24" style={{ background: "#F7F0E8" }}>
@@ -820,7 +819,7 @@ export default function Home() {
         </div>
       </section>
 
-      <SectionBridge from="#F7F0E8" to="#35152F" variant="slant" />
+      <SectionBridge from="#F7F0E8" to="#35152F" />
 
       {/* FEATURED WORK — draggable carousel */}
       <section className="px-5 pb-24">
