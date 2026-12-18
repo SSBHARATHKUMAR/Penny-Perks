@@ -82,7 +82,7 @@ export function WordReveal({
             verticalAlign: "bottom",
             paddingBottom: "0.1em",
             marginBottom: "-0.1em",
-            marginRight: i < words.length - 1 ? "0.26em" : 0,
+            marginRight: i < words.length - 1 ? "0.22em" : 0,
           }}
         >
           <motion.span
@@ -394,7 +394,7 @@ export function OutlineToSolid({
 /* ------------------------------------------------------------------ */
 /* Style 9 — Variable typography                                       */
 /* Scroll scrubs weight, tracking and a gentle horizontal settle —   */
-/* Inter's loaded weights (400–800) make this a real variable         */
+/* Sora's loaded weights (100–800) make this a real variable            */
 /* gesture, not a fake. Short display phrases only.                  */
 /* ------------------------------------------------------------------ */
 export function VariableWord({

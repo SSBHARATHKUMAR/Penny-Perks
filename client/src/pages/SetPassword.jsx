@@ -41,14 +41,14 @@ export default function SetPassword() {
       <Seo title="Set your password" />
       <div className="mx-auto max-w-md">
         <p className="eyebrow text-center">Penny Perks</p>
-        <h1 className="font-display text-4xl font-black text-center mt-3">Set your password</h1>
+        <h1 className="type-display text-center mt-3">Set your password</h1>
         <p className="text-center mt-3 text-sm" style={{ color: "#94A3B8" }}>
           For client invitations and password resets.
         </p>
 
         {done ? (
           <div className="card mt-8 p-8 text-center" role="status">
-            <p className="font-display text-2xl font-bold">Password set ✓</p>
+            <p className="type-subhead">Password set ✓</p>
             <p className="mt-3 text-sm" style={{ color: "#94A3B8" }}>You can now sign in with your new password.</p>
             <button
               className="btn-primary mt-6"

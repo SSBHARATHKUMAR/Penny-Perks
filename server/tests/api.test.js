@@ -202,3 +202,93 @@ test("content CMS: jobs/team/posts are draft-by-default and published items are 
   const publicPosts = await request(app).get("/api/content/posts");
   assert.equal(publicPosts.body.posts.length, 0, "drafts must not be public");
 });
+
+test("new requests route to help@ and applications route to hr@ (local SMTP capture)", async () => {
+  const net = require("node:net");
+  const recipients = [];
+  const messages = [];
+  const smtp = net.createServer((socket) => {
+    socket.setEncoding("utf8");
+    socket.write("220 localhost ESMTP\r\n");
+    let buffer = "";
+    let inData = false;
+    let data = "";
+    socket.on("data", (chunk) => {
+      buffer += chunk;
+      let idx;
+      while ((idx = buffer.indexOf("\r\n")) !== -1) {
+        const line = buffer.slice(0, idx);
+        buffer = buffer.slice(idx + 2);
+        if (inData) {
+          if (line === ".") {
+            inData = false;
+            messages.push(data);
+            data = "";
+            socket.write("250 OK\r\n");
+          } else {
+            data += `${line}\r\n`;
+          }
+          continue;
+        }
+        if (/^(EHLO|HELO)/i.test(line)) socket.write("250 localhost\r\n");
+        else if (/^MAIL FROM/i.test(line)) socket.write("250 OK\r\n");
+        else if (/^RCPT TO/i.test(line)) {
+          recipients.push(line.replace(/^RCPT TO:\s*<?/i, "").replace(/>?\s*$/i, "").trim().toLowerCase());
+          socket.write("250 OK\r\n");
+        } else if (/^DATA/i.test(line)) {
+          inData = true;
+          socket.write("354 End data with <CR><LF>.<CR><LF>\r\n");
+        } else if (/^QUIT/i.test(line)) {
+          socket.write("221 Bye\r\n");
+          socket.end();
+        } else {
+          socket.write("250 OK\r\n");
+        }
+      }
+    });
+  });
+  await new Promise((resolve) => smtp.listen(0, "127.0.0.1", resolve));
+  const prevEnv = {
+    SMTP_HOST: process.env.SMTP_HOST,
+    SMTP_PORT: process.env.SMTP_PORT,
+    SMTP_USER: process.env.SMTP_USER,
+    SMTP_PASS: process.env.SMTP_PASS,
+    MAIL_FROM: process.env.MAIL_FROM,
+  };
+  process.env.SMTP_HOST = "127.0.0.1";
+  process.env.SMTP_PORT = String(smtp.address().port);
+  delete process.env.SMTP_USER;
+  delete process.env.SMTP_PASS;
+  try {
+    const pricing = await request(app).post("/api/pricing").send({
+      name: "Routing Check",
+      email: "routing-check@test.local",
+      company: "Test Mess",
+      projectType: "Penny Perks POS",
+      source: "demo",
+    });
+    assert.equal(pricing.status, 201);
+
+    const application = await request(app)
+      .post("/api/internships")
+      .field("fullName", "Routing Applicant")
+      .field("email", "routing-applicant@test.local")
+      .field("position", "Design Intern");
+    assert.equal(application.status, 201);
+    internshipId = application.body.application._id;
+
+    assert.ok(recipients.includes("help@pennyperks.in"), `general request should route to help@: ${recipients.join(", ")}`);
+    assert.ok(recipients.includes("hr@pennyperks.in"), `career application should route to hr@: ${recipients.join(", ")}`);
+    assert.ok(recipients.includes("routing-check@test.local"), "submitter should still receive their confirmation");
+    assert.ok(recipients.includes("routing-applicant@test.local"), "applicant should still receive their confirmation");
+    assert.ok(!recipients.some((r) => r === "sales@pennyperks.in" || r === "hello@pennyperks.in"), "legacy addresses must not be used");
+    assert.ok(messages.some((m) => /^To: help@pennyperks\.in/im.test(m) && /^Reply-To: routing-check@test\.local/im.test(m)));
+    assert.ok(messages.some((m) => /^To: hr@pennyperks\.in/im.test(m) && /^Reply-To: routing-applicant@test\.local/im.test(m)));
+  } finally {
+    Object.entries(prevEnv).forEach(([key, value]) => {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    });
+    await new Promise((resolve) => smtp.close(resolve));
+  }
+});

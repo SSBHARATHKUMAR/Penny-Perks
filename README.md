@@ -78,8 +78,11 @@ off-screen, and cleans up timelines/listeners on unmount.
   and payment records; clients see only their own at `/client/dashboard`.
 - **Notifications & email** — admin/client notification centre plus
   transactional emails (application received, request received/approved/
-  rejected, client invitation, password reset, project updates). Without
-  SMTP credentials, emails are logged in development and skipped safely.
+  rejected, client invitation, password reset, project updates). New demo /
+  pricing / project requests are also routed to `help@pennyperks.in`
+  (`GENERAL_INBOX_EMAIL`) and internship applications to `hr@pennyperks.in`
+  (`CAREERS_INBOX_EMAIL`), with the sender as Reply-To. Without SMTP
+  credentials, emails are logged in development and skipped safely.
 - **CMS** — admin “Website Content” manages team profiles, job openings
   and news/blog posts (draft → published). Team profiles should only be
   published with each person’s consent.
@@ -105,14 +108,15 @@ clients CRUD/status, projects CRUD, notifications, dashboards
    (comma-separate multiple origins). Never commit `.env`.
 2. `cd server && npm run seed:admin` once, then remove/rotate
    `ADMIN_PASSWORD` from the environment.
-3. Configure SMTP (`SMTP_*`, `MAIL_FROM`) until then emails only log.
+3. Configure SMTP (`SMTP_*`, `MAIL_FROM`, plus `GENERAL_INBOX_EMAIL=help@pennyperks.in`
+   and `CAREERS_INBOX_EMAIL=hr@pennyperks.in`); until then emails only log.
    Optionally configure Cloudinary; without it, resumes are stored in
    MongoDB and served only to admins.
 4. `cd client && VITE_API_URL=https://<your-api-origin>/api npm run build`
    and host `client/dist` (SPAs routes must fall back to `index.html`).
    Keep `CLIENT_URL` CORS origins aligned with the hosted frontend.
-5. Create the email aliases in Hostinger (`hello@`, `sales@`, `careers@`,
-   `support@pennyperks.in`) without touching MX records.
+5. Create the required email aliases in Hostinger (`help@`, `hr@`,
+   `ceo@`, `chair@pennyperks.in`) without touching MX records.
 6. Manual content/legal blockers before launch — see the implementation
    report in the delivery notes (team photos/consent, LinkedIn URL,
    WhatsApp number, customer quotes/logos permission, `[confirm]`

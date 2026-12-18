@@ -88,18 +88,18 @@ export default function WorkCarousel() {
           >
             <div className="flex items-center justify-between gap-3">
               <span className="badge">{s.tag}</span>
-              <span className="font-mono text-xs" style={{ color: "#94A3B8" }}>0{i + 1} / 0{SLIDES.length}</span>
+              <span className="type-meta" style={{ color: "#94A3B8" }}>0{i + 1} / 0{SLIDES.length}</span>
             </div>
             <p
-              className="font-mono font-bold mt-7 transition-transform duration-500 group-hover:scale-[1.04] origin-left"
-              style={{ color: "#3B82F6", fontSize: "clamp(1.8rem, 4vw, 2.9rem)", lineHeight: 1.05 }}
+              className="type-numeric font-bold mt-7 transition-transform duration-500 group-hover:scale-[1.04] origin-left"
+              style={{ color: "#60A5FA", fontSize: "clamp(1.8rem, 4vw, 2.9rem)", lineHeight: 1.05 }}
             >
               {s.number}
             </p>
-            <h3 className="font-display text-2xl md:text-3xl font-black mt-3">{s.title}</h3>
+            <h3 className="type-subhead mt-3">{s.title}</h3>
             <p className="mt-3 leading-relaxed" style={{ color: "#94A3B8" }}>{s.text}</p>
-            <span className="mt-6 inline-block font-mono text-sm transition-transform duration-300 group-hover:translate-x-1" style={{ color: "#60A5FA" }}>
-              <ArrowRight size={15} aria-hidden className="inline" /> case study
+            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold transition-transform duration-300 group-hover:translate-x-1" style={{ color: "#60A5FA" }}>
+              <ArrowRight size={15} aria-hidden /> case study
             </span>
           </article>
         ))}
@@ -109,7 +109,7 @@ export default function WorkCarousel() {
           style={{ width: "min(64vw, 360px)", scrollSnapAlign: "start" }}
          
         >
-          <p className="font-display text-2xl font-black">See all customer work</p>
+          <p className="type-subhead">See all customer work</p>
           <span className="btn-primary mt-6" style={{ padding: "0.7rem 1.3rem" }}>Customers <ArrowRight size={16} aria-hidden /></span>
         </Link>
       </div>

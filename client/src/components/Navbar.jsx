@@ -83,6 +83,7 @@ function LogoMark() {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
   const [compact, setCompact] = useState(false);
   const location = useLocation();
   const { user } = useAuth();
@@ -91,7 +92,7 @@ export default function Navbar() {
   const closeButtonRef = useRef(null);
   const drawerRef = useRef(null);
 
-  useEffect(() => { setOpen(false); }, [location.pathname]);
+  useEffect(() => { setOpen(false); setOpenMenu(null); }, [location.pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -150,8 +151,11 @@ export default function Navbar() {
   }, []);
 
   const onNavKeyDown = (e) => {
-    if (e.key === "Escape" && document.activeElement instanceof HTMLElement) {
-      document.activeElement.blur();
+    if (e.key === "Escape") {
+      setOpenMenu(null);
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
     }
   };
 
@@ -207,7 +211,7 @@ export default function Navbar() {
             {/* Brand */}
             <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Penny Perks home">
               <LogoMark />
-              <span className="inline font-display font-black tracking-tight whitespace-nowrap leading-none" style={{ fontSize: "clamp(1rem, 2vw, 1.3rem)", color: "#F4F7FC" }}>
+              <span className="inline font-display font-bold tracking-tight whitespace-nowrap leading-none" style={{ fontSize: "clamp(1rem, 2vw, 1.3rem)", color: "#F4F7FC" }}>
                 Penny<span style={{ color: "#3B82F6" }}> Perks</span>
               </span>
             </Link>
@@ -216,16 +220,35 @@ export default function Navbar() {
             <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex" aria-label="Primary desktop" onKeyDown={onNavKeyDown}>
               {DESKTOP_NAV.map((item) => {
                 const active = isItemActive(item);
+                const menuOpen = openMenu === item.label;
+                const submenuId = item.children ? `nav-submenu-${item.label.toLowerCase()}` : undefined;
                 return (
-                  <div key={item.label} className="group relative">
+                  <div
+                    key={item.label}
+                    className="group relative"
+                    onMouseEnter={() => item.children && setOpenMenu(item.label)}
+                    onMouseLeave={() => item.children && setOpenMenu((cur) => (cur === item.label ? null : cur))}
+                    onFocus={() => item.children && setOpenMenu(item.label)}
+                    onBlur={(e) => {
+                      if (item.children && !e.currentTarget.contains(e.relatedTarget)) {
+                        setOpenMenu((cur) => (cur === item.label ? null : cur));
+                      }
+                    }}
+                  >
                     <NavLink
                       to={item.to}
                       aria-haspopup={item.children ? "true" : undefined}
+                      aria-expanded={item.children ? menuOpen : undefined}
+                      aria-controls={submenuId}
                       className={`${linkCls} ${active ? "text-[#F4F7FC]" : ""}`}
                     >
                       {item.label}
                       {item.children && (
-                        <ChevronDown size={14} aria-hidden className="transition-transform duration-300 group-hover:rotate-180" />
+                        <ChevronDown
+                          size={14}
+                          aria-hidden
+                          className={`transition-transform duration-300 ${menuOpen ? "rotate-180" : ""}`}
+                        />
                       )}
                       <span
                         aria-hidden="true"
@@ -234,12 +257,24 @@ export default function Navbar() {
                       />
                     </NavLink>
                     {item.children && (
-                      <div className="invisible absolute left-1/2 top-full z-50 w-72 origin-top -translate-x-1/2 translate-y-1 scale-[0.98] pt-3 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:visible group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100">
+                      <div
+                        id={submenuId}
+                        className={`absolute left-1/2 top-full z-50 w-72 origin-top -translate-x-1/2 scale-[0.98] pt-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          menuOpen
+                            ? "visible translate-y-0 scale-100 opacity-100"
+                            : "invisible translate-y-1 opacity-0"
+                        }`}
+                      >
                         <div className="rounded-2xl border p-2 shadow-2xl" style={{ background: "#FFFFFF", borderColor: "#D9E2F2" }}>
                           {item.children.map((c) => {
                             const Icon = ICONS[c.icon] || LayoutGrid;
                             return (
-                              <Link key={c.to} to={c.to} className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[#F4F7FC]">
+                              <Link
+                                key={c.to}
+                                to={c.to}
+                                className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[#F4F7FC]"
+                                aria-current={location.pathname === c.to ? "page" : undefined}
+                              >
                                 <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style={{ background: "rgba(59, 130, 246,0.18)", color: "#2563EB" }} aria-hidden="true">
                                   <Icon size={17} />
                                 </span>
@@ -290,7 +325,7 @@ export default function Navbar() {
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2.5">
                   <LogoMark />
-                  <span className="font-display text-lg font-black" style={{ color: "#F4F7FC" }}>
+                  <span className="font-display text-lg font-bold" style={{ color: "#F4F7FC" }}>
                     Penny<span style={{ color: "#3B82F6" }}> Perks</span>
                   </span>
                 </span>
@@ -321,7 +356,7 @@ export default function Navbar() {
                         <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgba(59, 130, 246,0.12)", color: "#3B82F6" }} aria-hidden="true">
                           <Icon size={18} />
                         </span>
-                        <span className="font-display text-xl font-bold transition-transform duration-300 group-hover:translate-x-1" style={{ color: "#F4F7FC" }}>{l.label}</span>
+                        <span className="type-subhead transition-transform duration-300 group-hover:translate-x-1" style={{ color: "#F4F7FC" }}>{l.label}</span>
                         <ArrowRight size={16} aria-hidden className="ml-auto opacity-40 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" style={{ color: "#3B82F6" }} />
                       </NavLink>
                     </motion.div>
@@ -330,7 +365,7 @@ export default function Navbar() {
               </motion.nav>
 
               <div className="mt-6 px-3 pt-6" style={{ borderTop: "1px solid #293449" }}>
-                <p className="eyebrow" style={{ fontSize: "0.65rem" }}>Portals</p>
+                <p className="eyebrow">Portals</p>
                 <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
                   <Link to="/client/login" className="link-sweep" style={{ color: "#F4F7FC" }}>Client login</Link>
                   <Link to="/admin/login" className="link-sweep" style={{ color: "#F4F7FC" }}>Admin login</Link>

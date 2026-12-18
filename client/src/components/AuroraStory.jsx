@@ -90,7 +90,7 @@ export function ExpandingPhoto({
         <span className="photo-sheen" aria-hidden="true" />
         {badge && (
           <span
-            className="photo-badge is-visible absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest"
+            className="photo-badge is-visible absolute left-4 top-4 rounded-full px-3 py-1 font-semibold"
             style={{
               background: "rgba(8, 11, 18,0.78)",
               color: "#60A5FA",
@@ -103,7 +103,7 @@ export function ExpandingPhoto({
         )}
       </div>
       {caption && (
-        <figcaption className="mt-3 text-xs leading-relaxed" style={{ color: "#94A3B8" }}>
+        <figcaption className="photo-caption mt-3 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>
           {caption}
         </figcaption>
       )}

@@ -22,20 +22,17 @@ export function Seo({ title, description }) {
 }
 
 /* Reveal-on-scroll; renders visible immediately for reduced-motion users. */
-const prefersReducedMotion = () =>
-  typeof window !== "undefined" &&
-  typeof window.matchMedia === "function" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 export function Reveal({ children, className = "", as: Tag = "div", style, delay = 0, clip = false, dir }) {
   const ref = useRef(null);
+  const reduced = usePrefersReducedMotion();
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
-    if (prefersReducedMotion()) {
+    if (reduced) {
       el.classList.add("is-visible");
       return undefined;
     }
+    if (el.classList.contains("is-visible")) return undefined;
     // Shared rAF-throttled rect check (one scroll listener for every Reveal).
     // Manual rect checks stay immune to clip-path: inset(100%) elements
     // deadlocking IntersectionObserver.
@@ -49,7 +46,7 @@ export function Reveal({ children, className = "", as: Tag = "div", style, delay
       }
     });
     return unsubscribe;
-  }, []);
+  }, [reduced]);
   return (
     <Tag
       ref={ref}
@@ -149,11 +146,13 @@ export function PhotoFigure({
   const figRef = useRef(null);
   const innerRef = useRef(null);
   const frameRef = useRef(null);
+  const reduced = usePrefersReducedMotion();
   useEffect(() => {
     const fig = figRef.current;
     if (!fig) return undefined;
-    if (prefersReducedMotion()) {
+    if (reduced) {
       fig.classList.add("is-visible");
+      if (innerRef.current) innerRef.current.style.transform = "";
       return undefined;
     }
     const amounts = [0, 10, 18];
@@ -182,11 +181,14 @@ export function PhotoFigure({
         innerRef.current.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
       }
     });
-    return unsubscribe;
-  }, [parallax, pattern]);
+    return () => {
+      unsubscribe();
+      if (innerRef.current) innerRef.current.style.transform = "";
+    };
+  }, [parallax, pattern, reduced]);
   // Subtle pointer tilt on the frame only (desktop fine-pointer, direct DOM).
   const onTilt = (e) => {
-    if (!tilt || prefersReducedMotion()) return;
+    if (!tilt || reduced) return;
     const el = frameRef.current;
     if (!el || !window.matchMedia?.("(pointer: fine)").matches) return;
     const r = e.currentTarget.getBoundingClientRect();
@@ -239,7 +241,7 @@ export function PhotoFigure({
         <span className="photo-sheen" aria-hidden="true" />
         {badge && (
           <span
-            className="photo-badge absolute left-4 top-4 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest"
+            className="photo-badge absolute left-4 top-4 rounded-full px-3 py-1"
             style={{
               background: "rgba(8, 11, 18,0.78)",
               color: "#60A5FA",
@@ -252,7 +254,7 @@ export function PhotoFigure({
         )}
       </div>
       {caption && (
-        <figcaption className="photo-caption mt-3 text-xs leading-relaxed" style={{ color: "#94A3B8" }}>
+        <figcaption className="photo-caption mt-3" style={{ color: "#94A3B8" }}>
           {caption}
         </figcaption>
       )}
@@ -286,13 +288,14 @@ export function MaskedImageSwap({
   const figRef = useRef(null);
   const overlayRef = useRef(null);
   const baseRef = useRef(null);
+  const reduced = usePrefersReducedMotion();
   useEffect(() => {
     const fig = figRef.current;
     const overlay = overlayRef.current;
     if (!fig || !overlay) return undefined;
-    if (prefersReducedMotion()) {
+    if (reduced) {
       fig.classList.add("is-visible");
-      overlay.style.clipPath = "inset(0 0 0 0%)";
+      overlay.style.clipPath = "inset(0 0 0 0)";
       return undefined;
     }
     let io;
@@ -346,7 +349,7 @@ export function MaskedImageSwap({
       io?.disconnect();
       ctx.revert();
     };
-  }, []);
+  }, [reduced]);
 
   const baseImg = (
     <img
@@ -402,7 +405,7 @@ export function MaskedImageSwap({
         <span className="photo-sheen" aria-hidden="true" />
         {badge && (
           <span
-            className="photo-badge absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-[0.62rem] font-bold tracking-widest"
+            className="photo-badge absolute left-4 top-4 z-10 rounded-full px-3 py-1"
             style={{
               background: "rgba(8, 11, 18,0.78)",
               color: "#60A5FA",
@@ -415,7 +418,7 @@ export function MaskedImageSwap({
         )}
       </div>
       {caption && (
-        <figcaption className="photo-caption mt-3 text-xs leading-relaxed" style={{ color: "#94A3B8" }}>
+        <figcaption className="photo-caption mt-3" style={{ color: "#94A3B8" }}>
           {caption}
         </figcaption>
       )}
@@ -427,20 +430,29 @@ export function MaskedImageSwap({
 export function StatCounter({ value, suffix = "", label, footnote, tone = "dark" }) {
   const light = tone === "light";
   const ref = useRef(null);
-  const [display, setDisplay] = useState(value);
+  const reduced = usePrefersReducedMotion();
+  const [display, setDisplay] = useState(() =>
+    reduced || typeof IntersectionObserver === "undefined" ? value : 0
+  );
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") return;
+    if (!el) return undefined;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      setDisplay(value);
+      return undefined;
+    }
     let raf;
+    let started = false;
     const io = new IntersectionObserver(
       (entries) => {
-        if (!entries[0].isIntersecting) return;
+        if (!entries[0].isIntersecting || started) return;
+        started = true;
         io.disconnect();
         const start = performance.now();
         const step = (t) => {
           const p = Math.min(1, (t - start) / 1200);
-          setDisplay(Math.round(value * p));
+          const eased = 1 - Math.pow(1 - p, 3);
+          setDisplay(Math.round(value * eased));
           if (p < 1) raf = requestAnimationFrame(step);
         };
         raf = requestAnimationFrame(step);
@@ -452,14 +464,17 @@ export function StatCounter({ value, suffix = "", label, footnote, tone = "dark"
       io.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [value]);
+  }, [value, reduced]);
   return (
     <div ref={ref}>
-      <div className="font-mono text-5xl font-bold" style={{ color: light ? "#2563EB" : "#3B82F6" }}>
+      <div
+        className="type-numeric font-bold"
+        style={{ color: light ? "#2563EB" : "#3B82F6", fontSize: "clamp(2.5rem, 3.6vw, 3.1rem)", lineHeight: 1 }}
+      >
         {display}
         {suffix}
       </div>
-      <p className="mt-2 text-base" style={{ color: light ? "#080B12" : "#F4F7FC" }}>
+      <p className="mt-2 text-base leading-snug" style={{ color: light ? "#080B12" : "#F4F7FC", fontWeight: 500 }}>
         {label}
       </p>
       <div
@@ -476,7 +491,7 @@ export function StatCounter({ value, suffix = "", label, footnote, tone = "dark"
         }}
       />
       {footnote && (
-        <p className="mt-2 text-xs" style={{ color: light ? "#475569" : "#94A3B8" }}>
+        <p className="mt-2 text-xs leading-relaxed" style={{ color: light ? "#475569" : "#94A3B8" }}>
           {footnote}
         </p>
       )}
@@ -520,25 +535,31 @@ export function AnimatedBrandLogo({ className = "" }) {
       className={`brand-logo-entrance ${className}`}
       style={{ marginBottom: "1.6rem" }}
     >
-      <span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center", gap: "0.85rem" }}>
+      <span aria-hidden="true" style={{ display: "inline-flex", alignItems: "flex-end", gap: "0.85rem" }}>
         <motion.span
-          style={{ display: "inline-flex", willChange: "transform, opacity" }}
-          initial={reduced ? false : { opacity: 0, scale: 0.88 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          style={{ display: "inline-flex", transformOrigin: "50% 60%", willChange: "transform, opacity" }}
+          initial={reduced ? false : { opacity: 0, scale: 0.78, y: 8, rotate: -7 }}
+          animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <BrandMark />
         </motion.span>
         <span className="brand-wordmark-mask">
           <motion.span
-            className="font-display font-black brand-wordmark"
+            className="font-display font-bold brand-wordmark"
             style={{ display: "inline-block", fontSize: "clamp(1.45rem, 3.4vw, 2rem)", letterSpacing: "-0.02em", lineHeight: 1, color: "#F4F7FC", willChange: "clip-path, transform" }}
-            initial={reduced ? false : { clipPath: "inset(0 100% 0 0)", x: -10 }}
+            initial={reduced ? false : { clipPath: "inset(0 100% 0 0)", x: -12 }}
             animate={{ clipPath: "inset(0 0% 0 0)", x: 0 }}
-            transition={{ duration: 0.85, delay: 0.35, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.85, delay: 0.28, ease: [0.76, 0, 0.24, 1] }}
           >
             Penny<span style={{ color: "#3B82F6" }}> Perks</span>
           </motion.span>
+          <motion.span
+            className="brand-underline"
+            initial={reduced ? false : { scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.85, delay: 0.68, ease: [0.22, 1, 0.36, 1] }}
+          />
           <span className="brand-sweep" aria-hidden="true" />
         </span>
       </span>
@@ -556,13 +577,13 @@ export function PageHero({ eyebrow, title, lead, serifLead, brand = false, title
       <div className="relative mx-auto max-w-7xl">
         {brand && <AnimatedBrandLogo />}
         {serifLead && (
-          <p className="font-serif italic text-2xl md:text-3xl" style={{ color: light ? "#1D4ED8" : "#60A5FA" }}>
+          <p className="type-editorial" style={{ color: light ? "#1D4ED8" : "#60A5FA" }}>
             {serifLead}
           </p>
         )}
         <h1
-          className="font-display font-black leading-[0.95] tracking-tight mt-2"
-          style={{ fontSize: "clamp(2.6rem, 6vw, 4.6rem)", color: light ? "#080B12" : undefined }}
+          className="type-display mt-2.5"
+          style={{ color: light ? "#080B12" : undefined }}
         >
           <WordReveal text={title} delay={titleDelay} />
         </h1>
@@ -570,8 +591,8 @@ export function PageHero({ eyebrow, title, lead, serifLead, brand = false, title
         {lead && (
           brand ? (
             <motion.p
-              className="mt-5 max-w-2xl text-lg leading-relaxed"
-              style={{ color: "#94A3B8" }}
+              className="type-lead mt-5 max-w-2xl"
+              style={{ color: "#C3D2E8" }}
               initial={reduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: titleDelay + 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -579,7 +600,7 @@ export function PageHero({ eyebrow, title, lead, serifLead, brand = false, title
               {lead}
             </motion.p>
           ) : (
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: light ? "#475569" : "#94A3B8" }}>
+            <p className="type-lead mt-5 max-w-2xl" style={{ color: light ? "#475569" : "#C3D2E8" }}>
               {lead}
             </p>
           )
@@ -593,14 +614,11 @@ export function SectionHeading({ eyebrow, title, serifLead }) {
   return (
     <div className="mb-10">
       {serifLead && (
-        <p className="font-serif italic text-xl md:text-2xl" style={{ color: "#60A5FA" }}>
+        <p className="type-editorial" style={{ color: "#60A5FA" }}>
           {serifLead}
         </p>
       )}
-      <h2
-        className="font-display font-black tracking-tight mt-1"
-        style={{ fontSize: "clamp(1.9rem, 4vw, 3.2rem)", lineHeight: 1.05 }}
-      >
+      <h2 className="type-section mt-1">
         {typeof title === "string" ? <WordReveal text={title} /> : title}
       </h2>
       {eyebrow && <p className="eyebrow mt-3">{eyebrow}</p>}

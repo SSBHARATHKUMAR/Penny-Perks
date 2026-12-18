@@ -3,7 +3,7 @@ const asyncHandler = require("../utils/asyncHandler");
 const { createId } = require("../utils/id");
 const { uploadBuffer } = require("../utils/cloudinary");
 const { notify, logAudit } = require("../utils/notify");
-const { sendApplicationReceived } = require("../utils/email");
+const { sendApplicationReceived, sendApplicationAdminNotice } = require("../utils/email");
 
 const normalizeSkills = (skills) => {
   if (Array.isArray(skills)) return skills.map((s) => String(s).trim()).filter(Boolean);
@@ -57,6 +57,7 @@ exports.createApplication = asyncHandler(async (req, res) => {
     link: "/admin/dashboard",
   });
   await sendApplicationReceived(application);
+  await sendApplicationAdminNotice(application);
   await logAudit(req, "internship.create", "Internship", application._id);
 
   const { resumeBuffer: _ignored, ...safe } = application.toObject();

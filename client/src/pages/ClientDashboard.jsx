@@ -21,9 +21,9 @@ function Stat({ label, value, sub, index = 0 }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
     >
-      <p className="font-mono text-3xl font-bold" style={{ color: "#3B82F6" }}>{value}</p>
+      <p className="type-numeric text-3xl" style={{ color: "#3B82F6" }}>{value}</p>
       <p className="mt-1 font-semibold">{label}</p>
-      {sub && <p className="text-xs mt-1" style={{ color: "#94A3B8" }}>{sub}</p>}
+      {sub && <p className="type-meta mt-1" style={{ color: "#94A3B8", fontWeight: 500 }}>{sub}</p>}
     </motion.div>
   );
 }
@@ -77,8 +77,8 @@ export default function ClientDashboard() {
       <main className="mx-auto max-w-6xl px-5 py-8">
         <header className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <div>
-            <Link to="/" className="font-display text-xl font-black inline-flex items-center gap-2.5"><img src="/images/logo-pp.png" alt="" width={35} height={32} loading="lazy" decoding="async" style={{ height: 32, width: "auto", display: "block" }} />Penny<span style={{ color: "#3B82F6" }}> Perks</span></Link>
-            <h1 className="font-display text-3xl md:text-4xl font-black mt-3">
+            <Link to="/" className="font-display text-xl font-bold inline-flex items-center gap-2.5"><img src="/images/logo-pp.png" alt="" width={35} height={32} loading="lazy" decoding="async" style={{ height: 32, width: "auto", display: "block" }} />Penny<span style={{ color: "#3B82F6" }}> Perks</span></Link>
+            <h1 className="type-display mt-3">
               Welcome{client?.name ? `, ${client.name.split(" ")[0]}` : ""} 👋
             </h1>
             <p className="mt-1 text-sm" style={{ color: "#94A3B8" }}>
@@ -123,7 +123,7 @@ export default function ClientDashboard() {
                     transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
                     transform="rotate(-90 38 38)"
                   />
-                  <text x="38" y="43" textAnchor="middle" fill="#F4F7FC" fontSize="15" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                  <text x="38" y="43" textAnchor="middle" fill="#F4F7FC" fontSize="15" fontWeight="700" fontFamily="Sora Variable, Sora, sans-serif">
                     {stats?.averageProgress ?? 0}%
                   </text>
                 </svg>
@@ -136,10 +136,10 @@ export default function ClientDashboard() {
 
             {projects.length === 0 ? (
               <div className="card p-8 text-center mb-6">
-                <h2 className="font-display text-2xl font-black">No projects yet</h2>
+                <h2 className="type-subhead">No projects yet</h2>
                 <p className="mt-3 mx-auto max-w-xl text-sm leading-relaxed" style={{ color: "#94A3B8" }}>
                   Your project will appear here as soon as our team creates it. Questions about your order?
-                  Email <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.support}`}>{COMPANY.support}</a>.
+                  Email <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a>.
                 </p>
               </div>
             ) : (
@@ -148,7 +148,7 @@ export default function ClientDashboard() {
                   <article key={p._id} className="card p-6 md:p-7">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <h2 className="font-display text-2xl font-black">{p.name}</h2>
+                        <h2 className="type-subhead">{p.name}</h2>
                         <p className="text-sm mt-1" style={{ color: "#94A3B8" }}>
                           {p.projectType || "Project"} · Started {fmtDate(p.startDate)} · Expected {fmtDate(p.expectedCompletion)}
                         </p>
@@ -160,27 +160,27 @@ export default function ClientDashboard() {
                     <div className="mt-5">
                       <div className="flex justify-between text-sm mb-1">
                         <span className="font-semibold">Progress</span>
-                        <span className="font-mono" style={{ color: "#60A5FA" }}>{p.progress || 0}%</span>
+                        <span className="type-numeric" style={{ color: "#60A5FA" }}>{p.progress || 0}%</span>
                       </div>
                       <div className="progress-track"><motion.div className="progress-bar" initial={{ width: 0 }} animate={{ width: `${p.progress || 0}%` }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }} /></div>
                     </div>
 
                     <div className="grid gap-5 md:grid-cols-3 mt-6 text-sm">
                       <div>
-                        <h3 className="font-display font-bold mb-2">Milestones</h3>
+                        <h3 className="type-card-title mb-2">Milestones</h3>
                         {(p.milestones || []).length === 0 ? <p style={{ color: "#94A3B8" }}>No milestones yet.</p> : (
                           <ul className="space-y-2">
                             {(p.milestones || []).map((m) => (
                               <li key={m._id} className="flex items-start justify-between gap-2">
                                 <span>{m.status === "Completed" ? "✓ " : "○ "}{m.title}</span>
-                                <span className="font-mono text-xs shrink-0" style={{ color: "#94A3B8" }}>{fmtDate(m.dueDate)} · {m.status}</span>
+                                <span className="type-meta shrink-0" style={{ color: "#94A3B8", fontWeight: 500 }}>{fmtDate(m.dueDate)} · {m.status}</span>
                               </li>
                             ))}
                           </ul>
                         )}
                       </div>
                       <div>
-                        <h3 className="font-display font-bold mb-2">Deliverables</h3>
+                        <h3 className="type-card-title mb-2">Deliverables</h3>
                         {(p.deliverables || []).length === 0 ? <p style={{ color: "#94A3B8" }}>Nothing delivered yet.</p> : (
                           <ul className="space-y-2">
                             {(p.deliverables || []).map((d) => (
@@ -195,10 +195,10 @@ export default function ClientDashboard() {
                         )}
                       </div>
                       <div>
-                        <h3 className="font-display font-bold mb-2">Payment</h3>
+                        <h3 className="type-card-title mb-2">Payment</h3>
                         <p><span className="badge badge-brand">{p.paymentStatus}</span></p>
-                        <p className="mt-2 font-mono">{money(p.amountPaid)} paid of {money(p.budget)}</p>
-                        <p className="text-xs mt-1" style={{ color: "#94A3B8" }}>Questions about billing? {COMPANY.emails.sales}</p>
+                        <p className="type-numeric mt-2 text-base">{money(p.amountPaid)} <span style={{ fontFamily: "var(--font-body)", fontWeight: 400, letterSpacing: 0 }}>paid of</span> {money(p.budget)}</p>
+                        <p className="text-xs mt-1" style={{ color: "#94A3B8" }}>Questions about billing? {COMPANY.emails.support}</p>
                       </div>
                     </div>
                   </article>
@@ -208,7 +208,7 @@ export default function ClientDashboard() {
 
             <div className="grid gap-5 lg:grid-cols-2 mb-6">
               <section className="card p-6" aria-label="Upcoming milestones">
-                <h2 className="font-display text-xl font-black mb-4">Upcoming milestones</h2>
+                <h2 className="type-subhead mb-4">Upcoming milestones</h2>
                 {milestones.length === 0 ? (
                   <p className="text-sm" style={{ color: "#94A3B8" }}>No upcoming milestones right now.</p>
                 ) : (
@@ -216,7 +216,7 @@ export default function ClientDashboard() {
                     {milestones.map((m, i) => (
                       <li key={i} className="flex justify-between gap-3">
                         <span>{m.title}<span className="block text-xs" style={{ color: "#94A3B8" }}>{m.projectName}</span></span>
-                        <span className="font-mono text-xs shrink-0" style={{ color: "#60A5FA" }}>{fmtDate(m.dueDate)}</span>
+                        <span className="type-meta shrink-0" style={{ color: "#60A5FA" }}>{fmtDate(m.dueDate)}</span>
                       </li>
                     ))}
                   </ul>
@@ -224,7 +224,7 @@ export default function ClientDashboard() {
               </section>
 
               <section className="card p-6" aria-label="Notifications">
-                <h2 className="font-display text-xl font-black mb-4 flex items-center gap-2"><Bell size={18} aria-hidden /> Notifications</h2>
+                <h2 className="type-subhead mb-4 flex items-center gap-2"><Bell size={18} aria-hidden /> Notifications</h2>
                 {notifications.length === 0 ? (
                   <p className="text-sm" style={{ color: "#94A3B8" }}>You&apos;re all caught up.</p>
                 ) : (
@@ -248,7 +248,7 @@ export default function ClientDashboard() {
 
             <div className="grid gap-5 lg:grid-cols-2">
               <section className="card p-6" aria-label="Account details and profile settings">
-                <h2 className="font-display text-xl font-black mb-4">Account &amp; profile</h2>
+                <h2 className="type-subhead mb-4">Account &amp; profile</h2>
                 <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); act(async () => { await api.patch("/clients/me", profile); await refresh(); }, "Profile saved."); }}>
                   <Field label="Name"><TextInput value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} /></Field>
                   <Field label="Company"><TextInput value={profile.company} onChange={(e) => setProfile({ ...profile, company: e.target.value })} /></Field>
@@ -259,15 +259,15 @@ export default function ClientDashboard() {
               </section>
 
               <section className="card p-6" aria-label="Password and support">
-                <h2 className="font-display text-xl font-black mb-4">Password</h2>
+                <h2 className="type-subhead mb-4">Password</h2>
                 <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); act(async () => { await api.post("/auth/change-password", pw); setPw({ currentPassword: "", newPassword: "" }); }, "Password changed."); }}>
                   <Field label="Current password"><TextInput type="password" required value={pw.currentPassword} onChange={(e) => setPw({ ...pw, currentPassword: e.target.value })} autoComplete="current-password" /></Field>
                   <Field label="New password (min. 8 characters)"><TextInput type="password" required value={pw.newPassword} onChange={(e) => setPw({ ...pw, newPassword: e.target.value })} autoComplete="new-password" /></Field>
                   <button className="btn-primary" type="submit" style={{ padding: "0.6rem 1.2rem" }}>Change password</button>
                 </form>
                 <div className="mt-6 pt-5 text-sm" style={{ borderTop: "1px solid #293449", color: "#94A3B8" }}>
-                  <p className="flex items-center gap-2"><Mail size={15} aria-hidden /> Support: <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.support}`}>{COMPANY.support}</a></p>
-                  <p className="mt-1">Sales &amp; billing: {COMPANY.emails.sales} · General: {COMPANY.emails.general}</p>
+                  <p className="flex items-center gap-2"><Mail size={15} aria-hidden /> Support: <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a></p>
+                  <p className="mt-1">Billing &amp; general: {COMPANY.emails.general}</p>
                   <p className="mt-1">Signed in as {user?.account?.email}</p>
                 </div>
               </section>

@@ -67,15 +67,60 @@ describe("public site", () => {
   it("renders the careers application form with resume upload", async () => {
     renderAt("/careers");
     expect(await screen.findByRole("heading", { name: /Application form/i })).toBeTruthy();
-    expect(document.querySelector('input[type="file"]')).toBeTruthy();
+    const fileInput = document.querySelector('input[type="file"]');
+    expect(fileInput).toBeTruthy();
+    const resumeLabel = screen.getAllByText(/Resume \(PDF\/DOC\/PNG\/JPG\/ZIP, max 5 MB\)/i)
+      .find((el) => el.tagName === "LABEL");
+    expect(resumeLabel?.getAttribute("for")).toBe(fileInput.id);
   });
 
-  it("shows validation errors on the demo form", async () => {
+  it("shows validation errors on the demo form and links labels to controls", async () => {
     renderAt("/contact");
     const submit = await screen.findByRole("button", { name: /Book a free demo/i });
+    const nameInput = screen.getByPlaceholderText(/Full name/i);
+    const nameLabel = screen.getByText(/Your name \*/i);
+    expect(nameLabel.tagName).toBe("LABEL");
+    expect(nameLabel.getAttribute("for")).toBe(nameInput.id);
+    expect(nameInput.id).toBeTruthy();
     fireEvent.click(submit);
     await waitFor(() => expect(screen.getByText(/Name is required/i)).toBeTruthy());
+    expect(nameInput.getAttribute("aria-invalid")).toBe("true");
+    const describedBy = nameInput.getAttribute("aria-describedby");
+    expect(describedBy).toBeTruthy();
+    expect(document.getElementById(describedBy)?.textContent).toMatch(/Name is required/i);
     expect(api.post).not.toHaveBeenCalled();
+  });
+
+  it("uses the required public email addresses and no legacy sales/hello aliases", async () => {
+    renderAt("/contact");
+    await screen.findByRole("button", { name: /Book a free demo/i });
+    expect(screen.getAllByRole("link", { name: "help@pennyperks.in" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "hr@pennyperks.in" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "ceo@pennyperks.in" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "chair@pennyperks.in" }).length).toBeGreaterThan(0);
+    expect(document.body.textContent).not.toMatch(/sales@pennyperks\.in|hello@pennyperks\.in|support@pennyperks\.in|careers@pennyperks\.in/i);
+    expect(document.querySelector('a[href="#main-content"]')).toBeTruthy();
+  });
+
+  it("keeps mailto links valid across public legal, trust and portal pages", async () => {
+    const allowed = new Set([
+      "mailto:help@pennyperks.in",
+      "mailto:hr@pennyperks.in",
+      "mailto:ceo@pennyperks.in",
+      "mailto:chair@pennyperks.in",
+    ]);
+    for (const path of ["/refunds", "/trust", "/client/login"]) {
+      const { unmount } = renderAt(path);
+      await waitFor(() => expect(document.querySelectorAll('a[href^="mailto:"]').length).toBeGreaterThan(0));
+      for (const link of document.querySelectorAll('a[href^="mailto:"]')) {
+        expect(allowed.has(link.getAttribute("href"))).toBe(true);
+        const name = link.getAttribute("aria-label") || link.textContent.trim();
+        expect(name).not.toBe("");
+        expect(name).not.toMatch(/undefined/i);
+      }
+      expect(document.body.textContent).not.toMatch(/undefined@|\bundefined\b/);
+      unmount();
+    }
   });
 });
 

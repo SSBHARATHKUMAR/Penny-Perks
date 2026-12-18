@@ -23,7 +23,7 @@ function PostList({ type, title, serifLead, intro }) {
           ) : posts.length === 0 ? (
             <Reveal>
               <div className="card p-8 text-center">
-                <h2 className="font-display text-2xl font-black">Nothing published yet</h2>
+                <h2 className="type-subhead">Nothing published yet</h2>
                 <p className="mt-3 mx-auto max-w-xl" style={{ color: "#94A3B8" }}>
                   {type === "News"
                     ? "Company news will appear here once published through our newsroom."
@@ -37,9 +37,9 @@ function PostList({ type, title, serifLead, intro }) {
                 <Reveal key={p._id}>
                   <article className="card p-6 h-full">
                     <span className="badge badge-brand">{p.type}</span>
-                    <h2 className="font-display text-xl font-bold mt-3">{p.title}</h2>
+                    <h2 className="type-card-title mt-3">{p.title}</h2>
                     {p.publishedAt && (
-                      <p className="mt-1 text-xs font-mono" style={{ color: "#94A3B8" }}>
+                      <p className="type-meta mt-1" style={{ color: "#94A3B8" }}>
                         {new Date(p.publishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                       </p>
                     )}

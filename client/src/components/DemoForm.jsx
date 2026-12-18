@@ -82,8 +82,8 @@ export default function DemoForm({ variant = "demo", fixedProjectType }) {
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       >
         <AnimatedCheck />
-        <p className="font-display text-2xl font-bold mt-4">Thank you — request received.</p>
-        <p className="mt-3 text-sm" style={{ color: "#94A3B8" }}>
+        <p className="type-subhead mt-4">Thank you — request received.</p>
+        <p className="mt-3 text-sm leading-relaxed" style={{ color: "#C3D2E8" }}>
           Our team will review it and get back to you. A confirmation email is on its way to {form.email}.
         </p>
       </motion.div>

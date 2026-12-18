@@ -126,8 +126,8 @@ export default function Careers() {
             ].map(([t, x], i) => (
               <Reveal key={t} delay={i * 0.08}>
                 <div className="card card-static career-card p-6 h-full">
-                  <span className="font-mono" style={{ color: "#3B82F6" }}>0{i + 1}</span>
-                  <h3 className="font-display text-lg font-bold mt-3">{t}</h3>
+                  <span className="type-numeric text-sm" style={{ color: "#3B82F6", fontWeight: 600 }}>0{i + 1}</span>
+                  <h3 className="type-card-title mt-3">{t}</h3>
                   <p className="mt-2 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>{x}</p>
                 </div>
               </Reveal>
@@ -148,6 +148,8 @@ export default function Careers() {
                   especially for software engineering (full-stack), sales &amp; customer success, and design
                   internships. Use the form below, or write to{" "}
                   <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a>.
+                  For general questions, email{" "}
+                  <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>.
                 </p>
                 <p className="mt-3 text-sm" style={{ color: "#94A3B8" }}>
                   Stipend, location and duration for each role are confirmed in writing before you start.
@@ -160,8 +162,8 @@ export default function Careers() {
                 <Reveal key={j._id} delay={i * 0.1}>
                   <div className="card card-static p-6 h-full">
                     <span className="badge">{j.type}</span>
-                    <h3 className="font-display text-xl font-bold mt-3">{j.title}</h3>
-                    <p className="mt-1 text-sm font-mono" style={{ color: "#60A5FA" }}>{[j.department, j.location].filter(Boolean).join(" · ")}</p>
+                    <h3 className="type-card-title mt-3">{j.title}</h3>
+                    <p className="type-meta mt-1.5" style={{ color: "#60A5FA" }}>{[j.department, j.location].filter(Boolean).join(" · ")}</p>
                     {j.description && <p className="mt-3 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>{j.description}</p>}
                     {j.requirements && <p className="mt-2 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>You&apos;ll need: {j.requirements}</p>}
                     <a href="#apply" className="btn-text mt-4">Apply for this role <span aria-hidden="true">→</span></a>
@@ -184,7 +186,7 @@ export default function Careers() {
           <SectionHeading serifLead="apply now —" title="Application form" />
           <form onSubmit={submit} noValidate className="card space-y-4 p-6 md:p-8" aria-label="Internship application form">
             <div>
-              <div className="flex items-center justify-between text-xs font-mono" style={{ color: "#94A3B8" }}>
+              <div className="type-meta flex items-center justify-between" style={{ color: "#94A3B8" }}>
                 <span>APPLICATION PROGRESS</span>
                 <span style={{ color: "#60A5FA" }}>{Math.round(([form.fullName, form.email, form.phone, form.college].filter((v) => v.trim()).length / 4) * 100)}%</span>
               </div>
@@ -235,7 +237,7 @@ export default function Careers() {
             <Field label="Cover letter">
               <Textarea value={form.coverLetter} onChange={set("coverLetter")} rows={5} placeholder="Why Penny Perks? What would you like to build?" />
             </Field>
-            <Field label="Resume (PDF/DOC/PNG/JPG/ZIP, max 5 MB)" error={errors.resume} hint={file ? `Selected: ${file.name}` : "Optional, but encouraged. Drag & drop or click to choose."}>
+            <Field label="Resume (PDF/DOC/PNG/JPG/ZIP, max 5 MB)" htmlFor="resume-input" error={errors.resume} hint={file ? `Selected: ${file.name}` : "Optional, but encouraged. Drag & drop or click to choose."}>
               <div
                 onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
                 onDragLeave={() => setDragOver(false)}
@@ -260,6 +262,8 @@ export default function Careers() {
                   type="file"
                   accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip"
                   className="field-input"
+                  aria-invalid={errors.resume ? true : undefined}
+                  aria-describedby={errors.resume ? "resume-input-error" : "resume-input-hint"}
                   onChange={(e) => setFile(e.target.files?.[0] || null)}
                 />
               </div>

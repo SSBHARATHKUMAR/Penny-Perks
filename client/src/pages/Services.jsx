@@ -45,10 +45,10 @@ export default function Services() {
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5" style={{ background: "rgba(59, 130, 246,0.12)", color: "#3B82F6" }} aria-hidden="true">
                     <Icon size={20} />
                   </span>
-                  <span className="font-mono text-2xl transition-all duration-500 group-hover:translate-x-2 group-hover:text-[#60A5FA]" style={{ color: "#3B82F6" }}>{s.no}</span>
+                  <span className="type-numeric text-2xl transition-all duration-500 group-hover:translate-x-2 group-hover:text-[#60A5FA]" style={{ color: "#3B82F6" }}>{s.no}</span>
                 </span>
                 <div>
-                  <h2 className="font-display text-2xl md:text-3xl font-black">{s.title}</h2>
+                  <h2 className="type-subhead">{s.title}</h2>
                   <p className="mt-2 max-w-2xl leading-relaxed" style={{ color: "#94A3B8" }}>{s.text}</p>
                 </div>
                 <Link to="/contact" className="btn-ghost" aria-label={`Discuss ${s.title}`}>
@@ -79,8 +79,7 @@ export default function Services() {
           <OverlapComposition word="BUILD" tone="dark">
             <h2
               aria-label="Designed, built and supported by the same team."
-              className="font-display font-black tracking-tight"
-              style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}
+              className="type-section"
             >
               <MaskedLines
                 lines={[
@@ -90,7 +89,7 @@ export default function Services() {
               />
             </h2>
           </OverlapComposition>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#94A3B8" }}>
+          <p className="type-lead mt-5 max-w-2xl" style={{ color: "#94A3B8" }}>
             No hand-offs to an unseen vendor. The engineers who plan your product with you are the
             ones who build it — and who pick up the phone after launch.
           </p>

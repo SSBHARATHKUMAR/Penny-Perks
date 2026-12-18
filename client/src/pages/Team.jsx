@@ -30,7 +30,7 @@ export default function Team() {
   const Card = ({ m, large }) => (
     <div className="card group p-6 h-full transition-all duration-500 hover:-translate-y-1.5 hover:border-[#3B82F6]">
       <div
-        className="mx-auto flex items-center justify-center rounded-full font-display font-black"
+        className="mx-auto flex items-center justify-center rounded-full font-display font-bold"
         style={{
           width: large ? 112 : 80,
           height: large ? 112 : 80,
@@ -47,7 +47,7 @@ export default function Team() {
           m.name.split(/\s+/).slice(0, 2).map((n) => n[0]).join("")
         )}
       </div>
-      <h3 className="font-display text-xl font-bold mt-4 text-center">{m.name}</h3>
+      <h3 className="type-card-title mt-4 text-center">{m.name}</h3>
       <p className="text-center text-sm font-semibold" style={{ color: "#60A5FA" }}>{m.designation}</p>
       {m.bio && <p className="mt-3 text-sm leading-relaxed text-center" style={{ color: "#94A3B8" }}>{m.bio}</p>}
       {m.linkedinUrl && (
@@ -88,7 +88,7 @@ export default function Team() {
         </div>
         <div className="flex flex-col justify-center p-8 md:p-10">
           <p className="eyebrow">Leadership</p>
-          <h2 className="font-display text-3xl font-black md:text-4xl mt-3">{m.name}</h2>
+          <h2 className="type-section mt-3">{m.name}</h2>
           <p className="mt-2 text-lg font-semibold" style={{ color: "#60A5FA" }}>{m.designation}</p>
           {m.focus && <p className="mt-2 leading-relaxed" style={{ color: "#C3D2E8" }}>{m.focus}</p>}
           <div className="mt-6 flex flex-wrap gap-3">
@@ -140,9 +140,7 @@ export default function Team() {
             )}
           </div>
 
-          {members === null ? (
-            <p style={{ color: "#94A3B8" }}>Loading team profiles…</p>
-          ) : team.length > 0 ? (
+          {team.length > 0 && (
             <>
               <SectionHeading title="The team" />
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -151,18 +149,6 @@ export default function Team() {
                 ))}
               </div>
             </>
-          ) : (
-            <Reveal>
-              <div className="card p-8 md:p-10 text-center">
-                <h2 className="font-display text-2xl font-black">More team profiles coming soon</h2>
-                <p className="mt-3 mx-auto max-w-2xl leading-relaxed" style={{ color: "#94A3B8" }}>
-                  We publish team names and photographs only with each person&apos;s written consent.
-                  The rest of the team will appear here once they are ready — managed by our
-                  admin team, without changing this website&apos;s code.
-                </p>
-                <p className="mt-4 font-mono text-sm" style={{ color: "#60A5FA" }}>9 engineers · Tamil Nadu, India</p>
-              </div>
-            </Reveal>
           )}
         </div>
       </section>

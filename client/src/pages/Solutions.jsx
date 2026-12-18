@@ -26,7 +26,7 @@ export function RestaurantsPage() {
             {PAINS.map((p) => (
               <Reveal key={p.pain}>
                 <div className="card p-6 h-full">
-                  <h3 className="font-display text-xl font-bold">{p.pain}</h3>
+                  <h3 className="type-card-title">{p.pain}</h3>
                   <p className="mt-3 leading-relaxed" style={{ color: "#94A3B8" }}><span style={{ color: "#60A5FA" }}>Penny Perks POS: </span>{p.fix}</p>
                 </div>
               </Reveal>
@@ -38,13 +38,13 @@ export function RestaurantsPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
           <Reveal><div className="h-[430px] sm:h-[500px] lg:h-[540px]"><PosCinematicScene finalState /></div></Reveal>
           <Reveal>
-            <h2 className="font-display text-3xl md:text-4xl font-black">Offline is not a feature. It&apos;s the point.</h2>
-            <p className="mt-4 text-lg leading-relaxed" style={{ color: "#94A3B8" }}>
+            <h2 className="type-section">Offline is not a feature. It&apos;s the point.</h2>
+            <p className="type-lead mt-4" style={{ color: "#94A3B8" }}>
               Billing runs on your outlet&apos;s own PC and syncs to the cloud when it can. Wi-Fi drops,
               internet drops — the queue keeps moving, KOTs keep printing, and GST-ready reports are
               still there at the end of the day.
             </p>
-            <p className="mt-4 font-mono" style={{ color: "#60A5FA" }}>Live in 5 outlets across Tamil Nadu.</p>
+            <p className="mt-4 text-sm font-medium" style={{ color: "#60A5FA" }}>Live in 5 outlets across Tamil Nadu.</p>
             <Link to="/contact" className="btn-primary mt-7">Book a free demo <ArrowRight size={16} aria-hidden /></Link>
           </Reveal>
         </div>
@@ -71,7 +71,7 @@ export function EducationPage() {
           ].map((c) => (
             <Reveal key={c.title}>
               <div className="card p-6 h-full">
-                <h3 className="font-display text-xl font-bold">{c.title}</h3>
+                <h3 className="type-card-title">{c.title}</h3>
                 <p className="mt-3 leading-relaxed" style={{ color: "#94A3B8" }}>{c.text}</p>
               </div>
             </Reveal>
@@ -84,7 +84,7 @@ export function EducationPage() {
           <Reveal>
             <div className="card p-8 md:p-10">
               <span className="badge badge-brand">Already in schools</span>
-              <h2 className="font-display text-3xl font-black mt-4">psgvg.in — dyslexia screening in about 5 minutes</h2>
+              <h2 className="type-section mt-4">psgvg.in — dyslexia screening in about 5 minutes</h2>
               <p className="mt-4 max-w-3xl leading-relaxed" style={{ color: "#94A3B8" }}>
                 Built for PSG &amp; Sons&apos; Charities, psgvg.in lets schools in Coimbatore screen a child in
                 about 5 minutes, in English or Tamil — with separate logins for administrators, schools,

@@ -34,9 +34,9 @@ function StatCard({ label, value, sub, index = 0 }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
     >
-      <p className="font-mono text-3xl font-bold" style={{ color: "#3B82F6" }}>{value}</p>
+      <p className="type-numeric text-3xl" style={{ color: "#3B82F6" }}>{value}</p>
       <p className="mt-1 font-semibold">{label}</p>
-      {sub && <p className="text-xs mt-1" style={{ color: "#94A3B8" }}>{sub}</p>}
+      {sub && <p className="type-meta mt-1" style={{ color: "#94A3B8", fontWeight: 500 }}>{sub}</p>}
     </motion.div>
   );
 }
@@ -177,19 +177,19 @@ export default function AdminDashboard() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card card-static p-5">
-          <h3 className="font-display font-bold text-lg mb-3">Recent activity</h3>
+          <h3 className="type-card-title mb-3">Recent activity</h3>
           <ul className="space-y-2 text-sm" style={{ color: "#C3D2E8" }}>
             {(recent.notifications || []).slice(0, 6).map((n) => (
               <li key={n._id} className="flex justify-between gap-3">
                 <span>{n.title} — {n.message}</span>
-                <span className="font-mono text-xs shrink-0" style={{ color: "#94A3B8" }}>{fmtDate(n.createdAt)}</span>
+                <span className="type-meta shrink-0" style={{ color: "#94A3B8", fontWeight: 500 }}>{fmtDate(n.createdAt)}</span>
               </li>
             ))}
             {(recent.notifications || []).length === 0 && <li style={{ color: "#94A3B8" }}>No activity yet.</li>}
           </ul>
         </div>
         <div className="card card-static p-5">
-          <h3 className="font-display font-bold text-lg mb-3">Pipeline</h3>
+          <h3 className="type-card-title mb-3">Pipeline</h3>
           <div className="space-y-3 text-sm">
             {[
               ["Internship applications", internships.length],
@@ -200,7 +200,7 @@ export default function AdminDashboard() {
               const max = Math.max(1, internships.length, pricing.length, projects.length, clients.length);
               return (
                 <div key={label}>
-                  <div className="flex justify-between mb-1"><span>{label}</span><span className="font-mono">{v}</span></div>
+                  <div className="flex justify-between mb-1"><span>{label}</span><span className="type-numeric">{v}</span></div>
                   <div className="progress-track"><motion.div className="progress-bar" initial={{ width: 0 }} animate={{ width: `${Math.round((v / max) * 100)}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.15 }} /></div>
                 </div>
               );
@@ -259,7 +259,7 @@ export default function AdminDashboard() {
                           <p><strong>GitHub:</strong> {a.github || "—"} · <strong>LinkedIn:</strong> {a.linkedin || "—"} · <strong>Portfolio:</strong> {a.portfolio || "—"}</p>
                           <p><strong>Experience:</strong> {a.experience || "—"}</p>
                           {a.coverLetter && <p><strong>Cover letter:</strong> {a.coverLetter}</p>}
-                          <p className="font-mono text-xs" style={{ color: "#94A3B8" }}>{a.applicationId}</p>
+                          <p className="type-meta" style={{ color: "#94A3B8" }}>{a.applicationId}</p>
                         </div>
                         <div className="space-y-3">
                           <Field label="Update status">
@@ -381,7 +381,7 @@ export default function AdminDashboard() {
               const setDraft = (f, v) => setClientEdits((d) => ({ ...d, [c._id]: { ...(d[c._id] || {}), [f]: v, status: draft.status !== undefined ? draft.status : c.status } }));
               return (
                 <tr key={c._id}>
-                  <td><strong>{c.name}</strong><br /><span style={{ color: "#94A3B8" }}>{c.email}</span><br /><span className="font-mono text-xs" style={{ color: "#94A3B8" }}>{c.clientId || ""}</span></td>
+                  <td><strong>{c.name}</strong><br /><span style={{ color: "#94A3B8" }}>{c.email}</span><br /><span className="type-meta" style={{ color: "#94A3B8", fontWeight: 500 }}>{c.clientId || ""}</span></td>
                   <td style={{ minWidth: 150 }}>
                     <TextInput value={val("company")} onChange={(e) => setDraft("company", e.target.value)} placeholder="Company" aria-label="Company" />
                     <TextInput value={val("phone")} onChange={(e) => setDraft("phone", e.target.value)} placeholder="Phone" aria-label="Phone" style={{ marginTop: 6 }} />
@@ -461,7 +461,7 @@ export default function AdminDashboard() {
                   <td>
                     <span className="badge badge-brand">{p.status}</span>
                     <div className="progress-track mt-2" style={{ width: 140 }}><div className="progress-bar" style={{ width: `${p.progress || 0}%` }} /></div>
-                    <span className="font-mono text-xs">{p.progress || 0}%</span>
+                    <span className="type-meta">{p.progress || 0}%</span>
                   </td>
                   <td>{p.paymentStatus}<br /><span style={{ color: "#94A3B8" }}>{money(p.amountPaid)} paid of {money(p.budget)}</span></td>
                   <td style={{ minWidth: 300 }}>
@@ -494,7 +494,7 @@ export default function AdminDashboard() {
   const renderNotifications = () => (
     <div className="card p-2">
       <div className="flex items-center justify-between p-3">
-        <h3 className="font-display font-bold">Notification center</h3>
+        <h3 className="type-card-title">Notification center</h3>
         <button className="btn-ghost" style={{ padding: "0.4rem 0.9rem" }} onClick={() => act(() => api.patch("/notifications/read-all"), "All marked read.")}>Mark all read</button>
       </div>
       <ul className="divide-y" style={{ borderColor: "#293449" }}>
@@ -526,7 +526,7 @@ export default function AdminDashboard() {
       </p>
 
       <form className="card p-5 grid gap-3 md:grid-cols-3" onSubmit={(e) => { e.preventDefault(); act(() => api.post("/content/admin/team", teamForm), "Team member saved."); }}>
-        <h3 className="font-display font-bold md:col-span-3">Add team member</h3>
+        <h3 className="type-card-title md:col-span-3">Add team member</h3>
         <Field label="Name *"><TextInput required value={teamForm.name} onChange={(e) => setTeamForm({ ...teamForm, name: e.target.value })} /></Field>
         <Field label="Designation *"><TextInput required value={teamForm.designation} onChange={(e) => setTeamForm({ ...teamForm, designation: e.target.value })} placeholder="Founder & CEO, CTO…" /></Field>
         <Field label="Category"><Select value={teamForm.category} onChange={(e) => setTeamForm({ ...teamForm, category: e.target.value })}><option>Leadership</option><option>Team</option></Select></Field>
@@ -545,7 +545,7 @@ export default function AdminDashboard() {
       </div>
 
       <form className="card p-5 grid gap-3 md:grid-cols-3" onSubmit={(e) => { e.preventDefault(); act(() => api.post("/content/admin/jobs", jobForm), "Job opening saved."); }}>
-        <h3 className="font-display font-bold md:col-span-3">Add job opening</h3>
+        <h3 className="type-card-title md:col-span-3">Add job opening</h3>
         <Field label="Title *"><TextInput required value={jobForm.title} onChange={(e) => setJobForm({ ...jobForm, title: e.target.value })} /></Field>
         <Field label="Department"><TextInput value={jobForm.department} onChange={(e) => setJobForm({ ...jobForm, department: e.target.value })} /></Field>
         <Field label="Type"><TextInput value={jobForm.type} onChange={(e) => setJobForm({ ...jobForm, type: e.target.value })} /></Field>
@@ -563,7 +563,7 @@ export default function AdminDashboard() {
       </div>
 
       <form className="card p-5 grid gap-3 md:grid-cols-3" onSubmit={(e) => { e.preventDefault(); act(() => api.post("/content/admin/posts", postForm), "Post saved."); }}>
-        <h3 className="font-display font-bold md:col-span-3">Add news / blog post</h3>
+        <h3 className="type-card-title md:col-span-3">Add news / blog post</h3>
         <Field label="Title *"><TextInput required value={postForm.title} onChange={(e) => setPostForm({ ...postForm, title: e.target.value })} /></Field>
         <Field label="Slug *"><TextInput required value={postForm.slug} onChange={(e) => setPostForm({ ...postForm, slug: e.target.value })} placeholder="my-post-slug" /></Field>
         <Field label="Status"><Select value={postForm.status} onChange={(e) => setPostForm({ ...postForm, status: e.target.value })}><option>Draft</option><option>Published</option></Select></Field>
@@ -597,13 +597,13 @@ export default function AdminDashboard() {
           setPw({ currentPassword: "", newPassword: "" });
         } catch (err) { setError(apiErrorMessage(err, "Could not change password.")); }
       }}>
-        <h3 className="font-display font-bold text-lg">Change your password</h3>
+        <h3 className="type-card-title">Change your password</h3>
         <Field label="Current password"><TextInput type="password" required value={pw.currentPassword} onChange={(e) => setPw({ ...pw, currentPassword: e.target.value })} autoComplete="current-password" /></Field>
         <Field label="New password (min. 8 characters)"><TextInput type="password" required value={pw.newPassword} onChange={(e) => setPw({ ...pw, newPassword: e.target.value })} autoComplete="new-password" /></Field>
         <button className="btn-primary" type="submit">Change password</button>
       </form>
       <div className="card p-6">
-        <h3 className="font-display font-bold text-lg">Your account</h3>
+        <h3 className="type-card-title">Your account</h3>
         <p className="mt-3 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>
           Signed in as <strong style={{ color: "#F4F7FC" }}>{user?.account?.email}</strong> ({user?.role}).
           Sensitive admin actions (approvals, status changes, deletions) are recorded in the server audit log.
@@ -635,8 +635,8 @@ export default function AdminDashboard() {
       <Seo title="Admin dashboard" />
       <div className="flex">
         <aside className="hidden lg:flex w-64 shrink-0 flex-col min-h-screen sticky top-0 p-4" style={{ borderRight: "1px solid #293449", background: "#080B12" }} aria-label="Admin navigation">
-          <Link to="/" className="font-display text-xl font-black px-2 py-2 inline-flex items-center gap-2.5"><img src="/images/logo-pp.png" alt="" width={35} height={32} loading="lazy" decoding="async" style={{ height: 32, width: "auto", display: "block" }} />Penny<span style={{ color: "#3B82F6" }}> Perks</span></Link>
-          <p className="px-2 text-xs font-mono mb-4" style={{ color: "#94A3B8" }}>ADMIN PORTAL</p>
+          <Link to="/" className="font-display text-xl font-bold px-2 py-2 inline-flex items-center gap-2.5"><img src="/images/logo-pp.png" alt="" width={35} height={32} loading="lazy" decoding="async" style={{ height: 32, width: "auto", display: "block" }} />Penny<span style={{ color: "#3B82F6" }}> Perks</span></Link>
+          <p className="type-meta px-2 mb-4 uppercase" style={{ color: "#94A3B8" }}>ADMIN PORTAL</p>
           <nav className="space-y-1">
             {TABS.map(({ id, label, icon: Icon }) => (
               <button key={id} onClick={() => switchTab(id)} aria-current={tab === id ? "page" : undefined}
@@ -653,10 +653,10 @@ export default function AdminDashboard() {
                 )}
                 <span className="relative flex items-center gap-3"><Icon size={17} aria-hidden /> {label}</span>
                 {id === "notifications" && unread > 0 && (
-                  <span className="ml-auto rounded-full px-2 py-0.5 text-xs font-mono" style={{ background: "#080B12", color: "#60A5FA" }}>{unread}</span>
+                  <span className="type-numeric ml-auto rounded-full px-2 py-0.5 text-xs" style={{ background: "#080B12", color: "#60A5FA" }}>{unread}</span>
                 )}
                 {id === "pricing" && (stats?.pendingPricingRequests || 0) > 0 && (
-                  <span className="ml-auto rounded-full px-2 py-0.5 text-xs font-mono" style={{ background: "#080B12", color: "#60A5FA" }}>{stats.pendingPricingRequests}</span>
+                  <span className="type-numeric ml-auto rounded-full px-2 py-0.5 text-xs" style={{ background: "#080B12", color: "#60A5FA" }}>{stats.pendingPricingRequests}</span>
                 )}
               </button>
             ))}
@@ -669,7 +669,7 @@ export default function AdminDashboard() {
         <main className="flex-1 min-w-0 px-4 py-6 md:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
-              <h1 className="font-display text-3xl font-black">{TABS.find((t) => t.id === tab)?.label}</h1>
+              <h1 className="type-section">{TABS.find((t) => t.id === tab)?.label}</h1>
               <p className="text-sm mt-1" style={{ color: "#94A3B8" }}>Welcome, {user?.account?.name || "Admin"} · {user?.account?.email}</p>
             </div>
             <div className="flex gap-2">

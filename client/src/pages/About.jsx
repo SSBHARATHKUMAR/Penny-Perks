@@ -66,13 +66,12 @@ export default function About() {
             <OverlapComposition word="TEAM" tone="dark">
               <h2
                 aria-label="Small team, real work, long memory."
-                className="font-display font-black tracking-tight"
-                style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", lineHeight: 1.02 }}
+                className="type-section"
               >
                 <MaskedLines lines={["Small team,", "real work,", "long memory."]} stagger={0.12} />
               </h2>
             </OverlapComposition>
-            <p className="mt-5 text-lg leading-relaxed" style={{ color: "#C3D2E8" }}>
+            <p className="type-lead mt-5" style={{ color: "#C3D2E8" }}>
               Nine engineers, one habit: sit with the people who use the software —
               at a restaurant counter, in a school office, beside a tribunal display —
               and build exactly what that room needs.
@@ -105,7 +104,7 @@ export default function About() {
           <Reveal>
             <div className="card p-8 h-full">
               <p className="eyebrow">Mission</p>
-              <p className="font-display text-2xl font-bold leading-snug mt-4">
+              <p className="type-subhead leading-snug mt-4">
                 To give every small business and institution in India software that is simple,
                 affordable and built for how they actually work.
               </p>
@@ -114,7 +113,7 @@ export default function About() {
           <Reveal>
             <div className="card p-8 h-full">
               <p className="eyebrow">Vision</p>
-              <p className="font-display text-2xl font-bold leading-snug mt-4">
+              <p className="type-subhead leading-snug mt-4">
                 To become India&apos;s most trusted AI-native software company for the businesses
                 and campuses that big software forgot.
               </p>
@@ -130,8 +129,8 @@ export default function About() {
             {VALUES.map((v, i) => (
               <Reveal key={v.title}>
                 <div className="card p-6 h-full">
-                  <span className="font-mono" style={{ color: "#3B82F6" }}>0{i + 1}</span>
-                  <h3 className="font-display text-xl font-bold mt-3">{v.title}</h3>
+                  <span className="type-numeric text-sm" style={{ color: "#3B82F6", fontWeight: 600 }}>0{i + 1}</span>
+                  <h3 className="type-card-title mt-3">{v.title}</h3>
                   <p className="mt-2 leading-relaxed" style={{ color: "#94A3B8" }}>{v.text}</p>
                 </div>
               </Reveal>
@@ -175,11 +174,11 @@ export default function About() {
                     className="relative z-10 block h-4 w-4 rounded-full"
                     style={{ background: "#080B12", border: "2px solid #3B82F6", boxShadow: "0 0 10px rgba(59, 130, 246,0.65)" }}
                   />
-                  <p className="font-display font-black mt-5 leading-none" style={{ color: "#293449", fontSize: "2.6rem" }} aria-hidden="true">
+                  <p className="type-numeric font-bold mt-5 leading-none" style={{ color: "#293449", fontSize: "clamp(2rem, 5vw, 2.6rem)" }} aria-hidden="true">
                     {m.when.match(/\d{4}/)?.[0] || "—"}
                   </p>
-                  <p className="font-mono text-sm mt-2" style={{ color: "#60A5FA" }}>{m.when}</p>
-                  <p className="mt-2 font-display font-bold text-lg leading-snug">{m.what}</p>
+                  <p className="type-meta mt-2" style={{ color: "#60A5FA" }}>{m.when}</p>
+                  <p className="type-card-title mt-2 leading-snug">{m.what}</p>
                 </motion.div>
               ))}
             </div>
@@ -191,7 +190,7 @@ export default function About() {
         <div className="mx-auto max-w-7xl">
           <Reveal>
             <div className="card p-8 md:p-10">
-              <h2 className="font-display text-3xl font-black">Supported by leading startup programs</h2>
+              <h2 className="type-section">Supported by leading startup programs</h2>
               <p className="mt-3 max-w-3xl leading-relaxed" style={{ color: "#94A3B8" }}>
                 Penny Perks is part of startup programs run by global technology companies and the
                 Government of Tamil Nadu — StartupTN (STN99649), and programs from MongoDB, Auth0,
@@ -200,7 +199,7 @@ export default function About() {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 {SUPPORTED_BY.map((p) => (
-                  <span key={p} className="badge" style={{ fontSize: "0.8rem", padding: "0.45rem 0.9rem" }}>{p}</span>
+                  <span key={p} className="badge" style={{ textTransform: "none", letterSpacing: "0.01em" }}>{p}</span>
                 ))}
               </div>
               <Link to="/team" className="mt-7 inline-flex items-center gap-2 font-semibold" style={{ color: "#60A5FA" }}>

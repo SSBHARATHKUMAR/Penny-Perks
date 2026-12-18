@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { PageHero, Reveal, SectionHeading, Seo } from "../components/ui";
+import { COMPANY } from "../lib/content";
 
 const PRACTICES = [
   {
@@ -44,8 +45,8 @@ export default function Trust() {
             {PRACTICES.map((p, i) => (
               <Reveal key={p.title}>
                 <div className="card p-6 h-full">
-                  <span className="font-mono" style={{ color: "#3B82F6" }}>0{i + 1}</span>
-                  <h2 className="font-display text-xl font-bold mt-3">{p.title}</h2>
+                  <span className="type-numeric text-sm" style={{ color: "#3B82F6", fontWeight: 600 }}>0{i + 1}</span>
+                  <h2 className="type-card-title mt-3">{p.title}</h2>
                   <p className="mt-2 leading-relaxed" style={{ color: "#94A3B8" }}>{p.text}</p>
                 </div>
               </Reveal>
@@ -58,7 +59,8 @@ export default function Trust() {
                 <Link to="/privacy" className="font-semibold hover:text-[#60A5FA]">Privacy Policy</Link>{" "}
                 (DPDP Act, 2023) and{" "}
                 <Link to="/terms" className="font-semibold hover:text-[#60A5FA]">Terms of Service</Link>.
-                Security question? Email support@pennyperks.in.
+                Security question? Email{" "}
+                <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a>.
               </p>
               <Link to="/contact" className="btn-primary shrink-0">Talk to us</Link>
             </div>

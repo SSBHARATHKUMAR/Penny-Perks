@@ -107,10 +107,10 @@ export function ProductCard({ to, badge, badgeBrand = true, title, titleAs: Titl
         onMouseLeave={onLeave}
       >
         <span className={`badge self-start ${badgeBrand ? "badge-brand" : ""}`}>{badge}</span>
-        <TitleTag className="font-display text-3xl font-black mt-4">{title}</TitleTag>
-        <p className="card-tagline mt-2 text-lg" style={{ color: "#94A3B8" }}>{tagline}</p>
+        <TitleTag className="type-subhead mt-4">{title}</TitleTag>
+        <p className="card-tagline mt-2 text-base leading-relaxed" style={{ color: "#94A3B8" }}>{tagline}</p>
         {meta && (
-          <p className="mt-3 font-mono text-sm" style={{ color: "#60A5FA" }}>{meta}</p>
+          <p className="type-meta mt-3" style={{ color: "#60A5FA" }}>{meta}</p>
         )}
         <div className="card-visual-scale relative mt-6 overflow-hidden rounded-2xl">
           <div className="card-visual-bg" aria-hidden="true" />

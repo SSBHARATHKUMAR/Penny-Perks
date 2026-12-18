@@ -16,7 +16,17 @@ const createTransport = () => {
  * Graceful fallback: without SMTP credentials the email is logged
  * (development only) and reported as skipped — never throws to callers.
  */
-const sendEmail = async ({ to, subject, text, html }) => {
+const CONTACT_EMAILS = {
+  general: "help@pennyperks.in",
+  careers: "hr@pennyperks.in",
+};
+
+/** Required public inbox routing: general/project/support → help@, careers → hr@. */
+const generalInbox = () => process.env.GENERAL_INBOX_EMAIL || CONTACT_EMAILS.general;
+const careersInbox = () => process.env.CAREERS_INBOX_EMAIL || CONTACT_EMAILS.careers;
+const mailFrom = () => process.env.MAIL_FROM || `Penny Perks <${CONTACT_EMAILS.general}>`;
+
+const sendEmail = async ({ to, subject, text, html, replyTo }) => {
   if (!to) return { skipped: true };
   const transporter = createTransport();
   if (!transporter) {
@@ -26,8 +36,9 @@ const sendEmail = async ({ to, subject, text, html }) => {
     return { skipped: true };
   }
   return transporter.sendMail({
-    from: process.env.MAIL_FROM || "Penny Perks <hello@pennyperks.in>",
+    from: mailFrom(),
     to,
+    replyTo,
     subject,
     text,
     html,
@@ -45,17 +56,45 @@ const wrap = (heading, bodyHtml) => `
 const sendApplicationReceived = (app) =>
   sendEmail({
     to: app.email,
+    replyTo: careersInbox(),
     subject: "Your Penny Perks application was received",
     text: `Hi ${app.fullName}, we received your application (${app.applicationId}). We will review it and get back to you.`,
     html: wrap("Application received", `<p>Hi ${app.fullName},</p><p>We received your application <strong>${app.applicationId}</strong>. We will review it and get back to you.</p>`),
   }).catch(() => ({ skipped: true }));
 
+/* Internal copy so the hr@ inbox receives every careers application. */
+const sendApplicationAdminNotice = (app) =>
+  sendEmail({
+    to: careersInbox(),
+    replyTo: app.email,
+    subject: `New internship application — ${app.fullName}${app.position || app.internshipRole ? ` (${app.position || app.internshipRole})` : ""}`,
+    text: `${app.fullName} <${app.email}> applied${app.position || app.internshipRole ? ` for ${app.position || app.internshipRole}` : ""}. Reference: ${app.applicationId}. Review in the admin dashboard.`,
+    html: wrap(
+      "New internship application",
+      `<p><strong>${app.fullName}</strong> (${app.email}) applied${app.position || app.internshipRole ? ` for <strong>${app.position || app.internshipRole}</strong>` : ""}.</p><p>Reference: <strong>${app.applicationId}</strong>. Review and download the resume from the admin dashboard.</p>`
+    ),
+  }).catch(() => ({ skipped: true }));
+
 const sendPricingReceived = (r) =>
   sendEmail({
     to: r.email,
+    replyTo: generalInbox(),
     subject: "Your Penny Perks request was received",
     text: `Hi ${r.name}, we received your request (${r.requestId}). Our team will review it and reply soon.`,
     html: wrap("Request received", `<p>Hi ${r.name},</p><p>We received your request <strong>${r.requestId}</strong>. Our team will review it and reply soon.</p>`),
+  }).catch(() => ({ skipped: true }));
+
+/* Internal copy so the help@ inbox receives every demo / pricing / project request. */
+const sendPricingAdminNotice = (r) =>
+  sendEmail({
+    to: generalInbox(),
+    replyTo: r.email,
+    subject: `New ${r.source === "demo" ? "demo request" : r.source === "lms-early-access" ? "LMS early-access request" : "project request"} — ${r.name}${r.company ? ` (${r.company})` : ""}`,
+    text: `${r.name} <${r.email}>${r.phone ? ` · ${r.phone}` : ""} submitted a request${r.projectType ? ` for ${r.projectType}` : ""}. Source: ${r.source || "pricing"}. Reference: ${r.requestId}.`,
+    html: wrap(
+      "New request",
+      `<p><strong>${r.name}</strong> (${r.email}${r.phone ? ` · ${r.phone}` : ""}) submitted a request${r.projectType ? ` for <strong>${r.projectType}</strong>` : ""}.</p><p>Source: ${r.source || "pricing"}. Reference: <strong>${r.requestId}</strong>.</p>${r.description ? `<p>${r.description}</p>` : ""}<p>Review it in the admin dashboard.</p>`
+    ),
   }).catch(() => ({ skipped: true }));
 
 const sendPricingDecision = (r, approved) =>
@@ -102,8 +141,12 @@ const sendProjectUpdate = (client, project) =>
 
 module.exports = {
   sendEmail,
+  generalInbox,
+  careersInbox,
   sendApplicationReceived,
+  sendApplicationAdminNotice,
   sendPricingReceived,
+  sendPricingAdminNotice,
   sendPricingDecision,
   sendClientInvitation,
   sendPasswordReset,

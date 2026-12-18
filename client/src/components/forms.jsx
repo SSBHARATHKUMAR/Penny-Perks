@@ -1,12 +1,32 @@
+import { cloneElement, isValidElement, useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-export function Field({ label, error, children, hint }) {
+/**
+ * Form field wrapper: associates the visible label with the control,
+ * and links validation errors / hints via aria-describedby + aria-invalid.
+ */
+export function Field({ label, error, children, hint, htmlFor }) {
+  const autoId = useId();
+  const control = isValidElement(children) && typeof children.type !== "string" ? children : null;
+  const controlId = htmlFor || control?.props?.id || autoId;
+  const errorId = `${controlId}-error`;
+  const hintId = `${controlId}-hint`;
+  const describedBy =
+    [error ? errorId : null, hint && !error ? hintId : null].filter(Boolean).join(" ") || undefined;
+  const controlEl = control
+    ? cloneElement(control, {
+        id: controlId,
+        "aria-invalid": error ? true : control.props["aria-invalid"],
+        "aria-describedby":
+          [control.props["aria-describedby"], describedBy].filter(Boolean).join(" ") || undefined,
+      })
+    : children;
   return (
     <div>
-      <label className="field-label">{label}</label>
-      {children}
-      {hint && !error && <p className="text-xs mt-1" style={{ color: "#94A3B8" }}>{hint}</p>}
-      {error && <p className="field-error" role="alert">{error}</p>}
+      <label className="field-label" htmlFor={controlId}>{label}</label>
+      {controlEl}
+      {hint && !error && <p id={hintId} className="text-xs mt-1" style={{ color: "#94A3B8" }}>{hint}</p>}
+      {error && <p id={errorId} className="field-error" role="alert">{error}</p>}
     </div>
   );
 }

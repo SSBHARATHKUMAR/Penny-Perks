@@ -5,7 +5,7 @@ const { createId } = require("../utils/id");
 const { createOneTimeToken } = require("../utils/security");
 const { uploadBuffer } = require("../utils/cloudinary");
 const { notify, logAudit } = require("../utils/notify");
-const { sendPricingReceived, sendPricingDecision, sendClientInvitation } = require("../utils/email");
+const { sendPricingReceived, sendPricingAdminNotice, sendPricingDecision, sendClientInvitation } = require("../utils/email");
 
 const frontendBase = () =>
   (process.env.CLIENT_URL || "http://127.0.0.1:5173").split(",")[0].trim();
@@ -43,6 +43,7 @@ exports.createRequest = asyncHandler(async (req, res) => {
     link: "/admin/dashboard",
   });
   await sendPricingReceived(request);
+  await sendPricingAdminNotice(request);
   await logAudit(req, "pricing.create", "PricingRequest", request._id);
   return res.status(201).json({ success: true, request });
 });

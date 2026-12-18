@@ -6,7 +6,7 @@ import { COMPANY } from "../lib/content";
 export default function Contact() {
   return (
     <>
-      <Seo title="Contact / Book a demo" description="Book a free 20-minute Penny Perks POS demo at your outlet or online. Email hello@pennyperks.in." />
+      <Seo title="Contact / Book a demo" description="Book a free 20-minute Penny Perks POS demo at your outlet or online. Email help@pennyperks.in." />
       <PageHero
         serifLead="running a restaurant or a campus? let's talk —"
         title="Contact / Book a demo"
@@ -19,12 +19,10 @@ export default function Contact() {
               <div className="card p-6">
                 <p className="eyebrow">Email us</p>
                 <ul className="mt-4 space-y-2 text-sm">
-                  <li>General — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a></li>
-                  <li>Chair — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.chair}`}>{COMPANY.emails.chair}</a></li>
-                  <li>CEO — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.ceo}`}>{COMPANY.emails.ceo}</a></li>
-                  <li>Sales &amp; demos — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.sales}`}>{COMPANY.emails.sales}</a></li>
+                  <li>General, projects &amp; support — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a></li>
                   <li>Careers — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a></li>
-                  <li>Support — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a></li>
+                  <li>CEO — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.ceo}`}>{COMPANY.emails.ceo}</a></li>
+                  <li>Chairman — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.chair}`}>{COMPANY.emails.chair}</a></li>
                 </ul>
                 <p className="mt-4 flex items-center gap-2 text-sm" style={{ color: "#94A3B8" }}>
                   <Mail size={15} aria-hidden /> We usually reply within one business day.

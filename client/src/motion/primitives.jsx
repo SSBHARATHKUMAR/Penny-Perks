@@ -58,7 +58,7 @@ export function AnimatedCheck({ size = 72 }) {
   const reduced = usePrefersReducedMotion();
   if (reduced) {
     return (
-      <div aria-hidden="true" className="mx-auto flex items-center justify-center rounded-full" style={{ width: size, height: size, background: "#3B82F6", color: "#080B12", fontSize: size * 0.5, fontWeight: 900 }}>
+      <div aria-hidden="true" className="mx-auto flex items-center justify-center rounded-full" style={{ width: size, height: size, background: "#3B82F6", color: "#080B12", fontSize: size * 0.5, fontWeight: 600 }}>
         ✓
       </div>
     );

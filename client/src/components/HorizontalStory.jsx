@@ -121,23 +121,19 @@ export default function HorizontalStory({
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div className="max-w-3xl">
               {serifLead && (
-                <p className="font-serif italic text-xl md:text-2xl" style={{ color: "#60A5FA" }}>
+                <p className="type-editorial" style={{ color: tone === "light" ? "#1D4ED8" : "#60A5FA" }}>
                   {serifLead}
                 </p>
               )}
               <h2
-                className="font-display font-black tracking-tight mt-1"
-                style={{
-                  fontSize: "clamp(1.9rem, 4vw, 3.2rem)",
-                  lineHeight: 1.05,
-                  color: tone === "light" ? "#080B12" : undefined,
-                }}
+                className="type-section mt-1"
+                style={{ color: tone === "light" ? "#080B12" : undefined }}
               >
                 <WordReveal text={title} />
               </h2>
               {eyebrow && <p className="eyebrow mt-3">{eyebrow}</p>}
             </div>
-            <p className="hs-hint font-mono text-[0.68rem] tracking-[0.18em]" style={{ color: "#60A5FA" }} aria-hidden="true">
+            <p className="hs-hint type-meta uppercase" style={{ color: "#60A5FA" }} aria-hidden="true">
               SCROLL / SWIPE →
             </p>
           </div>
@@ -162,12 +158,12 @@ export default function HorizontalStory({
                     </div>
                   )}
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-sm" style={{ color: "#3B82F6" }}>
+                    <span className="type-numeric text-sm" style={{ color: "#3B82F6", fontWeight: 600 }}>
                       {item.no || String(i + 1).padStart(2, "0")}
                     </span>
                     {item.metric && (
                       <span
-                        className="rounded-full px-2.5 py-1 font-mono text-[0.62rem] font-bold tracking-wider"
+                        className="photo-badge rounded-full px-2.5 py-1"
                         style={{
                           background: "rgba(59, 130, 246, 0.14)",
                           color: "#BFDBFE",
@@ -179,21 +175,21 @@ export default function HorizontalStory({
                     )}
                   </div>
                   {item.kicker && (
-                    <p className="eyebrow mt-6" style={{ fontSize: "0.66rem", color: "#60A5FA" }}>
+                    <p className="eyebrow mt-6" style={{ color: tone === "light" ? "#1D4ED8" : "#60A5FA" }}>
                       {item.kicker}
                     </p>
                   )}
                   <h3
-                    className="font-display text-2xl font-black tracking-tight mt-2 md:text-[1.75rem]"
-                    style={{ lineHeight: 1.08, color: "#F4F7FC" }}
+                    className="type-subhead mt-2"
+                    style={{ color: tone === "light" ? "#080B12" : "#F4F7FC" }}
                   >
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-[0.95rem] leading-relaxed" style={{ color: "#94A3B8" }}>
+                  <p className="mt-3 text-[0.95rem] leading-relaxed" style={{ color: tone === "light" ? "#475569" : "#94A3B8" }}>
                     {item.text}
                   </p>
                   {item.quote && (
-                    <p className="mt-4 font-serif italic text-lg" style={{ color: "#BFDBFE" }}>
+                    <p className="type-editorial mt-4" style={{ color: tone === "light" ? "#1D4ED8" : "#BFDBFE" }}>
                       {item.quote}
                     </p>
                   )}
@@ -217,7 +213,7 @@ export default function HorizontalStory({
                 style={{ background: "linear-gradient(90deg,#60A5FA,#3B82F6)", transform: "scaleX(0)" }}
               />
             </div>
-            <span className="font-mono text-[0.66rem]" style={{ color: "#94A3B8" }} aria-hidden="true">
+            <span className="type-meta uppercase" style={{ color: "#94A3B8" }} aria-hidden="true">
               {String(items.length).padStart(2, "0")} MOMENTS
             </span>
           </div>

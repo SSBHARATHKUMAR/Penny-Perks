@@ -37,7 +37,7 @@ function Dish({ icon: Icon, name, price, highlight = false }) {
       </span>
       <span className="min-w-0">
         <span className="block text-[0.72rem] font-bold leading-tight" style={{ color: "#080B12" }}>{name}</span>
-        <span className="block font-mono text-[0.68rem]" style={{ color: "#475569" }}>{price}</span>
+        <span className="block font-mono text-[0.72rem]" style={{ color: "#475569" }}>{price}</span>
       </span>
     </div>
   );
@@ -100,7 +100,7 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
           <div className="pcs-phone absolute bottom-[5%] left-[4%] w-[36%] max-w-[168px] sm:bottom-[13%] sm:left-[5%] sm:w-[27%]" style={{ filter: "drop-shadow(0 22px 28px rgba(0,0,0,0.55))" }}>
             <div className="rounded-[22px] border p-1.5" style={{ background: "#111827", borderColor: "#1B2433" }}>
               <div className="rounded-[17px] p-3" style={{ background: "#080B12" }}>
-                <p className="flex items-center gap-1.5 text-[0.62rem] font-bold tracking-widest" style={{ color: "#60A5FA" }}>
+                <p className="flex items-center gap-1.5 text-[0.72rem] font-bold tracking-widest" style={{ color: "#60A5FA" }}>
                   <Smartphone size={12} aria-hidden /> NEW ORDER · T4
                 </p>
                 <ul className="mt-2.5 hidden space-y-1.5 text-[0.72rem] min-[480px]:block">
@@ -118,8 +118,8 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
                   </li>
                 </ul>
                 <div className="relative mt-3 h-6">
-                  <span className="pcs-phone-cta absolute inset-0 inline-flex items-center justify-center rounded-full text-[0.62rem] font-bold whitespace-nowrap" style={{ background: "#3B82F6", color: "#FFFFFF", opacity: finalState ? 0 : undefined }}>Send order</span>
-                  <span className="pcs-phone-sent absolute inset-0 inline-flex items-center justify-center gap-1 rounded-full text-[0.62rem] font-bold whitespace-nowrap" style={{ background: "rgba(59, 130, 246,0.18)", color: "#60A5FA", border: "1px solid rgba(59, 130, 246,0.5)", ...statusStyle(true) }}>
+                  <span className="pcs-phone-cta absolute inset-0 inline-flex items-center justify-center rounded-full text-[0.72rem] font-bold whitespace-nowrap" style={{ background: "#3B82F6", color: "#FFFFFF", opacity: finalState ? 0 : undefined }}>Send order</span>
+                  <span className="pcs-phone-sent absolute inset-0 inline-flex items-center justify-center gap-1 rounded-full text-[0.72rem] font-bold whitespace-nowrap" style={{ background: "rgba(59, 130, 246,0.18)", color: "#60A5FA", border: "1px solid rgba(59, 130, 246,0.5)", ...statusStyle(true) }}>
                     <Check size={12} strokeWidth={3} aria-hidden /> Order sent
                   </span>
                 </div>
@@ -139,12 +139,12 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
               {/* Menu screen */}
               <div className="pcs-screen-menu absolute inset-0 p-3">
                 <div className="flex items-center justify-between">
-                  <p className="text-[0.72rem] font-black" style={{ color: "#080B12" }}>Penny Perks POS</p>
-                  <span className="hidden min-[480px]:inline-block rounded-full px-2 py-0.5 text-[0.58rem] font-bold" style={{ background: "#080B12", color: "#F4F7FC" }}>Offline · Live</span>
+                  <p className="text-[0.72rem] font-bold" style={{ color: "#080B12" }}>Penny Perks POS</p>
+                  <span className="hidden min-[480px]:inline-block rounded-full px-2 py-0.5 text-[0.64rem] font-bold" style={{ background: "#080B12", color: "#F4F7FC" }}>Offline · Live</span>
                 </div>
                 <div className="mt-2.5 hidden gap-1.5 sm:flex" aria-hidden="true">
                   {["All", "Dosa", "Coffee", "Breakfast"].map((c, i) => (
-                    <span key={c} className="rounded-full px-2 py-0.5 text-[0.6rem] font-bold" style={i === 0 ? { background: "#3B82F6", color: "#080B12" } : { background: "#BFDBFE", color: "#475569" }}>{c}</span>
+                    <span key={c} className="rounded-full px-2 py-0.5 text-[0.7rem] font-bold" style={i === 0 ? { background: "#3B82F6", color: "#080B12" } : { background: "#BFDBFE", color: "#475569" }}>{c}</span>
                   ))}
                 </div>
                 <div className="mt-2.5 grid grid-cols-1 gap-1.5 min-[480px]:grid-cols-2">
@@ -153,13 +153,13 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
                   <Dish icon={Soup} name="Pongal" price="₹90" />
                   <Dish icon={Croissant} name="Idly (2 pc)" price="₹60" />
                 </div>
-                <p className="mt-2 hidden min-[480px]:flex items-center gap-1.5 text-[0.62rem] font-semibold" style={{ color: "#475569" }}>
+                <p className="mt-2 hidden min-[480px]:flex items-center gap-1.5 text-[0.72rem] font-semibold" style={{ color: "#475569" }}>
                   <Bike size={11} style={{ color: "#2563EB" }} aria-hidden /> Swiggy · Zomato orders in one screen
                 </p>
               </div>
               {/* Bill screen */}
               <div className="pcs-screen-bill absolute inset-0 p-3" style={{ background: "#F4F7FC", opacity: finalState ? 0 : undefined }}>
-                <p className="text-[0.72rem] font-black" style={{ color: "#080B12" }}>Bill · Table 4</p>
+                <p className="text-[0.72rem] font-bold" style={{ color: "#080B12" }}>Bill · Table 4</p>
                 <div className="mt-3 space-y-2 text-[0.74rem]" style={{ color: "#080B12" }}>
                   <p className="pcs-bill-line flex justify-between"><span>Masala Dosa</span><span className="font-mono">₹120</span></p>
                   <p className="pcs-bill-line flex justify-between"><span>Filter Coffee ×2</span><span className="font-mono">₹80</span></p>
@@ -170,7 +170,7 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
                   <span className="text-[0.72rem] font-bold">Total</span>
                   <span className="pcs-total font-mono text-base font-bold" style={{ color: "#2563EB" }}>{finalState ? "₹336" : "₹0"}</span>
                 </div>
-                <p className="pcs-paid mt-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.66rem] font-bold" style={{ background: "rgba(59, 130, 246,0.14)", color: "#2563EB", ...statusStyle(true) }}>
+                <p className="pcs-paid mt-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.7rem] font-bold" style={{ background: "rgba(59, 130, 246,0.14)", color: "#2563EB", ...statusStyle(true) }}>
                   <Check size={12} strokeWidth={3} aria-hidden /> Payment confirmed
                 </p>
               </div>
@@ -181,7 +181,7 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
           <div className="mx-auto h-2 w-3/5 rounded-[100%]" style={{ background: "rgba(0,0,0,0.6)", filter: "blur(5px)" }} aria-hidden="true" />
           {/* Receipt emerging from the terminal base */}
           <div className="pcs-receipt absolute -bottom-3 right-[6%] hidden w-[42%] rounded-b-lg p-2.5 pt-3 sm:block" style={{ background: "#FFFFFF", color: "#080B12", boxShadow: "0 12px 22px rgba(0,0,0,0.45)", opacity: finalState ? 1 : undefined }} aria-hidden="true">
-            <p className="flex items-center gap-1 text-[0.6rem] font-bold"><Receipt size={11} style={{ color: "#3B82F6" }} /> RECEIPT</p>
+            <p className="flex items-center gap-1 text-[0.7rem] font-bold"><Receipt size={11} style={{ color: "#3B82F6" }} /> RECEIPT</p>
             <div className="mt-1.5 space-y-1">
               <div className="h-1.5 w-4/5 rounded" style={{ background: "#DBEAFE" }} />
               <div className="h-1.5 w-3/5 rounded" style={{ background: "#DBEAFE" }} />
@@ -195,7 +195,7 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
           <div className="pcs-kitchen absolute right-[2%] top-[2%] z-0 hidden w-[30%] max-w-[195px] sm:block" style={{ filter: "drop-shadow(0 18px 26px rgba(0,0,0,0.55))" }}>
             <div className="rounded-[14px] border p-1.5" style={{ background: "#111827", borderColor: "#1B2433" }}>
               <div className="rounded-[10px] p-3" style={{ background: "#111827" }}>
-                <p className="flex items-center gap-1.5 text-[0.62rem] font-bold tracking-widest" style={{ color: "#60A5FA" }}>
+                <p className="flex items-center gap-1.5 text-[0.72rem] font-bold tracking-widest" style={{ color: "#60A5FA" }}>
                   <Printer size={12} aria-hidden /> KITCHEN · TABLE 4
                 </p>
                 <ul className="mt-2.5 space-y-1.5 font-mono text-[0.72rem]" aria-hidden="true">
@@ -204,9 +204,9 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
                   <li>1× Pongal</li>
                 </ul>
                 <div className="relative mt-3 h-6 w-full max-w-[112px]">
-                  <span className="pcs-kstatus absolute inset-0 inline-flex items-center justify-center rounded-full text-[0.66rem] font-bold" style={{ border: "1px solid #293449", color: "#C3D2E8" }}>Received</span>
-                  <span className="pcs-kstatus pcs-k-prep absolute inset-0 inline-flex items-center justify-center rounded-full text-[0.66rem] font-bold" style={{ background: "rgba(59, 130, 246,0.14)", color: "#60A5FA", border: "1px solid rgba(59, 130, 246,0.55)", opacity: 0 }}>Preparing</span>
-                  <span className="pcs-kstatus pcs-k-ready absolute inset-0 inline-flex items-center justify-center gap-1 rounded-full text-[0.68rem] font-bold" style={{ background: "#3B82F6", color: "#080B12", opacity: finalState ? 1 : 0 }}>
+                  <span className="pcs-kstatus absolute inset-0 inline-flex items-center justify-center rounded-full text-[0.7rem] font-bold" style={{ border: "1px solid #293449", color: "#C3D2E8" }}>Received</span>
+                  <span className="pcs-kstatus pcs-k-prep absolute inset-0 inline-flex items-center justify-center rounded-full text-[0.7rem] font-bold" style={{ background: "rgba(59, 130, 246,0.14)", color: "#60A5FA", border: "1px solid rgba(59, 130, 246,0.55)", opacity: 0 }}>Preparing</span>
+                  <span className="pcs-kstatus pcs-k-ready absolute inset-0 inline-flex items-center justify-center gap-1 rounded-full text-[0.72rem] font-bold" style={{ background: "#3B82F6", color: "#080B12", opacity: finalState ? 1 : 0 }}>
                     <Check size={11} strokeWidth={3} aria-hidden /> Ready
                   </span>
                 </div>
@@ -218,7 +218,7 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
 
         {/* GST / reports chip (Chapter 4) */}
         {!compact && (
-          <p className="pcs-report absolute bottom-[7%] left-[42%] hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.68rem] font-bold sm:inline-flex" style={{ background: "#1B2433", border: "1px solid #1B2433", color: "#F4F7FC" }} aria-hidden="true">
+          <p className="pcs-report absolute bottom-[7%] left-[42%] hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.72rem] font-bold sm:inline-flex" style={{ background: "#1B2433", border: "1px solid #1B2433", color: "#F4F7FC" }} aria-hidden="true">
             <FileBarChart size={13} style={{ color: "#3B82F6" }} /> GST-ready reports
           </p>
         )}
@@ -227,8 +227,8 @@ export function PosCinematicScene({ compact = false, finalState = false }) {
       {/* Closing headline (Chapter 5, animated scene only) */}
       {!compact && !finalState && (
         <div className="pcs-final pointer-events-none absolute inset-x-0 bottom-[3.5%] px-6 text-center" style={{ opacity: finalState ? 1 : 0 }}>
-          <p className="font-display text-xl font-black tracking-tight md:text-3xl" style={{ color: "#F4F7FC" }}>
-            Every Order. Every Operation. <span style={{ color: "#3B82F6" }}>One POS.</span>
+          <p className="type-subhead" style={{ color: "#F4F7FC" }}>
+            Every Order. Every Operation. <span style={{ color: "#60A5FA" }}>One POS.</span>
           </p>
           <p className="mx-auto mt-1.5 max-w-lg text-xs md:text-sm" style={{ color: "#94A3B8" }}>
             From the first customer order to kitchen preparation and billing, Penny Perks keeps restaurant operations connected.
@@ -360,8 +360,8 @@ export default function PosCinematicStory() {
             {CHAPTERS.map((c, i) => (
               <Reveal key={c.title}>
                 <div className="card p-6">
-                  <p className="font-mono text-xs" style={{ color: "#3B82F6" }}>CHAPTER 0{i + 1}</p>
-                  <h3 className="font-display text-xl font-black mt-1.5">{c.title}</h3>
+                  <p className="type-meta uppercase" style={{ color: "#60A5FA" }}>CHAPTER 0{i + 1}</p>
+                  <h3 className="type-card-title mt-1.5">{c.title}</h3>
                   <p className="mt-2 leading-relaxed" style={{ color: "#94A3B8" }}>{c.detail}</p>
                 </div>
               </Reveal>
@@ -383,8 +383,8 @@ export default function PosCinematicStory() {
               <div className="relative h-[300px]">
                 {CHAPTERS.map((c, i) => (
                   <div key={c.title} className="pcs-text absolute inset-0 flex flex-col justify-center" style={{ opacity: i === 0 ? 1 : 0 }}>
-                    <p className="font-mono text-sm" style={{ color: "#3B82F6" }}>CHAPTER 0{i + 1} / 05</p>
-                    <h3 className="font-display text-3xl xl:text-4xl font-black tracking-tight mt-3">{c.title}</h3>
+                    <p className="type-meta uppercase" style={{ color: "#60A5FA" }}>CHAPTER 0{i + 1} / 05</p>
+                    <h3 className="type-section mt-3">{c.title}</h3>
                     <p className="mt-4 leading-relaxed max-w-md" style={{ color: "#94A3B8" }}>{c.detail}</p>
                   </div>
                 ))}
@@ -417,8 +417,8 @@ export default function PosCinematicStory() {
             {CHAPTERS.map((c, i) => (
               <Reveal key={c.title}>
                 <div className="card p-6">
-                  <p className="font-mono text-xs" style={{ color: "#3B82F6" }}>CHAPTER 0{i + 1}</p>
-                  <h3 className="font-display text-xl font-black mt-1.5">{c.title}</h3>
+                  <p className="type-meta uppercase" style={{ color: "#60A5FA" }}>CHAPTER 0{i + 1}</p>
+                  <h3 className="type-card-title mt-1.5">{c.title}</h3>
                   <p className="mt-2 leading-relaxed" style={{ color: "#94A3B8" }}>{c.detail}</p>
                 </div>
               </Reveal>

@@ -56,7 +56,7 @@ export default function Footer() {
                 <source srcSet="/images/logo-pp.webp" type="image/webp" />
                 <img src="/images/logo-pp.png" alt="" width={41} height={38} loading="lazy" decoding="async" style={{ height: 38, width: "auto", display: "block" }} />
               </picture>
-              <p className="font-display text-xl font-black">
+              <p className="font-display text-xl font-bold">
                 Penny<span style={{ color: "#3B82F6" }}> Perks</span>
               </p>
             </div>
@@ -93,7 +93,7 @@ export default function Footer() {
 
           {COLUMNS.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <p className="eyebrow" style={{ fontSize: "0.65rem" }}>{col.title}</p>
+              <p className="type-meta uppercase" style={{ color: "#94A3B8" }}>{col.title}</p>
               <ul className="mt-3 space-y-2 text-sm">
                 {col.links.map((l) => (
                   <li key={l.to}>
@@ -109,8 +109,8 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center" style={{ borderTop: "1px solid #293449", paddingTop: 28 }}>
           <div>
-            <p className="font-serif italic text-xl" style={{ color: "#60A5FA" }}>Running a restaurant or a campus?</p>
-            <p className="font-display text-2xl font-black mt-1">Let&apos;s talk.</p>
+            <p className="type-editorial" style={{ color: "#60A5FA" }}>Running a restaurant or a campus?</p>
+            <p className="type-subhead mt-1">Let&apos;s talk.</p>
           </div>
           <Link to="/contact" className="btn-primary">
             Start a conversation <span aria-hidden="true">→</span>
@@ -119,8 +119,8 @@ export default function Footer() {
 
         <div className="overflow-hidden mt-10" ref={wordRef}>
           <motion.p
-            className="font-display font-black leading-none select-none"
-            style={{ fontSize: "clamp(3rem, 11vw, 9rem)", letterSpacing: "-0.03em", color: "#172B50" }}
+            className="font-display font-bold leading-none select-none"
+            style={{ fontSize: "clamp(2.4rem, 11vw, 9rem)", letterSpacing: "-0.04em", color: "#172B50" }}
             initial={reduced ? { y: 0, opacity: 1 } : { y: "55%", opacity: 0.4 }}
             animate={wordInView || reduced ? { y: 0, opacity: 1 } : { y: "55%", opacity: 0.4 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}

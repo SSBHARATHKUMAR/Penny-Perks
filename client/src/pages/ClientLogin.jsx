@@ -35,7 +35,7 @@ export default function ClientLogin() {
       <Seo title="Client login" />
       <div className="mx-auto max-w-md">
         <p className="eyebrow text-center">Penny Perks</p>
-        <h1 className="font-display text-4xl font-black text-center mt-3">Client login</h1>
+        <h1 className="type-display text-center mt-3">Client login</h1>
         <p className="text-center mt-3 text-sm" style={{ color: "#94A3B8" }}>
           Track your projects, milestones and payments.
         </p>

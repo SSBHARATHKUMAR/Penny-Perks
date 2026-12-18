@@ -28,7 +28,7 @@ function LegalShell({ title, eyebrow, updated, children }) {
 }
 
 const H = ({ children }) => (
-  <h2 className="font-display text-2xl font-black pt-4" style={{ color: "#F4F7FC" }}>{children}</h2>
+  <h2 className="type-subhead pt-4" style={{ color: "#F4F7FC" }}>{children}</h2>
 );
 
 export function PrivacyPage() {
@@ -169,7 +169,7 @@ export function RefundsPage() {
       </p>
       <H>4. How to request</H>
       <p>
-        Email <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.sales}`}>{COMPANY.emails.sales}</a>{" "}
+        Email <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a>{" "}
         with your business name, invoice/order details and the reason. We will confirm the outcome by email.
       </p>
       <H>5. Chargebacks &amp; disputes</H>

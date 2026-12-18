@@ -30,12 +30,12 @@ export function PosBillingVisual() {
         style={{ background: "#FFFFFF", color: "#080B12", boxShadow: "0 14px 24px rgba(0,0,0,0.45)" }}
         aria-hidden="true"
       >
-        <p className="flex items-center gap-1.5 font-mono text-[0.6rem] font-bold tracking-widest whitespace-nowrap overflow-hidden">
+        <p className="flex items-center gap-1.5 font-mono text-[0.7rem] font-bold tracking-widest whitespace-nowrap overflow-hidden">
           <Printer size={11} className="shrink-0" style={{ color: "#60A5FA" }} /> KOT · TABLE 4
         </p>
-        <p className="font-mono text-[0.62rem] mt-1.5 whitespace-nowrap overflow-hidden">1× Masala Dosa</p>
-        <p className="font-mono text-[0.62rem] whitespace-nowrap overflow-hidden">1× Filter Coffee</p>
-        <p className="font-mono text-[0.58rem] mt-1.5" style={{ color: "#475569" }}>→ kitchen</p>
+        <p className="font-mono text-[0.7rem] mt-1.5 whitespace-nowrap overflow-hidden">1× Masala Dosa</p>
+        <p className="font-mono text-[0.7rem] whitespace-nowrap overflow-hidden">1× Filter Coffee</p>
+        <p className="font-mono text-[0.64rem] mt-1.5" style={{ color: "#475569" }}>→ kitchen</p>
       </div>
 
       {/* Waiter phone leaning at the terminal's left edge */}
@@ -47,8 +47,8 @@ export function PosBillingVisual() {
         <div className="rounded-[16px] border p-1.5" style={{ background: "#111827", borderColor: "#293449" }}>
           <div className="rounded-[12px] p-2 text-center" style={{ background: "#111827" }}>
             <Smartphone className="mx-auto" size={14} style={{ color: "#3B82F6" }} />
-            <p className="mt-1 text-[0.58rem] font-bold" style={{ color: "#F4F7FC" }}>Table 4</p>
-            <p className="mt-1 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[0.55rem] font-bold" style={{ background: "rgba(59, 130, 246,0.16)", color: "#3B82F6" }}>
+            <p className="mt-1 text-[0.64rem] font-bold" style={{ color: "#F4F7FC" }}>Table 4</p>
+            <p className="mt-1 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[0.64rem] font-bold" style={{ background: "rgba(59, 130, 246,0.16)", color: "#3B82F6" }}>
               <Check size={9} strokeWidth={3} /> Order sent
             </p>
           </div>
@@ -60,10 +60,10 @@ export function PosBillingVisual() {
         <div className="rounded-[14px] border p-1.5" style={{ background: "#111827", borderColor: "#94A3B8" }}>
           <div className="rounded-[10px] p-2.5" style={{ background: "#F4F7FC", color: "#080B12" }}>
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[0.72rem] font-black">Penny Perks POS</p>
-              <span className="rounded-full px-2 py-0.5 text-[0.55rem] font-bold whitespace-nowrap" style={{ background: "#080B12", color: "#F4F7FC" }}>Offline · Live</span>
+              <p className="text-[0.72rem] font-bold">Penny Perks POS</p>
+              <span className="rounded-full px-2 py-0.5 text-[0.64rem] font-bold whitespace-nowrap" style={{ background: "#080B12", color: "#F4F7FC" }}>Offline · Live</span>
             </div>
-            <p className="mt-1 flex items-center gap-1.5 text-[0.62rem] font-bold" style={{ color: "#475569" }}>
+            <p className="mt-1 flex items-center gap-1.5 text-[0.7rem] font-bold" style={{ color: "#475569" }}>
               <Smartphone size={11} style={{ color: "#60A5FA" }} aria-hidden /> Table 4 · Waiter app order
             </p>
             <ul className="mt-2 space-y-0.5 text-[0.7rem]">
@@ -77,7 +77,7 @@ export function PosBillingVisual() {
             <div className="mt-2 space-y-1 border-t pt-2 text-[0.7rem]" style={{ borderColor: "#D9E2F2" }}>
               <p className="flex justify-between" style={{ color: "#475569" }}><span>Subtotal</span><span className="font-mono">₹320</span></p>
               <p className="flex justify-between" style={{ color: "#475569" }}><span>GST (5%)</span><span className="font-mono">₹16</span></p>
-              <p className="flex justify-between pt-0.5 text-[0.82rem] font-black"><span>Total</span><span className="font-mono" style={{ color: "#2563EB" }}>₹336</span></p>
+              <p className="flex justify-between pt-0.5 text-[0.82rem] font-bold"><span>Total</span><span className="font-mono" style={{ color: "#2563EB" }}>₹336</span></p>
             </div>
           </div>
         </div>
@@ -111,20 +111,20 @@ export function LmsConceptVisual() {
       aria-label="Concept preview of the Penny Perks LMS digital library interface: a search bar, category chips and book covers including Thermodynamics, A Brief History of Time, Wings of Fire and The Alchemist. Penny Perks LMS is coming in 2027."
     >
       <div className="lms-panel lms-panel-head flex items-center justify-between gap-2">
-        <p className="text-[0.72rem] font-black" style={{ color: "#F4F7FC" }}>Penny Perks LMS</p>
-        <span className="rounded-full px-2 py-0.5 text-[0.55rem] font-bold tracking-widest" style={{ border: "1px solid rgba(96, 165, 250,0.55)", color: "#60A5FA" }}>CONCEPT PREVIEW · 2027</span>
+        <p className="text-[0.72rem] font-bold" style={{ color: "#F4F7FC" }}>Penny Perks LMS</p>
+        <span className="rounded-full px-2 py-0.5 text-[0.64rem] font-bold tracking-widest" style={{ border: "1px solid rgba(96, 165, 250,0.55)", color: "#60A5FA" }}>CONCEPT PREVIEW · 2027</span>
       </div>
 
       <div className="lms-panel lms-panel-search mt-3 flex items-center gap-2 rounded-full px-3 py-2" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid #293449" }} aria-hidden="true">
         <Search size={13} style={{ color: "#3B82F6" }} />
-        <span className="truncate text-[0.68rem]" style={{ color: "#94A3B8" }}>Search books, authors, topics…</span>
+        <span className="truncate text-[0.72rem]" style={{ color: "#94A3B8" }}>Search books, authors, topics…</span>
       </div>
 
       <div className="lms-panel lms-panel-chips mt-2.5 flex gap-1.5 overflow-hidden" aria-hidden="true">
         {["All", "Fiction", "Science", "History"].map((c, i) => (
           <span
             key={c}
-            className="whitespace-nowrap rounded-full px-2.5 py-1 text-[0.6rem] font-bold"
+            className="whitespace-nowrap rounded-full px-2.5 py-1 text-[0.7rem] font-bold"
             style={i === 0 ? { background: "#3B82F6", color: "#080B12" } : { border: "1px solid #293449", color: "#94A3B8" }}
           >
             {c}
@@ -135,15 +135,15 @@ export function LmsConceptVisual() {
       <div className="lms-books lms-panel lms-panel-books mt-3 grid flex-1 grid-cols-4 gap-2" aria-hidden="true">
         {BOOKS.map((b) => (
           <div key={b.title} className="lms-book flex flex-col justify-between rounded-md p-2" style={{ background: b.bg, border: "1px solid rgba(255,255,255,0.08)" }}>
-            <p className="font-serif text-[0.62rem] leading-tight" style={{ color: "#F4F7FC" }}>{b.title}</p>
-            <p className="text-[0.52rem] leading-tight" style={{ color: "#BFDBFE" }}>{b.author}</p>
+            <p className="font-display text-[0.7rem] font-semibold leading-tight" style={{ color: "#F4F7FC" }}>{b.title}</p>
+            <p className="text-[0.7rem] leading-tight" style={{ color: "#BFDBFE" }}>{b.author}</p>
           </div>
         ))}
       </div>
 
       <div className="lms-panel lms-panel-tags mt-3 flex flex-wrap gap-1.5" aria-hidden="true">
         {["Cataloguing", "Issue & return", "Student logins"].map((t) => (
-          <span key={t} className="rounded-full px-2 py-0.5 text-[0.58rem] font-semibold" style={{ background: "rgba(59, 130, 246,0.12)", color: "#3B82F6" }}>{t}</span>
+          <span key={t} className="rounded-full px-2 py-0.5 text-[0.64rem] font-semibold" style={{ background: "rgba(59, 130, 246,0.12)", color: "#3B82F6" }}>{t}</span>
         ))}
       </div>
     </div>
@@ -167,19 +167,19 @@ export function PosMiniPanel({ className = "" }) {
       }}
     >
       <div className="flex items-center justify-between gap-2">
-        <p className="flex items-center gap-1.5 font-mono text-[0.58rem] font-bold tracking-widest">
+        <p className="flex items-center gap-1.5 font-mono text-[0.64rem] font-bold tracking-widest">
           <Printer size={11} style={{ color: "#2563EB" }} /> KITCHEN · TABLE 4
         </p>
-        <span className="rounded-full px-2 py-0.5 text-[0.5rem] font-bold tracking-wider" style={{ background: "#080B12", color: "#F4F7FC" }}>
+        <span className="rounded-full px-2 py-0.5 text-[0.62rem] font-bold tracking-wider" style={{ background: "#080B12", color: "#F4F7FC" }}>
           ILLUSTRATIVE
         </span>
       </div>
-      <ul className="mt-2.5 space-y-1 font-mono text-[0.66rem]">
+      <ul className="mt-2.5 space-y-1 font-mono text-[0.7rem]">
         <li>1× Masala Dosa</li>
         <li>2× Filter Coffee</li>
         <li>1× Pongal</li>
       </ul>
-      <p className="mt-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.58rem] font-bold" style={{ background: "rgba(59, 130, 246, 0.18)", color: "#2563EB" }}>
+      <p className="mt-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.64rem] font-bold" style={{ background: "rgba(59, 130, 246, 0.18)", color: "#2563EB" }}>
         <Check size={10} strokeWidth={3} /> Ready for service
       </p>
     </div>

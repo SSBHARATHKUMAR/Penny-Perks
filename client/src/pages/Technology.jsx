@@ -38,8 +38,8 @@ export default function Technology() {
         <div className="mx-auto max-w-7xl grid gap-5 md:grid-cols-3">
           {BLOCKS.map((b, i) => (
             <Card key={b.title} delay={i * 0.09} direction={i % 2 === 0 ? "left" : "right"} staticCard className="p-6">
-              <span className="font-mono" style={{ color: "#3B82F6" }}>0{i + 1}</span>
-              <h2 className="font-display text-xl font-bold mt-3">{b.title}</h2>
+              <span className="type-numeric text-sm" style={{ color: "#3B82F6", fontWeight: 600 }}>0{i + 1}</span>
+              <h2 className="type-card-title mt-3">{b.title}</h2>
               <p className="mt-2 leading-relaxed" style={{ color: "#94A3B8" }}>{b.text}</p>
             </Card>
           ))}
@@ -86,8 +86,7 @@ export default function Technology() {
               <p className="eyebrow">The principle</p>
               <h2
                 aria-label="Offline-first, by design."
-                className="font-display text-3xl font-black tracking-tight mt-3"
-                style={{ lineHeight: 1.05 }}
+                className="type-section mt-3"
               >
                 <MaskedLines
                   lines={[
@@ -113,7 +112,7 @@ export default function Technology() {
       <section className="relative overflow-hidden px-5 pb-16">
         <OutlineToSolid
           tone="dark"
-          className="absolute -right-4 top-2 hidden font-display font-black md:block"
+          className="absolute -right-4 top-2 hidden font-display font-bold md:block"
           style={{ fontSize: "clamp(5rem, 14vw, 11rem)" }}
         >
           SYNC
@@ -133,7 +132,7 @@ export default function Technology() {
               <Reveal key={r.title}>
                 <div className="card p-6 h-full">
                   <span className="badge badge-brand">In development</span>
-                  <h3 className="font-display text-xl font-bold mt-4">{r.title}</h3>
+                  <h3 className="type-card-title mt-4">{r.title}</h3>
                   <p className="mt-2 leading-relaxed" style={{ color: "#94A3B8" }}>{r.text}</p>
                 </div>
               </Reveal>
@@ -161,7 +160,7 @@ export default function Technology() {
           </Reveal>
           <Reveal dir="right" delay={0.1}>
             <div className="card p-8 h-full">
-              <h2 className="font-display text-2xl font-black">How a typical setup looks</h2>
+              <h2 className="type-subhead">How a typical setup looks</h2>
               <div ref={diagramRef} className="relative mt-6">
                 {/* Flow line draws left → right through the architecture */}
                 <motion.div
@@ -182,12 +181,12 @@ export default function Technology() {
                     <li key={t}>
                       <span
                         aria-hidden="true"
-                        className="relative z-10 mb-4 flex h-[30px] w-[30px] items-center justify-center rounded-full font-mono text-sm font-bold"
+                        className="type-numeric relative z-10 mb-4 flex h-[30px] w-[30px] items-center justify-center rounded-full text-sm"
                         style={{ background: "#080B12", border: "2px solid #3B82F6", color: "#60A5FA" }}
                       >
                         {i + 1}
                       </span>
-                      <span className="font-display block text-base font-bold" style={{ color: "#F4F7FC" }}>{t}</span>
+                      <span className="type-card-title block" style={{ color: "#F4F7FC" }}>{t}</span>
                       <span className="mt-1 block leading-relaxed">{d}</span>
                     </li>
                   ))}
@@ -195,7 +194,7 @@ export default function Technology() {
               </div>
               <div className="mt-8 flex flex-wrap gap-2" aria-label="Technology stack">
                 {["React + Vite", "Node + Express", "MongoDB + Mongoose", "JWT authentication", "Offline-first sync", "HTTPS in transit"].map((t) => (
-                  <span key={t} className="badge" style={{ fontSize: "0.78rem", padding: "0.45rem 0.85rem", textTransform: "none", letterSpacing: "0.02em" }}>{t}</span>
+                  <span key={t} className="badge" style={{ textTransform: "none", letterSpacing: "0.01em" }}>{t}</span>
                 ))}
               </div>
             </div>

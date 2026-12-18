@@ -33,10 +33,10 @@ export default function ForgotPassword() {
       <Seo title="Forgot password" />
       <div className="mx-auto max-w-md">
         <p className="eyebrow text-center">Penny Perks</p>
-        <h1 className="font-display text-4xl font-black text-center mt-3">Reset password</h1>
+        <h1 className="type-display text-center mt-3">Reset password</h1>
         {sent ? (
           <div className="card mt-8 p-8 text-center" role="status">
-            <p className="font-display text-xl font-bold">Check your email</p>
+            <p className="type-subhead">Check your email</p>
             <p className="mt-3 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>
               If an account exists for that email, a secure reset link (valid for 1 hour) is on its way.
             </p>

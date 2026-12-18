@@ -27,7 +27,7 @@ function FaqItem({ q, a }) {
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center justify-between gap-4 p-5 text-left"
       >
-        <span className="font-display font-bold">{q}</span>
+        <span className="font-display font-semibold text-[0.98rem]">{q}</span>
         <ChevronDown size={18} aria-hidden style={{ color: "#3B82F6", flexShrink: 0, transition: "transform 0.35s cubic-bezier(0.22,1,0.36,1)", transform: open ? "rotate(180deg)" : "none" }} />
       </button>
       <AnimatePresence initial={false}>
@@ -78,7 +78,7 @@ function LmsPreview() {
         <span style={{ color: "#2563EB" }}>⌕</span> {typed}
         <span aria-hidden="true" style={{ color: "#2563EB" }}>|</span>
       </div>
-      <p className="mt-2 text-xs" style={{ color: "#475569" }}>Natural-language smart search is in development for Penny Perks LMS (Coming 2027).</p>
+      <p className="mt-2.5 text-[0.8rem] leading-relaxed" style={{ color: "#475569" }}>Natural-language smart search is in development for Penny Perks LMS (Coming 2027).</p>
       <AnimatePresence>
         {typed === phrase && (
           <motion.ul
@@ -97,7 +97,7 @@ function LmsPreview() {
                 className="rounded-xl px-4 py-3 text-sm flex items-center justify-between gap-3"
                 style={{ background: "#F8FAFE", border: "1px solid #D9E2F2", color: "#080B12" }}
               >
-                <span><strong>{t}</strong><span className="block text-xs" style={{ color: "#475569" }}>Available · Library shelf 4</span></span>
+                <span><strong>{t}</strong><span className="block text-[0.78rem]" style={{ color: "#475569" }}>Available · Library shelf 4</span></span>
                 <span className="badge badge-brand shrink-0">Found</span>
               </motion.li>
             ))}
@@ -191,7 +191,7 @@ export function ProductsIndex() {
             {FUTURE_PRODUCTS.map((name) => (
               <div key={name} className="card p-6 text-center">
                 <Lock className="mx-auto" size={18} style={{ color: "#3B82F6" }} aria-hidden />
-                <p className="mt-3 font-display font-bold">{name}</p>
+                <p className="type-card-title mt-3">{name}</p>
                 <p className="badge mt-2">Coming soon</p>
               </div>
             ))}
@@ -274,8 +274,8 @@ export function PosPage() {
           <Reveal>
             <div className="card p-8">
               <p className="eyebrow">Pricing</p>
-              <p className="font-display text-4xl font-black mt-3">₹12,000 <span className="text-base font-semibold" style={{ color: "#94A3B8" }}>per outlet / year</span></p>
-              <p className="mt-2 font-mono" style={{ color: "#60A5FA" }}>One-time setup fee: ₹5,000</p>
+              <p className="type-numeric mt-3" style={{ fontSize: "clamp(2rem, 4vw, 2.6rem)", lineHeight: 1.05 }}>₹12,000 <span className="text-base font-semibold" style={{ color: "#94A3B8", fontFamily: "var(--font-body)" }}>per outlet / year</span></p>
+              <p className="mt-2 text-sm font-medium" style={{ color: "#60A5FA" }}>One-time setup fee: ₹5,000</p>
               <p className="mt-4 leading-relaxed" style={{ color: "#94A3B8" }}>
                 Includes updates and support. One clear yearly price, with no per-transaction fees.
               </p>
@@ -292,7 +292,7 @@ export function PosPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {POS.features.map((f, i) => (
               <Card key={f.title} delay={i * 0.08} direction="scale" staticCard className="p-6">
-                <h3 className="font-display text-xl font-bold">{f.title}</h3>
+                <h3 className="type-card-title">{f.title}</h3>
                 <p className="mt-2 leading-relaxed" style={{ color: "#94A3B8" }}>{f.text}</p>
               </Card>
             ))}
@@ -330,7 +330,7 @@ export function PosPage() {
       <section className="relative overflow-hidden px-5 pb-20" aria-label="Built for the rush in the kitchen and at the counter">
         <OutlineToSolid
           tone="dark"
-          className="absolute -right-4 top-0 hidden font-display font-black md:block"
+          className="absolute -right-4 top-0 hidden font-display font-bold md:block"
           style={{ fontSize: "clamp(5rem, 14vw, 11rem)" }}
         >
           RUSH
@@ -340,8 +340,7 @@ export function PosPage() {
             <p className="eyebrow">On the floor</p>
             <h2
               aria-label="Built for the rush, ready when it peaks."
-              className="font-display font-black tracking-tight mt-4"
-              style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02 }}
+              className="type-section mt-4"
             >
               <MaskedLines
                 lines={[
@@ -350,7 +349,7 @@ export function PosPage() {
                 ]}
               />
             </h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#94A3B8" }}>
+            <p className="type-lead mt-5 max-w-2xl" style={{ color: "#C3D2E8" }}>
               The kitchen works from the same order the counter sees — and billing keeps moving
               when the internet does not. This is the room Penny Perks POS was built for.
             </p>
@@ -490,8 +489,8 @@ export function LmsPage() {
               <p className="eyebrow">Where learning happens</p>
               <h2
                 aria-label="Books, people, calm — the library, without the paperwork tangle."
-                className="font-display font-black tracking-tight mt-4"
-                style={{ fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", lineHeight: 1.02, color: "#080B12" }}
+                className="type-section mt-4"
+                style={{ color: "#080B12" }}
               >
                 <MaskedLines
                   lines={[
@@ -500,7 +499,7 @@ export function LmsPage() {
                   ]}
                 />
               </h2>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "#475569" }}>
+              <p className="type-lead mt-5 max-w-2xl" style={{ color: "#475569" }}>
                 Penny Perks LMS is being designed around the real library: students finding books fast,
                 and librarians spending less time on registers. <strong style={{ color: "#080B12" }}>Coming 2027.</strong>
               </p>
@@ -543,7 +542,7 @@ export function LmsPage() {
           <div className="mx-auto max-w-7xl grid gap-10 lg:grid-cols-2">
             <Reveal>
               <div className="card p-8 h-full">
-                <h2 className="font-display text-2xl font-black">What it will do</h2>
+                <h2 className="type-subhead">What it will do</h2>
                 <ul className="mt-5 space-y-3" style={{ color: "#1E293B" }}>
                   {LMS.features.map((f) => (
                     <li key={f} className="flex gap-3"><span style={{ color: "#2563EB" }}>—</span>{f}</li>
@@ -559,7 +558,7 @@ export function LmsPage() {
               </div>
             </Reveal>
             <Reveal>
-              <h2 className="font-display text-2xl font-black mb-5">Join the early access list</h2>
+              <h2 className="type-subhead mb-5">Join the early access list</h2>
               <div className="lms-form-dark">
                 <DemoForm variant="lms" />
               </div>
