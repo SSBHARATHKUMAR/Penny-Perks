@@ -78,6 +78,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${space.variable} ${mono.variable}`}>
       <body className="bg-black text-paper antialiased">
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}

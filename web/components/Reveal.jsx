@@ -10,17 +10,25 @@ export default function Reveal({ children, className = '', delay = 0, y = 40, as
     if (reduced) { el.classList.add('is-visible'); return; }
     el.style.transitionDelay = `${delay}s`;
     el.style.transform = `translateY(${y}px)`;
+    let revealed = false;
+    const show = () => {
+      if (revealed) return;
+      revealed = true;
+      el.classList.add('is-visible');
+      el.style.transform = 'translateY(0)';
+    };
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
-          el.classList.add('is-visible');
-          el.style.transform = 'translateY(0)';
+          show();
           io.unobserve(el);
         }
       });
     }, { threshold: 0.15 });
     io.observe(el);
-    return () => io.disconnect();
+    // Safety net: never leave content hidden if IO/JS is delayed.
+    const safety = setTimeout(show, 1500);
+    return () => { clearTimeout(safety); io.disconnect(); };
   }, [delay, y]);
   return <Tag ref={ref} className={`reveal ${className}`}>{children}</Tag>;
 }

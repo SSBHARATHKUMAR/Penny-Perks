@@ -227,25 +227,27 @@ export default function HeroBlackHole() {
 
           <Lightning active={ready && strike} seed={3} x1={0.66} y1={-0.02} x2={0.52} y2={0.46} distance={0.6} />
 
-          <div className="z-20 flex h-full flex-col px-4 pt-20 pointer-events-none md:px-6 md:pt-28 [@media(max-height:560px)]:pt-16">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-gradient-to-b from-transparent to-black" aria-hidden="true" />
+
+          <div className="pointer-events-none z-20 flex h-full flex-col px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-20 md:px-6 md:pt-28 [@media(max-height:560px)]:pt-16">
             <p className="hud flex max-w-full items-center gap-3 text-[#BFCFE5] [@media(max-height:560px)]:hidden">
               <span className="inline-block h-px w-8 shrink-0 bg-[#9FC4FF]/70" aria-hidden="true" />
               <span className="min-w-0">{HERO.leadIn}</span>
             </p>
 
-            <div data-hero-content className="hero-in mt-auto mb-10 max-w-[1200px] pointer-events-auto sm:mb-14 [@media(max-height:560px)]:mb-4">
+            <div data-hero-content className="hero-in mt-auto mb-6 max-w-[1200px] pointer-events-auto sm:mb-8 [@media(max-height:560px)]:mb-3">
               <div className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-black/60 px-4 py-2 backdrop-blur-md [@media(max-height:560px)]:hidden">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#9FC4FF]" aria-hidden="true" />
                 <span className="hud truncate text-[#E8F0FC]">{HERO.chip}</span>
               </div>
-              <h1 data-velocity className="display max-w-[1600px] bg-gradient-to-r from-[#F2F2F2] via-[#C7D4E8] to-[#9FC4FF] bg-clip-text text-[clamp(2.6rem,9.5vw,11rem)] text-transparent [@media(max-height:560px)]:text-[1.35rem]">
-                <span className="block md:whitespace-nowrap">{HERO.headlineA}</span>
-                <span className="block md:whitespace-nowrap">{HERO.headlineB}</span>
+              <h1 data-velocity className="display max-w-full bg-gradient-to-r from-[#F2F2F2] via-[#C7D4E8] to-[#9FC4FF] bg-clip-text text-[clamp(2.6rem,9.5vw,11rem)] text-transparent [@media(max-height:560px)]:text-[1.35rem]">
+                <span className="line-mask block w-max max-w-full pb-[0.2em] pr-[0.15em] md:whitespace-nowrap">{HERO.headlineA}</span>
+                <span className="line-mask block w-max max-w-full pb-[0.2em] pr-[0.15em] md:whitespace-nowrap">{HERO.headlineB}</span>
               </h1>
-              <SplitText as="p" stagger={14} className="mt-6 max-w-[56ch] text-[15px] leading-7 text-[#B8B8B8] sm:mt-7 sm:text-[18px] sm:leading-8 [@media(max-height:560px)]:hidden">
+              <SplitText as="p" stagger={14} className="mt-5 max-w-[56ch] text-[15px] leading-7 text-[#B8B8B8] sm:mt-6 sm:text-[18px] sm:leading-8 [@media(max-height:560px)]:hidden">
                 {HERO.sub}
               </SplitText>
-              <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4 [@media(max-height:560px)]:mt-3">
+              <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4 [@media(max-height:560px)]:mt-3">
                 <Magnetic>
                   <Link href={HERO.primaryCta.href} className="pill hero-btn-primary [@media(max-height:560px)]:!px-4 [@media(max-height:560px)]:!py-2 [@media(max-height:560px)]:!text-[14px]">
                     {HERO.primaryCta.label} <span className="arrow" aria-hidden="true">→</span>
@@ -256,20 +258,20 @@ export default function HeroBlackHole() {
                 </Link>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div className="hud-bar relative z-10 hidden items-end justify-between gap-4 md:flex">
-          <div className="hud text-[14px] space-y-1.5 sm:text-[14px] ">
-            <div>
-              <span className="text-[#777]">distance</span>{' '}
-              <span data-hud="distance" ref={hudDist} className="text-[#DCE8F8] tabular-nums">24.0</span>{' '}
-              <span className="text-[#777]">Rs</span>
-            </div>
-            <div>
-              <span className="text-[#777]">time</span>{' '}
-              <span data-hud="time" ref={hudTime} className="text-[#DCE8F8] tabular-nums">1.02</span>
-              <span className="text-[#777]">×</span>
+            <div className="hud hidden items-end justify-between gap-4 md:flex">
+              <div className="hud space-y-1.5">
+                <div>
+                  <span className="text-[#777]">distance</span>{' '}
+                  <span data-hud="distance" ref={hudDist} className="text-[#DCE8F8] tabular-nums">24.0</span>{' '}
+                  <span className="text-[#777]">Rs</span>
+                </div>
+                <div>
+                  <span className="text-[#777]">time</span>{' '}
+                  <span data-hud="time" ref={hudTime} className="text-[#DCE8F8] tabular-nums">1.02</span>
+                  <span className="text-[#777]">×</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

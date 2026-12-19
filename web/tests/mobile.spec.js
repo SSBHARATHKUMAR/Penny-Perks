@@ -5,7 +5,7 @@ import path from 'node:path';
 const SHOT_DIR = path.join(process.cwd(), 'screenshots', 'mobile');
 fs.mkdirSync(SHOT_DIR, { recursive: true });
 
-const WIDTHS = [360, 390, 768, 1280];
+const WIDTHS = [320, 360, 390, 430, 768, 1280];
 
 const PAGES = [
   { name: 'home', path: '/' },

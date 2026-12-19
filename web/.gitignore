@@ -8,6 +8,7 @@ out
 test-results
 playwright-report
 screenshots
+proof
 lh-*.json
 lighthouse-*.json
 build-after.txt

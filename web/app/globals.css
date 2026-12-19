@@ -18,6 +18,7 @@ html {
   scroll-behavior: auto; /* Lenis handles smooth scroll */
   scroll-padding-top: 64px;
   overflow-anchor: none;
+  scrollbar-gutter: stable;
 }
 
 h1, h2, h3, .display {
@@ -324,9 +325,37 @@ body {
   100% { transform: skewX(-18deg) translateX(650%); opacity: 0; }
 }
 
-/* Reveal base (JS enhances) */
-.reveal { opacity: 0; transform: translateY(40px); }
-.reveal.is-visible { opacity: 1; transform: translateY(0); transition: opacity 0.9s cubic-bezier(.22,1,.36,1), transform 0.9s cubic-bezier(.22,1,.36,1); }
+/* Reveal base (JS enhances; visible without JS) */
+.js .reveal { opacity: 0; transform: translateY(40px); }
+.js .reveal.is-visible { opacity: 1; transform: translateY(0); transition: opacity 0.9s cubic-bezier(.22,1,.36,1), transform 0.9s cubic-bezier(.22,1,.36,1); }
+
+.line-mask { overflow: clip; }
+
+/* Hover lift + border glow for cards */
+.card-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(159, 196, 255, 0.45);
+  box-shadow: 0 10px 40px rgba(159, 196, 255, 0.10);
+}
+
+/* Light sweep across numbered rows */
+.row-sweep { position: relative; overflow: hidden; }
+.row-sweep::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: -35%;
+  width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(159, 196, 255, 0.14), transparent);
+  transform: translateX(-180%) skewX(-16deg);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.row-sweep:hover::after { transform: translateX(520%) skewX(-16deg); }
 
 /* Inverted section */
 .inverted {

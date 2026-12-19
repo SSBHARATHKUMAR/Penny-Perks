@@ -144,8 +144,13 @@ export default function EngineProvider({ children }) {
     <EngineCtx.Provider value={engine}>
       <canvas
         ref={canvasRef}
-        className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
+        className="pointer-events-none fixed inset-0 -z-10 h-[100dvh] w-full"
         aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none fixed inset-0 -z-10"
+        aria-hidden="true"
+        style={{ background: 'radial-gradient(ellipse at center, transparent 42%, rgba(0,0,0,0.55) 100%)' }}
       />
       {children}
     </EngineCtx.Provider>
