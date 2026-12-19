@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.env
+.env.local
+.DS_Store
+*.log
+test-results
+playwright-report
+screenshots
+lh-*.json
+lighthouse-*.json
+build-after.txt
+*.txt
+debug-*.js
