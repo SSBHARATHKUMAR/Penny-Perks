@@ -11,13 +11,13 @@ function LegalShell({ title, eyebrow, updated, children }) {
           <p
             className="rounded-xl px-4 py-3 text-sm mb-8"
             role="note"
-            style={{ border: "1px solid #293449", color: "#BFDBFE", background: "#080B12" }}
+            style={{ border: "1px solid #303030", color: "#D4D4D4", background: "#050505" }}
           >
             Draft for company review: this wording must be reviewed by a qualified legal advisor
             (company secretary / counsel) before it is relied on publicly.
           </p>
           <Reveal>
-            <div className="prose-legal space-y-6 leading-relaxed" style={{ color: "#C3D2E8" }}>
+            <div className="prose-legal space-y-6 leading-relaxed" style={{ color: "#D4D4D4" }}>
               {children}
             </div>
           </Reveal>
@@ -28,7 +28,7 @@ function LegalShell({ title, eyebrow, updated, children }) {
 }
 
 const H = ({ children }) => (
-  <h2 className="type-subhead pt-4" style={{ color: "#F4F7FC" }}>{children}</h2>
+  <h2 className="type-subhead pt-4" style={{ color: "#F5F5F2" }}>{children}</h2>
 );
 
 export function PrivacyPage() {
@@ -41,11 +41,11 @@ export function PrivacyPage() {
       </p>
       <H>1. What we collect</H>
       <p>
-        <strong style={{ color: "#F4F7FC" }}>Enquiry &amp; demo forms:</strong> name, business name, email,
-        phone, city, business type and your message. <strong style={{ color: "#F4F7FC" }}>Internship
+        <strong style={{ color: "#F5F5F2" }}>Enquiry &amp; demo forms:</strong> name, business name, email,
+        phone, city, business type and your message. <strong style={{ color: "#F5F5F2" }}>Internship
         applications:</strong> the details you submit, including your resume if you upload one.{" "}
-        <strong style={{ color: "#F4F7FC" }}>Client accounts:</strong> name, email, company and account
-        activity needed to run your dashboard. <strong style={{ color: "#F4F7FC" }}>Product data (POS):</strong>{" "}
+        <strong style={{ color: "#F5F5F2" }}>Client accounts:</strong> name, email, company and account
+        activity needed to run your dashboard. <strong style={{ color: "#F5F5F2" }}>Product data (POS):</strong>{" "}
         billing data for Penny Perks POS is stored on your outlet&apos;s own PC and synced securely; it
         remains your data.
       </p>
@@ -59,7 +59,7 @@ export function PrivacyPage() {
       <p>
         You may request access to, correction of, or erasure of your personal data, and you may
         withdraw consent for optional communications. Write to{" "}
-        <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>{" "}
+        <a className="font-semibold hover:text-[#FFFFFF]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>{" "}
         and we will respond within a reasonable period. Where required, you may also approach the
         Data Protection Board of India.
       </p>
@@ -136,7 +136,7 @@ export function TermsPage() {
       <p>These terms are governed by the laws of India.</p>
       <H>8. Contact</H>
       <p>
-        Questions: <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>
+        Questions: <a className="font-semibold hover:text-[#FFFFFF]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a>
       </p>
     </LegalShell>
   );
@@ -169,7 +169,7 @@ export function RefundsPage() {
       </p>
       <H>4. How to request</H>
       <p>
-        Email <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a>{" "}
+        Email <a className="font-semibold hover:text-[#FFFFFF]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a>{" "}
         with your business name, invoice/order details and the reason. We will confirm the outcome by email.
       </p>
       <H>5. Chargebacks &amp; disputes</H>

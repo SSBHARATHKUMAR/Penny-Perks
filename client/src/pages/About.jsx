@@ -27,7 +27,7 @@ export default function About() {
           <SectionHeading title="Our story" />
           <div className="grid items-start gap-10 lg:grid-cols-2">
           <Reveal dir="left">
-            <div className="space-y-5 text-lg leading-relaxed" style={{ color: "#C3D2E8" }}>
+            <div className="space-y-5 text-lg leading-relaxed" style={{ color: "#D4D4D4" }}>
               <p>
                 Penny Perks started with a simple observation: the small restaurants, schools and
                 institutions around us were running on paper, spreadsheets, or software built for
@@ -71,12 +71,12 @@ export default function About() {
                 <MaskedLines lines={["Small team,", "real work,", "long memory."]} stagger={0.12} />
               </h2>
             </OverlapComposition>
-            <p className="type-lead mt-5" style={{ color: "#C3D2E8" }}>
+            <p className="type-lead mt-5" style={{ color: "#D4D4D4" }}>
               Nine engineers, one habit: sit with the people who use the software —
               at a restaurant counter, in a school office, beside a tribunal display —
               and build exactly what that room needs.
             </p>
-            <p className="mt-4 leading-relaxed" style={{ color: "#94A3B8" }}>
+            <p className="mt-4 leading-relaxed" style={{ color: "#A3A3A3" }}>
               It keeps the product honest. Every feature has to survive a busy Friday
               service or a Monday-morning library rush before it ships.
             </p>
@@ -129,9 +129,9 @@ export default function About() {
             {VALUES.map((v, i) => (
               <Reveal key={v.title}>
                 <div className="card p-6 h-full">
-                  <span className="type-numeric text-sm" style={{ color: "#3B82F6", fontWeight: 600 }}>0{i + 1}</span>
+                  <span className="type-numeric text-sm" style={{ color: "#D4D4D4", fontWeight: 600 }}>0{i + 1}</span>
                   <h3 className="type-card-title mt-3">{v.title}</h3>
-                  <p className="mt-2 leading-relaxed" style={{ color: "#94A3B8" }}>{v.text}</p>
+                  <p className="mt-2 leading-relaxed" style={{ color: "#A3A3A3" }}>{v.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -154,7 +154,7 @@ export default function About() {
             <motion.div
               aria-hidden="true"
               className="absolute left-0 top-[27px] h-[2px] rounded-full"
-              style={{ width: "max(100%, 1400px)", background: "linear-gradient(90deg,#3B82F6,#60A5FA)", transformOrigin: "left", boxShadow: "0 0 12px rgba(59, 130, 246,0.4)" }}
+              style={{ width: "max(100%, 1400px)", background: "linear-gradient(90deg,#D4D4D4,#D4D4D4)", transformOrigin: "left", boxShadow: "0 0 12px rgba(212, 212, 212,0.4)" }}
               initial={{ scaleX: reduced ? 1 : 0 }}
               animate={{ scaleX: timelineInView || reduced ? 1 : 0 }}
               transition={{ duration: reduced ? 0.01 : 1.8, ease: [0.22, 1, 0.36, 1] }}
@@ -172,12 +172,12 @@ export default function About() {
                   <span
                     aria-hidden="true"
                     className="relative z-10 block h-4 w-4 rounded-full"
-                    style={{ background: "#080B12", border: "2px solid #3B82F6", boxShadow: "0 0 10px rgba(59, 130, 246,0.65)" }}
+                    style={{ background: "#050505", border: "2px solid #D4D4D4", boxShadow: "0 0 10px rgba(212, 212, 212,0.65)" }}
                   />
-                  <p className="type-numeric font-bold mt-5 leading-none" style={{ color: "#293449", fontSize: "clamp(2rem, 5vw, 2.6rem)" }} aria-hidden="true">
+                  <p className="type-numeric font-bold mt-5 leading-none" style={{ color: "#303030", fontSize: "clamp(2rem, 5vw, 2.6rem)" }} aria-hidden="true">
                     {m.when.match(/\d{4}/)?.[0] || "—"}
                   </p>
-                  <p className="type-meta mt-2" style={{ color: "#60A5FA" }}>{m.when}</p>
+                  <p className="type-meta mt-2" style={{ color: "#D4D4D4" }}>{m.when}</p>
                   <p className="type-card-title mt-2 leading-snug">{m.what}</p>
                 </motion.div>
               ))}
@@ -191,7 +191,7 @@ export default function About() {
           <Reveal>
             <div className="card p-8 md:p-10">
               <h2 className="type-section">Supported by leading startup programs</h2>
-              <p className="mt-3 max-w-3xl leading-relaxed" style={{ color: "#94A3B8" }}>
+              <p className="mt-3 max-w-3xl leading-relaxed" style={{ color: "#A3A3A3" }}>
                 Penny Perks is part of startup programs run by global technology companies and the
                 Government of Tamil Nadu — StartupTN (STN99649), and programs from MongoDB, Auth0,
                 Notion and Zoho for MSME. Program logos are shown only in line with each program&apos;s
@@ -202,7 +202,7 @@ export default function About() {
                   <span key={p} className="badge" style={{ textTransform: "none", letterSpacing: "0.01em" }}>{p}</span>
                 ))}
               </div>
-              <Link to="/team" className="mt-7 inline-flex items-center gap-2 font-semibold" style={{ color: "#60A5FA" }}>
+              <Link to="/team" className="mt-7 inline-flex items-center gap-2 font-semibold" style={{ color: "#D4D4D4" }}>
                 Meet the team <ArrowRight size={16} aria-hidden />
               </Link>
             </div>

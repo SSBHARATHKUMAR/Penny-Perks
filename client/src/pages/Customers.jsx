@@ -8,21 +8,21 @@ function CaseStudy({ badge, title, number, challenge, solution, result, delay = 
       <article className="card card-static p-7 md:p-10 h-full">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="badge badge-brand">{badge}</span>
-          <span className="case-number type-numeric text-2xl" style={{ color: "#3B82F6" }}>{number}</span>
+          <span className="case-number type-numeric text-2xl" style={{ color: "#D4D4D4" }}>{number}</span>
         </div>
         <h2 className="type-subhead mt-4">{title}</h2>
         <dl className="mt-6 space-y-4">
           <div>
             <dt className="eyebrow">Challenge</dt>
-            <dd className="mt-1 leading-relaxed" style={{ color: "#94A3B8" }}>{challenge}</dd>
+            <dd className="mt-1 leading-relaxed" style={{ color: "#A3A3A3" }}>{challenge}</dd>
           </div>
           <div>
             <dt className="eyebrow">Solution</dt>
-            <dd className="mt-1 leading-relaxed" style={{ color: "#94A3B8" }}>{solution}</dd>
+            <dd className="mt-1 leading-relaxed" style={{ color: "#A3A3A3" }}>{solution}</dd>
           </div>
           <div>
             <dt className="eyebrow">Result</dt>
-            <dd className="mt-1 leading-relaxed" style={{ color: "#C3D2E8" }}>{result}</dd>
+            <dd className="mt-1 leading-relaxed" style={{ color: "#D4D4D4" }}>{result}</dd>
           </div>
         </dl>
       </article>
@@ -46,15 +46,15 @@ function CaseOpening() {
           <div
             className="relative overflow-hidden rounded-[28px] p-8 md:p-14"
             style={{
-              background: "radial-gradient(60rem 26rem at 85% -10%, rgba(59, 130, 246,0.28), transparent 60%), linear-gradient(135deg,#1B2433,#080B12 55%)",
-              border: "1px solid #293449",
+              background: "radial-gradient(60rem 26rem at 85% -10%, rgba(212, 212, 212,0.14), transparent 60%), linear-gradient(135deg,#171717,#050505 55%)",
+              border: "1px solid #303030",
             }}
           >
             <p className="eyebrow">psgvg.in · For PSG &amp; Sons&apos; Charities</p>
             <h2 className="type-display mt-4">
-              Screening a child<br />in <span style={{ color: "#3B82F6" }}>five minutes.</span>
+              Screening a child<br />in <span style={{ color: "#D4D4D4" }}>five minutes.</span>
             </h2>
-            <p className="type-lead mt-5 max-w-2xl" style={{ color: "#94A3B8" }}>
+            <p className="type-lead mt-5 max-w-2xl" style={{ color: "#A3A3A3" }}>
               A dyslexia screening platform for schools in Coimbatore — in English or Tamil,
               with separate user roles, subscription payments and emailed PDF reports.
             </p>
@@ -73,13 +73,13 @@ function CaseOpening() {
                  
                 >
                   <p className="eyebrow">{g.kicker}</p>
-                  <p className="type-subhead mt-3" style={{ color: i === 0 ? "#3B82F6" : "#F4F7FC" }}>{g.title}</p>
-                  <p className="mt-3 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>{g.text}</p>
-                  <p className="type-meta mt-5" style={{ color: "#94A3B8" }}>0{i + 1} / 0{GALLERY.length}</p>
+                  <p className="type-subhead mt-3" style={{ color: i === 0 ? "#D4D4D4" : "#F5F5F2" }}>{g.title}</p>
+                  <p className="mt-3 text-sm leading-relaxed" style={{ color: "#A3A3A3" }}>{g.text}</p>
+                  <p className="type-meta mt-5" style={{ color: "#A3A3A3" }}>0{i + 1} / 0{GALLERY.length}</p>
                 </article>
               ))}
             </div>
-            <p className="type-meta mt-2 uppercase" style={{ color: "#94A3B8" }}>DRAG TO EXPLORE →</p>
+            <p className="type-meta mt-2 uppercase" style={{ color: "#A3A3A3" }}>DRAG TO EXPLORE →</p>
           </div>
         </Reveal>
       </div>
@@ -125,7 +125,7 @@ export default function Customers() {
             <div className="card p-8 md:p-10">
               <span className="badge badge-brand">Live in 5 outlets · Tamil Nadu</span>
               <h2 className="type-section mt-4">Penny Perks POS customers</h2>
-              <p className="mt-4 max-w-3xl leading-relaxed" style={{ color: "#94A3B8" }}>
+              <p className="mt-4 max-w-3xl leading-relaxed" style={{ color: "#A3A3A3" }}>
                 Five restaurant outlets run their billing on Penny Perks POS today — offline-first billing,
                 waiter phone ordering, automatic kitchen tickets and GST-ready reports.
               </p>
@@ -134,16 +134,16 @@ export default function Customers() {
                   <div
                     key={n}
                     className="flex h-24 items-center justify-center rounded-2xl text-center text-sm px-4"
-                    style={{ border: "1px dashed #94A3B8", color: "#94A3B8" }}
+                    style={{ border: "1px dashed #A3A3A3", color: "#A3A3A3" }}
                   >
                     Outlet logo shown here with permission
                   </div>
                 ))}
               </div>
-              <p className="mt-4 text-sm" style={{ color: "#94A3B8" }}>
+              <p className="mt-4 text-sm" style={{ color: "#A3A3A3" }}>
                 Logos and owner quotes are published only with written permission.
               </p>
-              <Link to="/products/pos" className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#60A5FA" }}>
+              <Link to="/products/pos" className="mt-6 inline-flex items-center gap-2 font-semibold" style={{ color: "#D4D4D4" }}>
                 Explore Penny Perks POS <ArrowRight size={16} aria-hidden />
               </Link>
             </div>

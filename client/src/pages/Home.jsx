@@ -30,7 +30,7 @@ function IntroOverlay({ onFinish }) {
   return createPortal(
     <motion.div
       className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-5 overflow-hidden"
-      style={{ background: "#050505" }}
+      style={{ background: "var(--grad-midnight)" }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       onClick={onFinish}
@@ -106,7 +106,6 @@ function ServiceRow({ s, index }) {
   return (
     <div
       className="card card-accent overflow-hidden"
-      style={{ background: "#FFFFFF", borderColor: "#D4D4D4" }}
       onMouseEnter={() => setOpen(true)}
     >
       <button
@@ -117,14 +116,14 @@ function ServiceRow({ s, index }) {
       >
         <span
           className="type-numeric text-xl transition-all duration-500"
-          style={{ color: open ? "#D4D4D4" : "#A3A3A3", transform: open ? "translateX(6px)" : "none" }}
+          style={{ color: open ? "#050505" : "#525252", transform: open ? "translateX(6px)" : "none" }}
         >
           {s.no}
         </span>
         <span className="type-subhead flex-1" style={{ color: "#050505" }}>{s.title}</span>
         <ChevronDown
           size={20} aria-hidden
-          style={{ color: "#D4D4D4", transition: "transform 0.4s cubic-bezier(0.22,1,0.36,1)", transform: open ? "rotate(180deg)" : "none" }}
+          style={{ color: "#303030", transition: "transform 0.4s cubic-bezier(0.22,1,0.36,1)", transform: open ? "rotate(180deg)" : "none" }}
         />
       </button>
       <div
@@ -362,7 +361,7 @@ export default function Home() {
                 src="/images/photos/chef-kitchen-800.jpg"
                 srcSet="/images/photos/chef-kitchen-800.jpg 800w, /images/photos/chef-kitchen.jpg 1600w"
                 sizes="176px"
-                alt="A chef in whites plating a dish at a pass, lit warmly against a dark kitchen — illustrative photograph."
+                alt="A chef in whites plating a dish at a pass against a dark kitchen — illustrative photograph."
                 className="block aspect-[3/4] w-full object-cover"
                 loading="lazy"
                 decoding="async"
@@ -376,12 +375,12 @@ export default function Home() {
       </section>
 
       <SectionBridge
-        from="linear-gradient(115deg,#050505 0%,#080808 40%,#303030 72%,#D4D4D4 100%)"
-        to="#F5F5F2"
+        from="var(--grad-hero)"
+        to="var(--grad-white)"
       />
 
             {/* INTRO — who we are */}
-      <section className="relative overflow-hidden px-5 py-20 md:py-28" style={{ background: "#F5F5F2" }}>
+      <section className="tone-light relative overflow-hidden px-5 py-20 md:py-28" style={{ background: "var(--grad-white)" }}>
         <div className="relative mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
             <Reveal>
@@ -399,7 +398,7 @@ export default function Home() {
               <p className="type-lead text-lg lg:pt-10" style={{ color: "#525252" }}>
                 Penny Perks builds software for the everyday work of restaurants and campuses. We focus on tools that are clear, reliable, and easy for your team to pick up.
               </p>
-              <p className="type-meta mt-6 uppercase" style={{ color: "#737373" }}>
+              <p className="type-meta mt-6 uppercase" style={{ color: "#525252" }}>
                 REGISTERED WITH STARTUPTN · UDYAM-REGISTERED MSME · SUPPORTED BY STARTUP PROGRAMS FROM MONGODB, AUTH0, NOTION AND ZOHO
               </p>
             </Reveal>
@@ -436,7 +435,7 @@ export default function Home() {
                   webpSrc={photoWebp("/images/photos/restaurant-dining-800")}
                   srcSet={photoSrcSet("/images/photos/restaurant-dining")}
                   sizes="(max-width: 1024px) 100vw, 760px"
-                  alt="A warm, copper-lit restaurant dining room with set tables and an open kitchen counter — illustrative photograph."
+                  alt="A restaurant dining room with set tables and an open kitchen counter — illustrative photograph."
                   caption="Illustrative photograph — a dining room set for service, copper light and all."
                   direction="left"
                   pattern="mask"
@@ -461,7 +460,7 @@ export default function Home() {
                 <Reveal delay={0.1}>
                   <p className="type-lead" style={{ color: "#525252" }}>
                     We build for this room: the rush at the pass, the quiet moment the bill lands
-                    right, and everything in between. <em className="editorial-inline" style={{ color: "#D4D4D4" }}>Software should keep up with service — never interrupt it.</em>
+                    right, and everything in between. <em className="editorial-inline" style={{ color: "#303030" }}>Software should keep up with service — never interrupt it.</em>
                   </p>
                 </Reveal>
               </div>
@@ -473,7 +472,7 @@ export default function Home() {
       {/* STARTUP SUPPORT — official program logos */}
       <SupportMarquee />
 
-      <SectionBridge from="#F5F5F2" to="#050505" />
+      <SectionBridge from="var(--grad-white)" to="var(--grad-midnight)" />
 
       {/* MARQUEE — technology strip (pause on hover) */}
       <section className="marquee-hover overflow-hidden py-5" style={{ borderBottom: "1px solid #303030" }} aria-label="Technology highlights">
@@ -678,7 +677,7 @@ export default function Home() {
               src="/images/photos/hero-restaurant-800.jpg"
               webpSrc={photoWebp("/images/photos/hero-restaurant-800")}
               srcSet={photoSrcSet("/images/photos/hero-restaurant")}
-              alt="A restaurant bar and counter lined with bottles and glasses under warm pendant lights — illustrative photograph."
+              alt="A restaurant bar and counter lined with bottles and glasses under pendant lights — illustrative photograph."
               caption="Illustrative photograph — the counter where every order begins and every bill ends."
               imgClassName="aspect-[4/3] md:aspect-[21/9]"
               objectPosition="50% 38%"
@@ -687,10 +686,10 @@ export default function Home() {
         </div>
       </section>
 
-      <SectionBridge from="#050505" to="#F5F5F2" />
+      <SectionBridge from="var(--grad-midnight)" to="var(--grad-white)" />
 
       {/* SERVICES — pearl light section, expanding white rows */}
-      <section ref={servicesRef} className="relative overflow-hidden px-5 py-20 md:py-28" style={{ background: "#F5F5F2" }}>
+      <section ref={servicesRef} className="tone-light relative overflow-hidden px-5 py-20 md:py-28" style={{ background: "var(--grad-white)" }}>
         <ScrollWord className="absolute -left-6 bottom-4 text-[clamp(7rem,17vw,14rem)]">BUILD</ScrollWord>
         <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
           <div className="self-start lg:sticky lg:top-28">
@@ -724,7 +723,7 @@ export default function Home() {
         </div>
       </section>
 
-      <SectionBridge from="#F5F5F2" to="#050505" />
+      <SectionBridge from="var(--grad-white)" to="var(--grad-midnight)" />
 
       {/* HORIZONTAL STORY — one workflow across counter, phone and kitchen */}
       <HorizontalStory
@@ -818,10 +817,10 @@ export default function Home() {
         ]}
       />
 
-      <SectionBridge from="#050505" to="#F5F5F2" />
+      <SectionBridge from="var(--grad-midnight)" to="var(--grad-white)" />
 
 {/* WHY — pearl light section, white cards */}
-      <section className="px-5 py-20 md:py-24" style={{ background: "#F5F5F2" }}>
+      <section className="tone-light px-5 py-20 md:py-24" style={{ background: "var(--grad-white)" }}>
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 max-w-3xl">
             <p className="eyebrow">05 — Why Penny Perks</p>
@@ -834,8 +833,8 @@ export default function Home() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w, i) => (
-              <Card key={w.title} delay={i * 0.08} direction={i % 2 === 0 ? "left" : "right"} staticCard className="p-6" style={{ background: "#FFFFFF", borderColor: "#D4D4D4" }}>
-                <span className="type-numeric text-sm" style={{ color: "#D4D4D4", fontWeight: 600 }}>0{i + 1}</span>
+              <Card key={w.title} delay={i * 0.08} direction={i % 2 === 0 ? "left" : "right"} staticCard className="p-6">
+                <span className="type-numeric text-sm" style={{ color: "#303030", fontWeight: 600 }}>0{i + 1}</span>
                 <h3 className="type-card-title mt-3" style={{ color: "#050505" }}>{w.title}</h3>
                 <p className="mt-2 leading-relaxed" style={{ color: "#525252" }}>{w.text}</p>
               </Card>
@@ -844,7 +843,7 @@ export default function Home() {
         </div>
       </section>
 
-      <SectionBridge from="#F5F5F2" to="#050505" />
+      <SectionBridge from="var(--grad-white)" to="var(--grad-midnight)" />
 
       {/* FEATURED WORK — draggable carousel */}
       <section className="px-5 pb-24">
@@ -862,7 +861,7 @@ export default function Home() {
       <section className="px-5 pb-20 md:pb-24">
         <div className="mx-auto max-w-7xl">
           <Reveal>
-            <div className="grid gap-10 rounded-[28px] p-8 md:p-12 lg:grid-cols-2 lg:gap-16" style={{ background: "linear-gradient(135deg,#171717,#050505 60%)", border: "1px solid #303030" }}>
+            <div className="grid gap-10 rounded-[28px] p-8 md:p-12 lg:grid-cols-2 lg:gap-16" style={{ background: "var(--grad-card)", border: "1px solid #303030" }}>
               <div>
                 <p className="eyebrow">06 — Careers</p>
                 <h2 className="type-section mt-4">

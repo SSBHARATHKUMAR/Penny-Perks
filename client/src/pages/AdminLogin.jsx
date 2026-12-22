@@ -35,7 +35,7 @@ export default function AdminLogin() {
       <div className="mx-auto max-w-md">
         <p className="eyebrow text-center">Penny Perks</p>
         <h1 className="type-display text-center mt-3">Admin login</h1>
-        <p className="text-center mt-3 text-sm" style={{ color: "#94A3B8" }}>
+        <p className="text-center mt-3 text-sm" style={{ color: "#A3A3A3" }}>
           For the Penny Perks team only.
         </p>
         <form onSubmit={submit} noValidate className="card mt-8 space-y-4 p-6 md:p-8">
@@ -64,13 +64,13 @@ export default function AdminLogin() {
             {busy && <span className="btn-spinner" aria-hidden="true" />}
             {busy ? "Signing in…" : "Sign in"}
           </button>
-          <p className="text-center text-sm" style={{ color: "#94A3B8" }}>
+          <p className="text-center text-sm" style={{ color: "#A3A3A3" }}>
             Forgot your password?{" "}
-            <Link to="/forgot-password?type=admin" className="font-semibold hover:text-[#60A5FA]">Reset it</Link>
+            <Link to="/forgot-password?type=admin" className="font-semibold hover:text-[#FFFFFF]">Reset it</Link>
           </p>
         </form>
         <p className="text-center mt-6 text-sm">
-          <Link to="/" className="hover:text-[#60A5FA]" style={{ color: "#94A3B8" }}>← Back to pennyperks.in</Link>
+          <Link to="/" className="hover:text-[#FFFFFF]" style={{ color: "#A3A3A3" }}>← Back to pennyperks.in</Link>
         </p>
       </div>
     </main>

@@ -7,8 +7,8 @@ export default function ProtectedRoute({ role, children }) {
 
   if (loading) {
     return (
-      <main className="min-h-screen flex items-center justify-center" style={{ background: "#080B12" }}>
-        <p className="text-sm" style={{ color: "#94A3B8" }}>Checking your session…</p>
+      <main className="min-h-screen flex items-center justify-center" style={{ background: "#050505" }}>
+        <p className="text-sm" style={{ color: "#A3A3A3" }}>Checking your session…</p>
       </main>
     );
   }

@@ -43,7 +43,7 @@ const ForgotPassword = React.lazy(() => import("./pages/ForgotPassword"));
 function Fallback() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center px-5">
-      <p className="text-sm" style={{ color: "#94A3B8" }}>Loading…</p>
+      <p className="text-sm" style={{ color: "#A3A3A3" }}>Loading…</p>
     </div>
   );
 }

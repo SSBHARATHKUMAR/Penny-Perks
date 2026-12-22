@@ -36,7 +36,7 @@ export default function ClientLogin() {
       <div className="mx-auto max-w-md">
         <p className="eyebrow text-center">Penny Perks</p>
         <h1 className="type-display text-center mt-3">Client login</h1>
-        <p className="text-center mt-3 text-sm" style={{ color: "#94A3B8" }}>
+        <p className="text-center mt-3 text-sm" style={{ color: "#A3A3A3" }}>
           Track your projects, milestones and payments.
         </p>
         <form onSubmit={submit} noValidate className="card mt-8 space-y-4 p-6 md:p-8">
@@ -65,18 +65,18 @@ export default function ClientLogin() {
             {busy && <span className="btn-spinner" aria-hidden="true" />}
             {busy ? "Signing in…" : "Sign in"}
           </button>
-          <div className="flex items-center justify-between text-sm" style={{ color: "#94A3B8" }}>
-            <Link to="/forgot-password?type=client" className="font-semibold hover:text-[#60A5FA]">Forgot password?</Link>
-            <Link to="/client/set-password" className="font-semibold hover:text-[#60A5FA]">Have an invitation link?</Link>
+          <div className="flex items-center justify-between text-sm" style={{ color: "#A3A3A3" }}>
+            <Link to="/forgot-password?type=client" className="font-semibold hover:text-[#FFFFFF]">Forgot password?</Link>
+            <Link to="/client/set-password" className="font-semibold hover:text-[#FFFFFF]">Have an invitation link?</Link>
           </div>
         </form>
-        <div className="card mt-5 p-5 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>
-          <strong style={{ color: "#F4F7FC" }}>New client?</strong> When your pricing request is approved,
+        <div className="card mt-5 p-5 text-sm leading-relaxed" style={{ color: "#A3A3A3" }}>
+          <strong style={{ color: "#F5F5F2" }}>New client?</strong> When your pricing request is approved,
           we email a secure invitation link to set your password — no password is sent in plain text.
-          Questions: <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a>
+          Questions: <a className="font-semibold hover:text-[#FFFFFF]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a>
         </div>
         <p className="text-center mt-6 text-sm">
-          <Link to="/" className="hover:text-[#60A5FA]" style={{ color: "#94A3B8" }}>← Back to pennyperks.in</Link>
+          <Link to="/" className="hover:text-[#FFFFFF]" style={{ color: "#A3A3A3" }}>← Back to pennyperks.in</Link>
         </p>
       </div>
     </main>

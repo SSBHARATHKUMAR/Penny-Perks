@@ -28,7 +28,7 @@ function FaqItem({ q, a }) {
         className="flex w-full items-center justify-between gap-4 p-5 text-left"
       >
         <span className="font-display font-semibold text-[0.98rem]">{q}</span>
-        <ChevronDown size={18} aria-hidden style={{ color: "#3B82F6", flexShrink: 0, transition: "transform 0.35s cubic-bezier(0.22,1,0.36,1)", transform: open ? "rotate(180deg)" : "none" }} />
+        <ChevronDown size={18} aria-hidden style={{ color: "#D4D4D4", flexShrink: 0, transition: "transform 0.35s cubic-bezier(0.22,1,0.36,1)", transform: open ? "rotate(180deg)" : "none" }} />
       </button>
       <AnimatePresence initial={false}>
         {open && (
@@ -39,7 +39,7 @@ function FaqItem({ q, a }) {
             transition={{ duration: reduced ? 0.01 : 0.4, ease: [0.22, 1, 0.36, 1] }}
             style={{ overflow: "hidden" }}
           >
-            <p className="px-5 pb-5 leading-relaxed" style={{ color: "#94A3B8" }}>{a}</p>
+            <p className="px-5 pb-5 leading-relaxed" style={{ color: "#A3A3A3" }}>{a}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -68,17 +68,17 @@ function LmsPreview() {
   }, [reduced]);
 
   const shelves = [
-    ["#2563EB", "#3B82F6", "#93C5FD", "#94A3B8", "#BFDBFE", "#CBD5E1"],
-    ["#60A5FA", "#93C5FD", "#BFDBFE", "#3B82F6", "#2563EB", "#94A3B8"],
+    ["#D4D4D4", "#D4D4D4", "#D4D4D4", "#A3A3A3", "#D4D4D4", "#D4D4D4"],
+    ["#D4D4D4", "#D4D4D4", "#D4D4D4", "#D4D4D4", "#D4D4D4", "#A3A3A3"],
   ];
   return (
     <div className="card min-w-0 max-w-full p-6 md:p-8">
       <p className="eyebrow">Illustrative preview</p>
-      <div className="mt-4 rounded-xl px-4 py-3 font-mono text-sm [overflow-wrap:anywhere]" style={{ background: "#F4F7FC", border: "1px solid #D9E2F2", color: "#080B12" }} aria-label={`Smart search example: ${phrase}`}>
-        <span style={{ color: "#2563EB" }}>⌕</span> {typed}
-        <span aria-hidden="true" style={{ color: "#2563EB" }}>|</span>
+      <div className="mt-4 rounded-xl px-4 py-3 font-mono text-sm [overflow-wrap:anywhere]" style={{ background: "#F5F5F2", border: "1px solid #D4D4D4", color: "#050505" }} aria-label={`Smart search example: ${phrase}`}>
+        <span style={{ color: "#525252" }}>⌕</span> {typed}
+        <span aria-hidden="true" style={{ color: "#525252" }}>|</span>
       </div>
-      <p className="mt-2.5 text-[0.8rem] leading-relaxed" style={{ color: "#475569" }}>Natural-language smart search is in development for Penny Perks LMS (Coming 2027).</p>
+      <p className="mt-2.5 text-[0.8rem] leading-relaxed" style={{ color: "#525252" }}>Natural-language smart search is in development for Penny Perks LMS (Coming 2027).</p>
       <AnimatePresence>
         {typed === phrase && (
           <motion.ul
@@ -95,9 +95,9 @@ function LmsPreview() {
                 variants={{ hidden: { opacity: 0, y: 14, scale: 0.98 }, show: { opacity: 1, y: 0, scale: 1 } }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="rounded-xl px-4 py-3 text-sm flex items-center justify-between gap-3"
-                style={{ background: "#F8FAFE", border: "1px solid #D9E2F2", color: "#080B12" }}
+                style={{ background: "#F5F5F2", border: "1px solid #D4D4D4", color: "#050505" }}
               >
-                <span><strong>{t}</strong><span className="block text-[0.78rem]" style={{ color: "#475569" }}>Available · Library shelf 4</span></span>
+                <span><strong>{t}</strong><span className="block text-[0.78rem]" style={{ color: "#525252" }}>Available · Library shelf 4</span></span>
                 <span className="badge badge-brand shrink-0">Found</span>
               </motion.li>
             ))}
@@ -139,10 +139,10 @@ function LmsPreview() {
               />
             ))}
           </div>
-          <div style={{ height: 8, background: "#CBD5E1", borderRadius: 3, marginTop: 2 }} aria-hidden="true" />
+          <div style={{ height: 8, background: "#D4D4D4", borderRadius: 3, marginTop: 2 }} aria-hidden="true" />
         </div>
       ))}
-      <p className="mt-5 text-sm" style={{ color: "#475569" }}>
+      <p className="mt-5 text-sm" style={{ color: "#525252" }}>
         Cataloguing, issue &amp; return with fines, student/staff logins and librarian reports — arriving 2027.
       </p>
     </div>
@@ -186,11 +186,11 @@ export function ProductsIndex() {
 
         <div className="mx-auto max-w-7xl mt-16">
           <SectionHeading eyebrow="What's next at Penny Perks" title="We're building more." />
-          <p style={{ color: "#94A3B8" }} className="mb-6">Be the first to know.</p>
+          <p style={{ color: "#A3A3A3" }} className="mb-6">Be the first to know.</p>
           <div className="grid gap-4 sm:grid-cols-3">
             {FUTURE_PRODUCTS.map((name) => (
               <div key={name} className="card p-6 text-center">
-                <Lock className="mx-auto" size={18} style={{ color: "#3B82F6" }} aria-hidden />
+                <Lock className="mx-auto" size={18} style={{ color: "#D4D4D4" }} aria-hidden />
                 <p className="type-card-title mt-3">{name}</p>
                 <p className="badge mt-2">Coming soon</p>
               </div>
@@ -274,12 +274,12 @@ export function PosPage() {
           <Reveal>
             <div className="card p-8">
               <p className="eyebrow">Pricing</p>
-              <p className="type-numeric mt-3" style={{ fontSize: "clamp(2rem, 4vw, 2.6rem)", lineHeight: 1.05 }}>₹12,000 <span className="text-base font-semibold" style={{ color: "#94A3B8", fontFamily: "var(--font-body)" }}>per outlet / year</span></p>
-              <p className="mt-2 text-sm font-medium" style={{ color: "#60A5FA" }}>One-time setup fee: ₹5,000</p>
-              <p className="mt-4 leading-relaxed" style={{ color: "#94A3B8" }}>
+              <p className="type-numeric mt-3" style={{ fontSize: "clamp(2rem, 4vw, 2.6rem)", lineHeight: 1.05 }}>₹12,000 <span className="text-base font-semibold" style={{ color: "#A3A3A3", fontFamily: "var(--font-body)" }}>per outlet / year</span></p>
+              <p className="mt-2 text-sm font-medium" style={{ color: "#D4D4D4" }}>One-time setup fee: ₹5,000</p>
+              <p className="mt-4 leading-relaxed" style={{ color: "#A3A3A3" }}>
                 Includes updates and support. One clear yearly price, with no per-transaction fees.
               </p>
-              <p className="mt-4 text-sm rounded-xl px-4 py-3" style={{ border: "1px solid #293449", color: "#C3D2E8" }}>{POS.comingSoon}</p>
+              <p className="mt-4 text-sm rounded-xl px-4 py-3" style={{ border: "1px solid #303030", color: "#D4D4D4" }}>{POS.comingSoon}</p>
               <Link to="/contact" className="btn-primary mt-6">Book a free demo <ArrowRight size={16} aria-hidden /></Link>
             </div>
           </Reveal>
@@ -293,7 +293,7 @@ export function PosPage() {
             {POS.features.map((f, i) => (
               <Card key={f.title} delay={i * 0.08} direction="scale" staticCard className="p-6">
                 <h3 className="type-card-title">{f.title}</h3>
-                <p className="mt-2 leading-relaxed" style={{ color: "#94A3B8" }}>{f.text}</p>
+                <p className="mt-2 leading-relaxed" style={{ color: "#A3A3A3" }}>{f.text}</p>
               </Card>
             ))}
           </div>
@@ -349,7 +349,7 @@ export function PosPage() {
                 ]}
               />
             </h2>
-            <p className="type-lead mt-5 max-w-2xl" style={{ color: "#C3D2E8" }}>
+            <p className="type-lead mt-5 max-w-2xl" style={{ color: "#D4D4D4" }}>
               The kitchen works from the same order the counter sees — and billing keeps moving
               when the internet does not. This is the room Penny Perks POS was built for.
             </p>
@@ -417,7 +417,7 @@ export function LmsPage() {
   return (
     <>
       <Seo title="Penny Perks LMS — Coming 2027" description="A modern library system for schools and colleges: cataloguing, issue/return, fines, smart search and librarian reports. Join early access." />
-      <div className="lms-light" style={{ background: "#F4F7FC", color: "#080B12" }}>
+      <div className="lms-light tone-light" style={{ background: "var(--grad-white)", color: "#050505" }}>
         <PageHero
           light
           eyebrow="Coming 2027"
@@ -442,7 +442,7 @@ export function LmsPage() {
             <Reveal delay={0.1} className="min-w-0"><LmsPreview /></Reveal>
           </div>
         </section>
-        <section className="relative overflow-hidden px-5 py-20" style={{ background: "#FFFFFF" }}>
+        <section className="relative overflow-hidden px-5 py-20" style={{ background: "var(--grad-white)" }}>
           <OutlinedWord tone="light" className="absolute -left-6 top-16 text-[clamp(7rem,17vw,14rem)]">GROW</OutlinedWord>
           <div className="relative mx-auto max-w-7xl">
             <SectionHeading eyebrow="Concept preview — Coming 2027" title="For students and librarians" />
@@ -490,7 +490,7 @@ export function LmsPage() {
               <h2
                 aria-label="Books, people, calm — the library, without the paperwork tangle."
                 className="type-section mt-4"
-                style={{ color: "#080B12" }}
+                style={{ color: "#050505" }}
               >
                 <MaskedLines
                   lines={[
@@ -499,9 +499,9 @@ export function LmsPage() {
                   ]}
                 />
               </h2>
-              <p className="type-lead mt-5 max-w-2xl" style={{ color: "#475569" }}>
+              <p className="type-lead mt-5 max-w-2xl" style={{ color: "#525252" }}>
                 Penny Perks LMS is being designed around the real library: students finding books fast,
-                and librarians spending less time on registers. <strong style={{ color: "#080B12" }}>Coming 2027.</strong>
+                and librarians spending less time on registers. <strong style={{ color: "#050505" }}>Coming 2027.</strong>
               </p>
             </Reveal>
             <div className="mt-12">
@@ -543,16 +543,16 @@ export function LmsPage() {
             <Reveal>
               <div className="card p-8 h-full">
                 <h2 className="type-subhead">What it will do</h2>
-                <ul className="mt-5 space-y-3" style={{ color: "#1E293B" }}>
+                <ul className="mt-5 space-y-3" style={{ color: "#171717" }}>
                   {LMS.features.map((f) => (
-                    <li key={f} className="flex gap-3"><span style={{ color: "#2563EB" }}>—</span>{f}</li>
+                    <li key={f} className="flex gap-3"><span style={{ color: "#525252" }}>—</span>{f}</li>
                   ))}
                 </ul>
-                <p className="mt-6 text-sm rounded-xl px-4 py-3" style={{ border: "1px solid #BFDBFE", background: "#EFF6FF", color: "#1E3A8A" }}>
+                <p className="mt-6 text-sm rounded-xl px-4 py-3" style={{ border: "1px solid #D4D4D4", background: "#F5F5F2", color: "#303030" }}>
                   {LMS.inDevelopment}
                 </p>
-                <p className="mt-4" style={{ color: "#475569" }}>{LMS.audience}</p>
-                <p className="mt-2 text-sm" style={{ color: "#475569" }}>
+                <p className="mt-4" style={{ color: "#525252" }}>{LMS.audience}</p>
+                <p className="mt-2 text-sm" style={{ color: "#525252" }}>
                   Pricing: per-institution yearly price, to be announced before launch.
                 </p>
               </div>
@@ -565,7 +565,7 @@ export function LmsPage() {
             </Reveal>
           </div>
         </section>
-        <SectionBridge from="#F4F7FC" to="#080B12" />
+        <SectionBridge from="var(--grad-white)" to="var(--grad-midnight)" />
       </div>
     </>
   );

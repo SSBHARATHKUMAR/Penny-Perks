@@ -178,10 +178,11 @@ export function ItalicEmphasis({
   const ref = useRef(null);
   const inView = useInView(ref, { once, amount: 0.4 });
   const visible = reduced || inView;
-  const toneColor = tone === "dark" ? "#3B82F6" : tone === "light" ? "#2563EB" : undefined;
+  const toneColor = tone === "dark" ? "#D4D4D4" : tone === "light" ? "#050505" : undefined;
   return (
     <em
       ref={ref}
+      data-tone={tone}
       className={`italic-emphasis ${visible ? "is-visible" : ""} ${className}`}
       style={{
         color: toneColor,
@@ -238,7 +239,7 @@ export function OutlinedWord({
     return () => ctx.revert();
   }, [reduced, drift, driftDistance]);
 
-  const stroke = tone === "dark" ? "rgba(59, 130, 246, 0.36)" : "rgba(37, 99, 235, 0.22)";
+  const stroke = tone === "dark" ? "rgba(212, 212, 212, 0.36)" : "rgba(5, 5, 5, 0.28)";
 
   return (
     <span
@@ -323,7 +324,7 @@ export function ScrollWord({
       aria-hidden="true"
       className={`scroll-word ${className}`}
       style={{
-        WebkitTextStroke: `1px ${tone === "dark" ? "rgba(59, 130, 246, 0.30)" : "rgba(37, 99, 235, 0.20)"}`,
+        WebkitTextStroke: `1px ${tone === "dark" ? "rgba(212, 212, 212, 0.30)" : "rgba(5, 5, 5, 0.26)"}`,
         ...style,
       }}
     >
@@ -355,7 +356,7 @@ export function OutlineToSolid({
   useEffect(() => {
     const el = ref.current;
     if (!el || reduced) return undefined;
-    const solid = fill || (tone === "dark" ? "#3B82F6" : "#2563EB");
+    const solid = fill || (tone === "dark" ? "#D4D4D4" : "#050505");
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
@@ -371,8 +372,8 @@ export function OutlineToSolid({
     }, el);
     return () => ctx.revert();
   }, [reduced, tone, fill]);
-  const stroke = tone === "dark" ? "rgba(59, 130, 246, 0.45)" : "rgba(37, 99, 235, 0.35)";
-  const solidFill = fill || (tone === "dark" ? "#3B82F6" : "#2563EB");
+  const stroke = tone === "dark" ? "rgba(212, 212, 212, 0.45)" : "rgba(5, 5, 5, 0.35)";
+  const solidFill = fill || (tone === "dark" ? "#D4D4D4" : "#050505");
   return (
     <Tag
       ref={ref}
@@ -447,7 +448,7 @@ export function VariableWord({
 /* nothing becomes unreadable at any viewport.                         */
 /* ------------------------------------------------------------------ */
 export function OverlapComposition({ word, tone = "dark", className = "", children, wordClassName = "" }) {
-  const stroke = tone === "dark" ? "rgba(59, 130, 246, 0.30)" : "rgba(37, 99, 235, 0.26)";
+  const stroke = tone === "dark" ? "rgba(212, 212, 212, 0.30)" : "rgba(5, 5, 5, 0.26)";
   return (
     <div className={`overlap-comp ${className}`}>
       <span

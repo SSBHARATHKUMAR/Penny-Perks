@@ -108,9 +108,9 @@ export function ProductCard({ to, badge, badgeBrand = true, title, titleAs: Titl
       >
         <span className={`badge self-start ${badgeBrand ? "badge-brand" : ""}`}>{badge}</span>
         <TitleTag className="type-subhead mt-4">{title}</TitleTag>
-        <p className="card-tagline mt-2 text-base leading-relaxed" style={{ color: "#94A3B8" }}>{tagline}</p>
+        <p className="card-tagline mt-2 text-base leading-relaxed" style={{ color: "#A3A3A3" }}>{tagline}</p>
         {meta && (
-          <p className="type-meta mt-3" style={{ color: "#60A5FA" }}>{meta}</p>
+          <p className="type-meta mt-3" style={{ color: "#D4D4D4" }}>{meta}</p>
         )}
         <div className="card-visual-scale relative mt-6 overflow-hidden rounded-2xl">
           <div className="card-visual-bg" aria-hidden="true" />
@@ -120,7 +120,7 @@ export function ProductCard({ to, badge, badgeBrand = true, title, titleAs: Titl
             </div>
           </div>
         </div>
-        <span className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold" style={{ color: "#60A5FA" }}>
+        <span className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold" style={{ color: "#D4D4D4" }}>
           {cta} <ArrowRight size={16} aria-hidden className="card-arrow" />
         </span>
       </Link>

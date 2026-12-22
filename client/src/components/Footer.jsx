@@ -47,28 +47,31 @@ export default function Footer() {
   const wordInView = useInView(wordRef, { once: true, amount: 0.4 });
   const toTop = () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   return (
-    <footer className="mt-24" style={{ borderTop: "1px solid #293449", background: "#080B12" }}>
+    <footer className="site-footer mt-24" style={{ borderTop: "1px solid #303030", background: "var(--grad-footer)", color: "#F5F5F2" }}>
+      <div className="rule-gradient" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-5 pt-16 pb-8">
         <div className="grid gap-10 md:grid-cols-5">
           <div className="md:col-span-1">
-            <div className="flex items-center gap-3">
-              <picture className="inline-flex shrink-0 items-center" aria-hidden="true">
-                <source srcSet="/images/logo-pp.webp" type="image/webp" />
-                <img src="/images/logo-pp.png" alt="" width={41} height={38} loading="lazy" decoding="async" style={{ height: 38, width: "auto", display: "block" }} />
-              </picture>
+            <div className="footer-brand flex items-center gap-3">
+              <span className="logo-sheen-wrap">
+                <picture className="inline-flex shrink-0 items-center" aria-hidden="true">
+                  <source srcSet="/images/logo-pp.webp" type="image/webp" />
+                  <img src="/images/logo-pp.png" alt="" width={41} height={38} loading="lazy" decoding="async" style={{ height: 38, width: "auto", display: "block" }} />
+                </picture>
+              </span>
               <p className="font-display text-xl font-bold">
-                Penny<span style={{ color: "#3B82F6" }}> Perks</span>
+                Penny<span style={{ color: "#D4D4D4" }}> Perks</span>
               </p>
             </div>
-            <p className="mt-3 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>
+            <p className="mt-3 text-sm leading-relaxed" style={{ color: "#A3A3A3" }}>
               Simple, affordable software for Indian restaurants and campuses.
             </p>
             <div className="mt-4 flex gap-3">
               <a
                 href={`mailto:${COMPANY.emails.general}`}
                 aria-label="Email Penny Perks"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:text-[#3B82F6]"
-                style={{ border: "1px solid #293449" }}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:text-[#FFFFFF]"
+                style={{ border: "1px solid #303030" }}
               >
                 <Mail size={17} />
               </a>
@@ -78,14 +81,14 @@ export default function Footer() {
                 rel="noreferrer"
                 aria-label="Penny Perks on LinkedIn"
                 title="Penny Perks on LinkedIn"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:text-[#3B82F6]"
-                style={{ border: "1px solid #293449" }}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:text-[#FFFFFF]"
+                style={{ border: "1px solid #303030" }}
               >
                 <LinkedinIcon size={17} />
               </a>
             </div>
             <p className="mt-4 text-sm">
-              <a href={`mailto:${COMPANY.emails.general}`} className="hover:text-[#60A5FA]">
+              <a href={`mailto:${COMPANY.emails.general}`} className="hover:text-[#FFFFFF]">
                 {COMPANY.emails.general}
               </a>
             </p>
@@ -93,11 +96,11 @@ export default function Footer() {
 
           {COLUMNS.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <p className="type-meta uppercase" style={{ color: "#94A3B8" }}>{col.title}</p>
+              <p className="type-meta uppercase" style={{ color: "#A3A3A3" }}>{col.title}</p>
               <ul className="mt-3 space-y-2 text-sm">
                 {col.links.map((l) => (
                   <li key={l.to}>
-                    <Link to={l.to} className="hover:text-[#60A5FA]" style={{ color: "#C3D2E8" }}>
+                    <Link to={l.to} className="hover:text-[#FFFFFF]" style={{ color: "#D4D4D4" }}>
                       {l.label}
                     </Link>
                   </li>
@@ -107,9 +110,9 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center" style={{ borderTop: "1px solid #293449", paddingTop: 28 }}>
+        <div className="mt-14 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center" style={{ borderTop: "1px solid #303030", paddingTop: 28 }}>
           <div>
-            <p className="type-editorial" style={{ color: "#60A5FA" }}>Running a restaurant or a campus?</p>
+            <p className="type-editorial" style={{ color: "#D4D4D4" }}>Running a restaurant or a campus?</p>
             <p className="type-subhead mt-1">Let&apos;s talk.</p>
           </div>
           <Link to="/contact" className="btn-primary">
@@ -119,10 +122,10 @@ export default function Footer() {
 
         <div className="overflow-hidden mt-10" ref={wordRef}>
           <motion.p
-            className="font-display font-bold leading-none select-none"
-            style={{ fontSize: "clamp(2.4rem, 11vw, 9rem)", letterSpacing: "-0.04em", color: "#172B50" }}
-            initial={reduced ? { y: 0, opacity: 1 } : { y: "55%", opacity: 0.4 }}
-            animate={wordInView || reduced ? { y: 0, opacity: 1 } : { y: "55%", opacity: 0.4 }}
+            className="footer-wordmark font-display font-bold leading-none select-none"
+            style={{ fontSize: "clamp(2.4rem, 11vw, 9rem)", letterSpacing: "-0.04em" }}
+            initial={reduced ? { y: 0 } : { y: "55%" }}
+            animate={wordInView || reduced ? { y: 0 } : { y: "55%" }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             aria-hidden="true"
           >
@@ -145,7 +148,7 @@ export default function Footer() {
 
         <div
           className="mt-6 flex flex-col gap-2 border-t pt-6 text-xs md:flex-row md:items-center md:justify-between"
-          style={{ borderColor: "#293449", color: "#94A3B8" }}
+          style={{ borderColor: "#303030", color: "#A3A3A3" }}
         >
           <p>
             © {new Date().getFullYear()} Penny Perks. Udyam-registered MSME ({COMPANY.udyam}) · StartupTN{" "}

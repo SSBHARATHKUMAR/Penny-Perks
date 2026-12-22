@@ -88,17 +88,17 @@ export default function WorkCarousel() {
           >
             <div className="flex items-center justify-between gap-3">
               <span className="badge">{s.tag}</span>
-              <span className="type-meta" style={{ color: "#94A3B8" }}>0{i + 1} / 0{SLIDES.length}</span>
+              <span className="type-meta" style={{ color: "#A3A3A3" }}>0{i + 1} / 0{SLIDES.length}</span>
             </div>
             <p
               className="type-numeric font-bold mt-7 transition-transform duration-500 group-hover:scale-[1.04] origin-left"
-              style={{ color: "#60A5FA", fontSize: "clamp(1.8rem, 4vw, 2.9rem)", lineHeight: 1.05 }}
+              style={{ color: "#D4D4D4", fontSize: "clamp(1.8rem, 4vw, 2.9rem)", lineHeight: 1.05 }}
             >
               {s.number}
             </p>
             <h3 className="type-subhead mt-3">{s.title}</h3>
-            <p className="mt-3 leading-relaxed" style={{ color: "#94A3B8" }}>{s.text}</p>
-            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold transition-transform duration-300 group-hover:translate-x-1" style={{ color: "#60A5FA" }}>
+            <p className="mt-3 leading-relaxed" style={{ color: "#A3A3A3" }}>{s.text}</p>
+            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold transition-transform duration-300 group-hover:translate-x-1" style={{ color: "#D4D4D4" }}>
               <ArrowRight size={15} aria-hidden /> case study
             </span>
           </article>
@@ -133,7 +133,7 @@ export default function WorkCarousel() {
               className="rounded-full transition-all duration-300"
               style={{
                 width: i === active ? 22 : 8, height: 8,
-                background: i === active ? "#3B82F6" : "#94A3B8",
+                background: i === active ? "#D4D4D4" : "#A3A3A3",
               }}
             />
           ))}

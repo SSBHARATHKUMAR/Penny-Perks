@@ -75,7 +75,7 @@ export function ExpandingPhoto({
       <div
         ref={frameRef}
         className={`expand-photo-frame relative overflow-hidden rounded-[22px] ${imgClassName}`}
-        style={{ border: "1px solid #293449", background: "#080B12", willChange: "clip-path" }}
+        style={{ border: "1px solid #303030", background: "#050505", willChange: "clip-path" }}
       >
         <div ref={imgWrapRef} className="expand-photo-img absolute inset-0" style={{ willChange: "transform" }}>
           {webpSrc ? (
@@ -92,9 +92,9 @@ export function ExpandingPhoto({
           <span
             className="photo-badge is-visible absolute left-4 top-4 rounded-full px-3 py-1 font-semibold"
             style={{
-              background: "rgba(8, 11, 18,0.78)",
-              color: "#60A5FA",
-              border: "1px solid rgba(96, 165, 250,0.55)",
+              background: "rgba(5, 5, 5,0.78)",
+              color: "#D4D4D4",
+              border: "1px solid rgba(212, 212, 212,0.55)",
               backdropFilter: "blur(6px)",
             }}
           >
@@ -103,7 +103,7 @@ export function ExpandingPhoto({
         )}
       </div>
       {caption && (
-        <figcaption className="photo-caption mt-3 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>
+        <figcaption className="photo-caption mt-3 text-sm leading-relaxed" style={{ color: "#A3A3A3" }}>
           {caption}
         </figcaption>
       )}

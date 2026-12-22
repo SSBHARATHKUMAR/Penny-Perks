@@ -19,12 +19,12 @@ export default function Contact() {
               <div className="card p-6">
                 <p className="eyebrow">Email us</p>
                 <ul className="mt-4 space-y-2 text-sm">
-                  <li>General, projects &amp; support — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a></li>
-                  <li>Careers — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a></li>
-                  <li>CEO — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.ceo}`}>{COMPANY.emails.ceo}</a></li>
-                  <li>Chairman — <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.chair}`}>{COMPANY.emails.chair}</a></li>
+                  <li>General, projects &amp; support — <a className="font-semibold hover:text-[#FFFFFF]" href={`mailto:${COMPANY.emails.general}`}>{COMPANY.emails.general}</a></li>
+                  <li>Careers — <a className="font-semibold hover:text-[#FFFFFF]" href={`mailto:${COMPANY.emails.careers}`}>{COMPANY.emails.careers}</a></li>
+                  <li>CEO — <a className="font-semibold hover:text-[#FFFFFF]" href={`mailto:${COMPANY.emails.ceo}`}>{COMPANY.emails.ceo}</a></li>
+                  <li>Chairman — <a className="font-semibold hover:text-[#FFFFFF]" href={`mailto:${COMPANY.emails.chair}`}>{COMPANY.emails.chair}</a></li>
                 </ul>
-                <p className="mt-4 flex items-center gap-2 text-sm" style={{ color: "#94A3B8" }}>
+                <p className="mt-4 flex items-center gap-2 text-sm" style={{ color: "#A3A3A3" }}>
                   <Mail size={15} aria-hidden /> We usually reply within one business day.
                 </p>
               </div>
@@ -47,10 +47,10 @@ export default function Contact() {
             <Reveal delay={0.16}>
               <div className="card p-6">
                 <p className="eyebrow">Elsewhere</p>
-                <ul className="mt-4 space-y-2 text-sm" style={{ color: "#C3D2E8" }}>
+                <ul className="mt-4 space-y-2 text-sm" style={{ color: "#D4D4D4" }}>
                   <li>Based in {COMPANY.location}.</li>
                   <li>WhatsApp business number — to be announced here once confirmed.</li>
-                  <li>Client login — <a href="/client/login" className="font-semibold hover:text-[#60A5FA]">sign in to your dashboard</a></li>
+                  <li>Client login — <a href="/client/login" className="font-semibold hover:text-[#FFFFFF]">sign in to your dashboard</a></li>
                 </ul>
               </div>
             </Reveal>

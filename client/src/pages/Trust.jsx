@@ -45,22 +45,22 @@ export default function Trust() {
             {PRACTICES.map((p, i) => (
               <Reveal key={p.title}>
                 <div className="card p-6 h-full">
-                  <span className="type-numeric text-sm" style={{ color: "#3B82F6", fontWeight: 600 }}>0{i + 1}</span>
+                  <span className="type-numeric text-sm" style={{ color: "#D4D4D4", fontWeight: 600 }}>0{i + 1}</span>
                   <h2 className="type-card-title mt-3">{p.title}</h2>
-                  <p className="mt-2 leading-relaxed" style={{ color: "#94A3B8" }}>{p.text}</p>
+                  <p className="mt-2 leading-relaxed" style={{ color: "#A3A3A3" }}>{p.text}</p>
                 </div>
               </Reveal>
             ))}
           </div>
           <Reveal className="mt-10">
             <div className="card p-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <p className="leading-relaxed" style={{ color: "#94A3B8" }}>
+              <p className="leading-relaxed" style={{ color: "#A3A3A3" }}>
                 Read the detail in our{" "}
-                <Link to="/privacy" className="font-semibold hover:text-[#60A5FA]">Privacy Policy</Link>{" "}
+                <Link to="/privacy" className="font-semibold hover:text-[#FFFFFF]">Privacy Policy</Link>{" "}
                 (DPDP Act, 2023) and{" "}
-                <Link to="/terms" className="font-semibold hover:text-[#60A5FA]">Terms of Service</Link>.
+                <Link to="/terms" className="font-semibold hover:text-[#FFFFFF]">Terms of Service</Link>.
                 Security question? Email{" "}
-                <a className="font-semibold hover:text-[#60A5FA]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a>.
+                <a className="font-semibold hover:text-[#FFFFFF]" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a>.
               </p>
               <Link to="/contact" className="btn-primary shrink-0">Talk to us</Link>
             </div>

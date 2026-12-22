@@ -37,7 +37,7 @@ export default function ForgotPassword() {
         {sent ? (
           <div className="card mt-8 p-8 text-center" role="status">
             <p className="type-subhead">Check your email</p>
-            <p className="mt-3 text-sm leading-relaxed" style={{ color: "#94A3B8" }}>
+            <p className="mt-3 text-sm leading-relaxed" style={{ color: "#A3A3A3" }}>
               If an account exists for that email, a secure reset link (valid for 1 hour) is on its way.
             </p>
             <Link to={type === "admin" ? "/admin/login" : "/client/login"} className="btn-ghost mt-6 inline-flex">Back to login</Link>

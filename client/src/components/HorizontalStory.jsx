@@ -113,7 +113,7 @@ export default function HorizontalStory({
   return (
     <section
       ref={sectionRef}
-      className={`hs-section relative overflow-hidden ${tone === "light" ? "hs-light" : ""} ${className}`}
+      className={`hs-section relative overflow-hidden ${tone === "light" ? "hs-light tone-light" : ""} ${className}`}
       aria-label={typeof title === "string" ? title : undefined}
     >
       <div ref={viewportRef} className="hs-pin">
@@ -121,19 +121,19 @@ export default function HorizontalStory({
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div className="max-w-3xl">
               {serifLead && (
-                <p className="type-editorial" style={{ color: tone === "light" ? "#1D4ED8" : "#60A5FA" }}>
+                <p className="type-editorial" style={{ color: tone === "light" ? "#303030" : "#D4D4D4" }}>
                   {serifLead}
                 </p>
               )}
               <h2
                 className="type-section mt-1"
-                style={{ color: tone === "light" ? "#080B12" : undefined }}
+                style={{ color: tone === "light" ? "#050505" : undefined }}
               >
                 <WordReveal text={title} />
               </h2>
               {eyebrow && <p className="eyebrow mt-3">{eyebrow}</p>}
             </div>
-            <p className="hs-hint type-meta uppercase" style={{ color: "#60A5FA" }} aria-hidden="true">
+            <p className="hs-hint type-meta uppercase" style={{ color: tone === "light" ? "#525252" : "#D4D4D4" }} aria-hidden="true">
               SCROLL / SWIPE →
             </p>
           </div>
@@ -153,21 +153,21 @@ export default function HorizontalStory({
                   style={{ "--hs-i": i }}
                 >
                   {item.media && (
-                    <div className="hs-media mb-6 overflow-hidden rounded-2xl" style={{ border: "1px solid #293449" }}>
+                    <div className="hs-media mb-6 overflow-hidden rounded-2xl" style={{ border: tone === "light" ? "1px solid #D4D4D4" : "1px solid #303030" }}>
                       {item.media}
                     </div>
                   )}
                   <div className="flex items-center justify-between gap-3">
-                    <span className="type-numeric text-sm" style={{ color: "#3B82F6", fontWeight: 600 }}>
+                    <span className="type-numeric text-sm" style={{ color: tone === "light" ? "#303030" : "#D4D4D4", fontWeight: 600 }}>
                       {item.no || String(i + 1).padStart(2, "0")}
                     </span>
                     {item.metric && (
                       <span
                         className="photo-badge rounded-full px-2.5 py-1"
                         style={{
-                          background: "rgba(59, 130, 246, 0.14)",
-                          color: "#BFDBFE",
-                          border: "1px solid rgba(59, 130, 246, 0.32)",
+                          background: tone === "light" ? "rgba(5, 5, 5, 0.08)" : "rgba(212, 212, 212, 0.14)",
+                          color: tone === "light" ? "#050505" : "#D4D4D4",
+                          border: tone === "light" ? "1px solid rgba(5, 5, 5, 0.22)" : "1px solid rgba(212, 212, 212, 0.32)",
                         }}
                       >
                         {item.metric}
@@ -175,21 +175,21 @@ export default function HorizontalStory({
                     )}
                   </div>
                   {item.kicker && (
-                    <p className="eyebrow mt-6" style={{ color: tone === "light" ? "#1D4ED8" : "#60A5FA" }}>
+                    <p className="eyebrow mt-6" style={{ color: tone === "light" ? "#303030" : "#D4D4D4" }}>
                       {item.kicker}
                     </p>
                   )}
                   <h3
                     className="type-subhead mt-2"
-                    style={{ color: tone === "light" ? "#080B12" : "#F4F7FC" }}
+                    style={{ color: tone === "light" ? "#050505" : "#F5F5F2" }}
                   >
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-[0.95rem] leading-relaxed" style={{ color: tone === "light" ? "#475569" : "#94A3B8" }}>
+                  <p className="mt-3 text-[0.95rem] leading-relaxed" style={{ color: tone === "light" ? "#525252" : "#A3A3A3" }}>
                     {item.text}
                   </p>
                   {item.quote && (
-                    <p className="type-editorial mt-4" style={{ color: tone === "light" ? "#1D4ED8" : "#BFDBFE" }}>
+                    <p className="type-editorial mt-4" style={{ color: tone === "light" ? "#303030" : "#D4D4D4" }}>
                       {item.quote}
                     </p>
                   )}
@@ -204,21 +204,21 @@ export default function HorizontalStory({
           <div className="mt-6 flex items-center gap-4">
             <div
               className="hs-progress h-1 flex-1 overflow-hidden rounded-full"
-              style={{ background: "#293449" }}
+              style={{ background: tone === "light" ? "#D4D4D4" : "#303030" }}
               aria-hidden="true"
             >
               <div
                 ref={barRef}
                 className="h-full w-full origin-left"
-                style={{ background: "linear-gradient(90deg,#60A5FA,#3B82F6)", transform: "scaleX(0)" }}
+                style={{ background: tone === "light" ? "linear-gradient(90deg,#050505,#737373)" : "linear-gradient(90deg,#D4D4D4,#F5F5F2)", transform: "scaleX(0)" }}
               />
             </div>
-            <span className="type-meta uppercase" style={{ color: "#94A3B8" }} aria-hidden="true">
+            <span className="type-meta uppercase" style={{ color: tone === "light" ? "#525252" : "#A3A3A3" }} aria-hidden="true">
               {String(items.length).padStart(2, "0")} MOMENTS
             </span>
           </div>
           {footerNote && (
-            <p className="mt-4 text-xs" style={{ color: "#94A3B8" }}>
+            <p className="mt-4 text-xs" style={{ color: tone === "light" ? "#525252" : "#A3A3A3" }}>
               {footerNote}
             </p>
           )}

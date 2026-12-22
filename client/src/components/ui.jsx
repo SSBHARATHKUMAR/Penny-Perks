@@ -68,7 +68,7 @@ export function Reveal({ children, className = "", as: Tag = "div", style, delay
 /* section's own Reveal content then staggers in beneath it.           */
 /* Default (no-JS / reduced motion): the finished diagonal, static.    */
 /* ------------------------------------------------------------------ */
-export function SectionBridge({ from = "#080B12", to = "#F4F7FC", flip = false, height, className = "" }) {
+export function SectionBridge({ from = "#050505", to = "#F5F5F2", flip = false, height, className = "" }) {
   const reduced = usePrefersReducedMotion();
   const rootRef = useRef(null);
   const surfaceRef = useRef(null);
@@ -224,7 +224,7 @@ export function PhotoFigure({
       <div
         ref={frameRef}
         className="photo-frame relative overflow-hidden rounded-[22px]"
-        style={{ border: "1px solid #293449", background: "#080B12" }}
+        style={{ border: "1px solid #303030", background: "#050505" }}
         onMouseMove={tilt ? onTilt : undefined}
         onMouseLeave={tilt ? resetTilt : undefined}
       >
@@ -243,9 +243,9 @@ export function PhotoFigure({
           <span
             className="photo-badge absolute left-4 top-4 rounded-full px-3 py-1"
             style={{
-              background: "rgba(8, 11, 18,0.78)",
-              color: "#60A5FA",
-              border: "1px solid rgba(96, 165, 250,0.55)",
+              background: "rgba(5, 5, 5,0.78)",
+              color: "#D4D4D4",
+              border: "1px solid rgba(212, 212, 212,0.55)",
               backdropFilter: "blur(6px)",
             }}
           >
@@ -254,7 +254,7 @@ export function PhotoFigure({
         )}
       </div>
       {caption && (
-        <figcaption className="photo-caption mt-3" style={{ color: "#94A3B8" }}>
+        <figcaption className="photo-caption mt-3" style={{ color: "#A3A3A3" }}>
           {caption}
         </figcaption>
       )}
@@ -380,7 +380,7 @@ export function MaskedImageSwap({
     <figure ref={figRef} className={`mask-swap-figure photo-figure ${className}`} data-pattern="mask">
       <div
         className={`mask-swap-frame relative overflow-hidden rounded-[22px] ${imgClassName}`}
-        style={{ border: "1px solid #293449", background: "#080B12" }}
+        style={{ border: "1px solid #303030", background: "#050505" }}
       >
         <div ref={baseRef} className="mask-swap-base">
           {webpSrc ? (
@@ -407,9 +407,9 @@ export function MaskedImageSwap({
           <span
             className="photo-badge absolute left-4 top-4 z-10 rounded-full px-3 py-1"
             style={{
-              background: "rgba(8, 11, 18,0.78)",
-              color: "#60A5FA",
-              border: "1px solid rgba(96, 165, 250,0.55)",
+              background: "rgba(5, 5, 5,0.78)",
+              color: "#D4D4D4",
+              border: "1px solid rgba(212, 212, 212,0.55)",
               backdropFilter: "blur(6px)",
             }}
           >
@@ -418,7 +418,7 @@ export function MaskedImageSwap({
         )}
       </div>
       {caption && (
-        <figcaption className="photo-caption mt-3" style={{ color: "#94A3B8" }}>
+        <figcaption className="photo-caption mt-3" style={{ color: "#A3A3A3" }}>
           {caption}
         </figcaption>
       )}
@@ -469,12 +469,12 @@ export function StatCounter({ value, suffix = "", label, footnote, tone = "dark"
     <div ref={ref}>
       <div
         className="type-numeric font-bold"
-        style={{ color: light ? "#2563EB" : "#3B82F6", fontSize: "clamp(2.5rem, 3.6vw, 3.1rem)", lineHeight: 1 }}
+        style={{ color: light ? "#050505" : "#F5F5F2", fontSize: "clamp(2.5rem, 3.6vw, 3.1rem)", lineHeight: 1 }}
       >
         {display}
         {suffix}
       </div>
-      <p className="mt-2 text-base leading-snug" style={{ color: light ? "#080B12" : "#F4F7FC", fontWeight: 500 }}>
+      <p className="mt-2 text-base leading-snug" style={{ color: light ? "#050505" : "#F5F5F2", fontWeight: 500 }}>
         {label}
       </p>
       <div
@@ -484,14 +484,18 @@ export function StatCounter({ value, suffix = "", label, footnote, tone = "dark"
           width: 64,
           marginTop: 12,
           borderRadius: 999,
-          background: "linear-gradient(90deg,#3B82F6,#60A5FA)",
+          background: light
+            ? "linear-gradient(90deg,#050505,#737373)"
+            : "linear-gradient(90deg,#F5F5F2,#737373)",
           transformOrigin: "left",
-          boxShadow: "0 0 14px rgba(59, 130, 246,0.45)",
+          boxShadow: light
+            ? "0 0 14px rgba(5, 5, 5, 0.22)"
+            : "0 0 14px rgba(212, 212, 212, 0.45)",
           transform: `scaleX(${value ? Math.min(1, display / value) : 1})`,
         }}
       />
       {footnote && (
-        <p className="mt-2 text-xs leading-relaxed" style={{ color: light ? "#475569" : "#94A3B8" }}>
+        <p className="mt-2 text-xs leading-relaxed" style={{ color: light ? "#525252" : "#A3A3A3" }}>
           {footnote}
         </p>
       )}
@@ -547,12 +551,12 @@ export function AnimatedBrandLogo({ className = "" }) {
         <span className="brand-wordmark-mask">
           <motion.span
             className="font-display font-bold brand-wordmark"
-            style={{ display: "inline-block", fontSize: "clamp(1.45rem, 3.4vw, 2rem)", letterSpacing: "-0.02em", lineHeight: 1, color: "#F4F7FC", willChange: "clip-path, transform" }}
+            style={{ display: "inline-block", fontSize: "clamp(1.45rem, 3.4vw, 2rem)", letterSpacing: "-0.02em", lineHeight: 1, color: "#F5F5F2", willChange: "clip-path, transform" }}
             initial={reduced ? false : { clipPath: "inset(0 100% 0 0)", x: -12 }}
             animate={{ clipPath: "inset(0 0% 0 0)", x: 0 }}
             transition={{ duration: 0.85, delay: 0.28, ease: [0.76, 0, 0.24, 1] }}
           >
-            Penny<span style={{ color: "#3B82F6" }}> Perks</span>
+            Penny<span style={{ color: "#D4D4D4" }}> Perks</span>
           </motion.span>
           <motion.span
             className="brand-underline"
@@ -572,18 +576,18 @@ export function PageHero({ eyebrow, title, lead, serifLead, brand = false, title
   return (
     <section
       className={`page-hero spotlight px-5 pt-36 pb-16 md:pt-44 ${light ? "page-hero-light" : ""}`}
-      style={light ? { background: "var(--grad-soft)", color: "#080B12" } : undefined}
+      style={light ? { background: "var(--grad-soft)", color: "#050505" } : undefined}
     >
       <div className="relative mx-auto max-w-7xl">
         {brand && <AnimatedBrandLogo />}
         {serifLead && (
-          <p className="type-editorial" style={{ color: light ? "#1D4ED8" : "#60A5FA" }}>
+          <p className="type-editorial" style={{ color: light ? "#303030" : "#D4D4D4" }}>
             {serifLead}
           </p>
         )}
         <h1
           className="type-display mt-2.5"
-          style={{ color: light ? "#080B12" : undefined }}
+          style={{ color: light ? "#050505" : undefined }}
         >
           <WordReveal text={title} delay={titleDelay} />
         </h1>
@@ -592,7 +596,7 @@ export function PageHero({ eyebrow, title, lead, serifLead, brand = false, title
           brand ? (
             <motion.p
               className="type-lead mt-5 max-w-2xl"
-              style={{ color: "#C3D2E8" }}
+              style={{ color: light ? "#525252" : "#D4D4D4" }}
               initial={reduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: titleDelay + 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -600,7 +604,7 @@ export function PageHero({ eyebrow, title, lead, serifLead, brand = false, title
               {lead}
             </motion.p>
           ) : (
-            <p className="type-lead mt-5 max-w-2xl" style={{ color: light ? "#475569" : "#C3D2E8" }}>
+            <p className="type-lead mt-5 max-w-2xl" style={{ color: light ? "#525252" : "#D4D4D4" }}>
               {lead}
             </p>
           )
@@ -614,7 +618,7 @@ export function SectionHeading({ eyebrow, title, serifLead }) {
   return (
     <div className="mb-10">
       {serifLead && (
-        <p className="type-editorial" style={{ color: "#60A5FA" }}>
+        <p className="type-editorial" style={{ color: "var(--serif-lead-color, #D4D4D4)" }}>
           {serifLead}
         </p>
       )}
