@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { PageHero, PhotoFigure, Reveal, SectionBridge, SectionHeading, Seo } from "../components/ui";
 import { ItalicEmphasis, MaskedLines, OutlineToSolid, OutlinedWord } from "../components/Kinetic";
+import WordFill from "../components/WordFill";
 import { LayeredPhotos, photoSrcSet, photoWebp } from "../components/AuroraStory";
 import PosCinematicStory from "../components/PosCinematicStory";
 import { Card, ProductCard } from "../components/Card";
@@ -349,10 +350,11 @@ export function PosPage() {
                 ]}
               />
             </h2>
-            <p className="type-lead mt-5 max-w-2xl" style={{ color: "#D4D4D4" }}>
-              The kitchen works from the same order the counter sees — and billing keeps moving
-              when the internet does not. This is the room Penny Perks POS was built for.
-            </p>
+            <WordFill
+              className="type-lead mt-5 max-w-2xl"
+              style={{ color: "#D4D4D4" }}
+              text="The kitchen works from the same order the counter sees — and billing keeps moving when the internet does not. This is the room Penny Perks POS was built for."
+            />
           </Reveal>
           <div className="mt-12 grid items-start gap-6 lg:grid-cols-12">
             <div className="lg:col-span-7">

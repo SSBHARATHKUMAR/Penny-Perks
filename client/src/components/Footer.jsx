@@ -129,7 +129,15 @@ export default function Footer() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             aria-hidden="true"
           >
-            Penny Perks
+            {[...("Penny Perks")].map((ch, i) =>
+              ch === " " ? (
+                " "
+              ) : (
+                <span key={`${ch}-${i}`} className="fw-char" data-fw-char>
+                  {ch}
+                </span>
+              )
+            )}
           </motion.p>
         </div>
         <div className="mt-4 flex justify-end">

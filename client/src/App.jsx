@@ -8,6 +8,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Career from "./pages/Career";
 import NotFound from "./pages/NotFound";
 import { usePrefersReducedMotion } from "./motion/primitives";
+import MotionSystem from "./motion/MotionSystem";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -137,6 +138,7 @@ function App() {
 
   return (
     <>
+      <MotionSystem />
       <div className="grain-overlay" aria-hidden="true" />
       <Routes>
       {/* Public site */}

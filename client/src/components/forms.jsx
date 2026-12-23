@@ -22,7 +22,7 @@ export function Field({ label, error, children, hint, htmlFor }) {
       })
     : children;
   return (
-    <div>
+    <div className="field">
       <label className="field-label" htmlFor={controlId}>{label}</label>
       {controlEl}
       {hint && !error && <p id={hintId} className="text-xs mt-1" style={{ color: "#A3A3A3" }}>{hint}</p>}
@@ -74,7 +74,12 @@ export function FormStatus({ error, success }) {
           className="rounded-xl px-4 py-3 text-sm"
           style={{ border: "1px solid #737373", color: "#D4D4D4", background: "#080808" }}
         >
-          {success}
+          <span className="inline-flex items-center gap-2">
+            <svg className="form-check" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2.5 8.5l3.5 3.5 7-8" fill="none" stroke="#D4D4D4" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" pathLength="1" />
+            </svg>
+            {success}
+          </span>
         </motion.p>
       ) : null}
     </AnimatePresence>

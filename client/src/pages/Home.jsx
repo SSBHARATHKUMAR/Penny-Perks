@@ -13,6 +13,7 @@ import { Card } from "../components/Card";
 import { FUTURE_PRODUCTS, LMS, POS, WHY } from "../lib/content";
 import WorkCarousel from "../components/WorkCarousel";
 import SupportMarquee from "../components/SupportMarquee";
+import KineticMarquee from "../components/KineticMarquee";
 import { ItalicEmphasis, MaskedLines, OutlineToSolid, OverlapComposition, ScrollWord, SplitChars } from "../components/Kinetic";
 import { ShowcaseStage } from "../components/ProductShowcase";
 import HorizontalStory from "../components/HorizontalStory";
@@ -897,6 +898,8 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      <KineticMarquee />
 
       {/* FINAL CTA — living Aurora gradient */}
       <section

@@ -5,6 +5,7 @@ import { usePrefersReducedMotion } from "../motion/primitives";
 import { ArrowRight } from "lucide-react";
 import { PageHero, PhotoFigure, Reveal, SectionHeading, Seo } from "../components/ui";
 import { MaskedLines, OverlapComposition, ScrollWord } from "../components/Kinetic";
+import WordFill from "../components/WordFill";
 import { photoSrcSet, photoWebp } from "../components/AuroraStory";
 import { MILESTONES, SUPPORTED_BY, VALUES } from "../lib/content";
 
@@ -71,11 +72,11 @@ export default function About() {
                 <MaskedLines lines={["Small team,", "real work,", "long memory."]} stagger={0.12} />
               </h2>
             </OverlapComposition>
-            <p className="type-lead mt-5" style={{ color: "#D4D4D4" }}>
-              Nine engineers, one habit: sit with the people who use the software —
-              at a restaurant counter, in a school office, beside a tribunal display —
-              and build exactly what that room needs.
-            </p>
+            <WordFill
+              className="type-lead mt-5"
+              style={{ color: "#D4D4D4" }}
+              text="Nine engineers, one habit: sit with the people who use the software — at a restaurant counter, in a school office, beside a tribunal display — and build exactly what that room needs."
+            />
             <p className="mt-4 leading-relaxed" style={{ color: "#A3A3A3" }}>
               It keeps the product honest. Every feature has to survive a busy Friday
               service or a Monday-morning library rush before it ships.

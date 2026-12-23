@@ -1,0 +1,107 @@
+{
+  "progressTop": "scaleX(0)",
+  "marqueeA": "translate3d(-177.79px, 0px, 0px)",
+  "marqueeB": "translate3d(-6763.01px, 0px, 0px)",
+  "floatA": "-2.27px 2.88px",
+  "floatB": "-2.47px 4.42px",
+  "auroraDrift": "-7.09px 3.93px",
+  "skewSlow": [
+    "skewY(-0.055deg) scaleY(1.0008)",
+    "skewY(-0.061deg) scaleY(1.0009)",
+    "skewY(-0.067deg) scaleY(1.001)",
+    "skewY(-0.072deg) scaleY(1.001)",
+    "skewY(-0.076deg) scaleY(1.0011)",
+    "skewY(-0.08deg) scaleY(1.0012)"
+  ],
+  "skewFast": [
+    "skewY(-0.082deg) scaleY(1.0012)",
+    "skewY(-0.093deg) scaleY(1.0014)",
+    "skewY(-0.102deg) scaleY(1.0015)",
+    "skewY(-0.112deg) scaleY(1.0016)",
+    "skewY(-0.119deg) scaleY(1.0017)",
+    "skewY(-0.128deg) scaleY(1.0019)"
+  ],
+  "skewReverse": [
+    "skewY(0.082deg) scaleY(1.0012)",
+    "skewY(0.093deg) scaleY(1.0014)",
+    "skewY(0.103deg) scaleY(1.0015)",
+    "skewY(0.112deg) scaleY(1.0016)",
+    "skewY(0.12deg) scaleY(1.0017)",
+    "skewY(0.129deg) scaleY(1.0019)"
+  ],
+  "skewSettled": "",
+  "progressMid": "scaleX(0.0055)",
+  "marqueeReverse": {
+    "before": "translate3d(-7010.86px, 0px, 0px)",
+    "after": "translate3d(-7012.48px, 0px, 0px)"
+  },
+  "offscreenPause": {
+    "a": "3.42px -0.82px",
+    "b": "3.42px -0.82px",
+    "frozen": true
+  },
+  "magnetic": {
+    "translate": "5.79px 2.31px",
+    "mx": "145.234375px",
+    "my": "35.296875px",
+    "light": "1"
+  },
+  "magneticReturn": "",
+  "tilt": {
+    "transform": "perspective(900px) rotateX(3.34deg) rotateY(3.81deg) translateY(-4px)",
+    "specX": "82.0%",
+    "specY": "22.0%",
+    "specO": "1"
+  },
+  "tiltSettled": {
+    "transform": "",
+    "specO": "0"
+  },
+  "navWeight": "\"wght\" 750",
+  "footerRipple": [
+    "0px -0.37px",
+    "0px -0.54px",
+    "0px -0.9px",
+    "0px -1.73px",
+    "0px -3.37px"
+  ],
+  "footerSway": "0deg",
+  "fps": 61,
+  "longTasks": [],
+  "vitals": {
+    "cls": 3.3606,
+    "lcp": 1208
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  ],
+  "wordFillMid": [
+    "0.744",
+    "0.25",
+    "0.25",
+    "0.25",
+    "0.25",
+    "0.25"
+  ],
+  "wordFillAfter": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "posFloat": {
+    "cls": "pcs-phone absolute bottom-[5%] left-[4%] w-[36%] max-w-[168px] sm:bottom-[13%] sm:left-[5%] sm:w-[27%]",
+    "translate": "none"
+  },
+  "loadVitals_no-preference": {
+    "cls": 0.3933,
+    "lcp": 420
+  },
+  "loadVitals_reduce": {
+    "cls": 0.401,
+    "lcp": 408
+  }
+}
