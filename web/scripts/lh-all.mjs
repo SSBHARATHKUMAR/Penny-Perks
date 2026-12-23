@@ -21,8 +21,6 @@ const ROUTES = [
   '/terms',
   '/refunds',
   '/technology',
-  '/news',
-  '/blog',
   '/trust',
 ];
 const OUT = process.env.OUT_FILE || 'lighthouse-before.json';

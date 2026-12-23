@@ -1,6 +1,6 @@
 import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
-import Placeholder from '@/components/Placeholder';
+import ImageSlot from '@/components/ImageSlot';
 import LmsEarlyAccessForm from '@/components/LmsEarlyAccessForm';
 import { LMS, META } from '@/lib/content';
 
@@ -18,7 +18,7 @@ export default function LMSPage() {
       </PageHero>
 
       <section className="section-pad border-b border-white/10 bg-black text-paper">
-        <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-[1fr_1fr]">
+        <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[1fr_1fr]">
           <Reveal>
             <div>
               <p className="mb-8 max-w-[54ch] text-[17px] leading-8 text-[#AFAFAF]">{LMS.intro}</p>
@@ -39,31 +39,16 @@ export default function LMSPage() {
         </div>
       </section>
 
-      <section className="section-pad border-b border-white/10 bg-black text-paper">
-        <div className="mx-auto grid max-w-[1600px] items-start gap-10 lg:grid-cols-2">
-          <Reveal>
-            <h2 className="hud text-[#8A8A8A]">Pricing</h2>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <div className="max-w-[560px] border border-white/15 bg-[#0A0A0A] p-8 sm:p-10">
-              <p className="hud mb-6 text-[#777]">Penny Perks LMS</p>
-              <p className="display text-[clamp(1.7rem,4vw,3.2rem)] text-paper">{LMS.badge}</p>
-              <div className="mt-4"><Placeholder>{LMS.price}</Placeholder></div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       <section className="section-pad bg-black text-paper">
-        <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
             <div>
               <h2 className="hud mb-6 text-[#8A8A8A]">Early access</h2>
-              <div className="mt-2"><Placeholder>[Add: library photo]</Placeholder></div>
+              <div className="mt-2"><ImageSlot slot="lms-page" className="aspect-[16/11] w-full" /></div>
             </div>
           </Reveal>
           <Reveal delay={0.05}>
-            <div className="border border-white/10 bg-[#080808] p-6 sm:p-8">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#111113] p-6 sm:p-8">
               <LmsEarlyAccessForm />
             </div>
           </Reveal>

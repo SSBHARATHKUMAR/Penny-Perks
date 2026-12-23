@@ -1,12 +1,17 @@
 import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
-import Placeholder from '@/components/Placeholder';
+import ImageSlot from '@/components/ImageSlot';
 
 export const metadata = {
   title: 'Team · Penny Perks',
   description: 'A team of 9 engineers in Tamil Nadu who build, ship and support everything Penny Perks sells.',
   alternates: { canonical: '/team' },
 };
+
+const FOUNDERS = [
+  { name: 'Bhavesh B N', role: 'CEO', slot: 'team-bhavesh' },
+  { name: 'Naveen V', role: 'Founder', slot: 'team-naveen' },
+];
 
 export default function TeamPage() {
   return (
@@ -17,21 +22,15 @@ export default function TeamPage() {
       />
 
       <section className="section-pad bg-black text-paper">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-            {[0, 1, 2, 3].map((i) => (
-              <Reveal key={i} delay={i * 0.03}>
-                <div className="group overflow-hidden border border-white/10 bg-[#080808]">
-                  <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-[#111]">
-                    <svg viewBox="0 0 80 100" className="h-2/3 w-auto text-white/[0.10] transition-colors duration-500 group-hover:text-[#9FC4FF]/25" aria-hidden="true">
-                      <circle cx="40" cy="34" r="16" fill="currentColor" />
-                      <path d="M10 98c0-18 13-30 30-30s30 12 30 30" fill="currentColor" />
-                    </svg>
-                    <div className="absolute bottom-3 left-3"><Placeholder>[Photo]</Placeholder></div>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2 p-4">
-                    <Placeholder>[Name]</Placeholder>
-                    <Placeholder>[Role]</Placeholder>
+        <div className="mx-auto max-w-[1320px]">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {FOUNDERS.map((f, i) => (
+              <Reveal key={f.name} delay={i * 0.03}>
+                <div className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111113]">
+                  <ImageSlot slot={f.slot} rounded="rounded-none" className="aspect-[4/5]" />
+                  <div className="flex flex-wrap items-center gap-3 p-5">
+                    <p className="text-[20px] font-medium tracking-[-0.02em] text-paper">{f.name}</p>
+                    <span className="hud rounded-full border border-white/10 px-3 py-1 text-[11px] text-[#C9C9CE]">{f.role}</span>
                   </div>
                 </div>
               </Reveal>

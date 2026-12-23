@@ -7,7 +7,6 @@ These are Penny Perks' own assets, reused from the existing site (`client/public
 | File in `web/public/` | Source | Notes |
 | --- | --- | --- |
 | `images/logo-pp.png`, `images/logo-pp.webp` | Penny Perks brand asset | Used for nav, preloader sampling, favicon, footer |
-| `logos/mongodb.svg`, `logos/auth0.svg`, `logos/notion.svg`, `logos/zoho.png` | Penny Perks startup-program assets | Shown only as "supported by" / part of programs |
 | `images/pos-screen-close.jpg` | Penny Perks product screenshot | Product UI preview |
 | `images/pos-kitchen-close.jpg` | Penny Perks product screenshot | Product UI preview |
 | `images/pos-billing.jpg` | Penny Perks product screenshot | Product UI preview |
@@ -21,25 +20,27 @@ These are Penny Perks' own assets, reused from the existing site (`client/public
 | `images/workflow-devices.jpg` | Penny Perks product screenshot | Workflow across devices |
 | `images/contact-visual.jpg` | Penny Perks product art | Contact visual |
 
-## Free-licence photography
+## Supporting-program logos
 
-No third-party photography has been downloaded into this repo. Where photography is
-needed (restaurant counter, kitchen, school library, team), the site shows a dashed
-placeholder instead of showing real customers, outlets or tribunals without permission.
+Used in the "Supported by" marquee at equal height, greyscale at rest and official colour on
+hover, with no distortion. Sources:
 
-If you download free-licence images, record them here:
-
-| File | Photographer | URL | Licence |
+| File in `web/public/logos/` | Program | Source | Licence / notes |
 | --- | --- | --- | --- |
-| `[Add: file]` | `[Add: name]` | `[Add: URL]` | Unsplash / Pexels / Pixabay |
+| `startuptn.png` | StartupTN | [startuptn.in](https://startuptn.in/images/blue%20horizontal.png) - official site asset | StartupTN brand asset. The official mark is published as PNG only (no SVG), resized without distortion. |
+| `mongodb.svg` | MongoDB | Official MongoDB wordmark, supplied as a Penny Perks startup-program asset | MongoDB brand asset, used for program credit only |
+| `auth0.svg` | Auth0 | Official Auth0 wordmark, supplied as a Penny Perks startup-program asset | Auth0 brand asset, used for program credit only |
+| `notion.svg` | Notion | [Simple Icons](https://simpleicons.org) (Notion), CC0 | One-colour white version for dark backgrounds |
+| `zoho.svg` | Zoho (for MSME) | [Wikimedia Commons - ZOHO logo 2023.svg](https://commons.wikimedia.org/wiki/File:ZOHO_logo_2023.svg) | Public domain (simple text logo, Zoho Corporation) |
 
-Suggested searches (only after licence check and, for people/places you name publicly,
-permission):
+Brand guidelines followed: only greyscale or the official one-colour version, equal logo
+height, generous clear space (24px+ padding around every mark), no stretching or cropping.
 
-- **Unsplash** – "indian restaurant kitchen", "restaurant counter cashier",
-  "school library shelves", "waiter smartphone order", "tamil nadu street night"
-- **Pexels** – "restaurant bill desk", "library aisle students", "hand holding pos phone"
-- **Pixabay** – "indian food kitchen", "book library", "night city rain"
+## Photography
+
+No third-party photography is downloaded into this repo. Missing photos are neutral gradient
+image slots (see `content/images.ts`); when free-licence images are added, record the
+photographer, URL and licence here.
 
 ## Generated in code
 

@@ -15,8 +15,6 @@ const routes = [
   '/careers',
   '/contact',
   '/technology',
-  '/news',
-  '/blog',
   '/trust',
   '/privacy',
   '/terms',

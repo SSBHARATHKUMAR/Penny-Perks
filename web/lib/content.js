@@ -1,21 +1,21 @@
 // Approved COPY (final consolidated master prompt). Facts from the Penny Perks content guide.
-// [brackets] are placeholders / confirmations and stay visible.
 
 export const COMPANY = {
   name: 'Penny Perks',
   domain: 'pennyperks.in',
   url: 'https://pennyperks.in',
-  email: 'hello@pennyperks.in',
+  email: 'help@pennyperks.in',
   emails: {
-    hello: 'hello@pennyperks.in',
-    sales: 'sales@pennyperks.in',
-    careers: 'careers@pennyperks.in',
-    support: 'support@pennyperks.in',
+    help: 'help@pennyperks.in',
+    hr: 'hr@pennyperks.in',
+    ceo: 'ceo@pennyperks.in',
+    chair: 'chair@pennyperks.in',
   },
   linkedin: 'https://www.linkedin.com/company/pennyperks/',
-  city: '[City]',
-  whatsapp: '[number]',
   location: 'Tamil Nadu, India',
+  whatsapp: '+91 75488 53440',
+  whatsappTel: '+917548853440',
+  whatsappUrl: 'https://wa.me/917548853440?text=Hi%20Penny%20Perks%2C%20I%27d%20like%20to%20know%20more.',
   udyam: 'UDYAM-TN-02-0514774',
   startupTN: 'STN99649',
 };
@@ -33,7 +33,7 @@ export const HERO = {
   leadIn: 'not just a billing app',
   headlineA: 'Run your business.',
   headlineB: 'Not your billing.',
-  sub: 'Simple, affordable software that works offline and sets up in a day. Already live in 5 restaurant outlets across Tamil Nadu.',
+  sub: 'Simple, affordable software that works offline with 1 day setup. Already live in 5 restaurant outlets across Tamil Nadu.',
   primaryCta: { label: 'Book a free demo', href: '/contact' },
   secondaryCta: { label: 'Explore products', href: '/products' },
 };
@@ -52,9 +52,7 @@ export const POS = {
   intro: 'Take orders, print KOTs, close bills and file GST reports from one screen, even when the internet goes down.',
   badge: 'Live in 5 outlets',
   keywords: ['Offline billing', 'Waiter app', 'KOT', 'GST'],
-  price: '₹12,000 per outlet per year',
-  setup: 'one-time setup ₹5,000',
-  priceNote: 'Includes updates and support.',
+  setupLine: '1 day setup.',
   features: [
     { title: 'Runs offline', text: "on your outlet's own PC." },
     { title: 'Waiter app', text: "Orders go from the waiter's phone to the kitchen." },
@@ -64,18 +62,16 @@ export const POS = {
   ],
   comingSoon: 'Coming soon: Voice ordering in English and Tamil.',
   steps: [
-    { title: '1. Install', text: 'at your outlet' },
-    { title: '2. Train your staff', text: '' },
-    { title: '3. Go live', text: '' },
+    { title: 'Install', text: 'at your outlet.' },
+    { title: 'Train your staff', text: 'on the counter and the waiter app.' },
+    { title: 'Go live', text: 'Billing starts the same day.' },
   ],
   faqs: [
     { q: 'Does it work without internet?', a: "Yes. Billing runs on your outlet's own PC and syncs when the connection is back." },
-    { q: 'Are there per-transaction fees?', a: 'No. One clear yearly price.' },
-    { q: 'What does the price include?', a: 'Updates and support. Setup is a one-time ₹5,000.' },
     { q: 'Do you support Swiggy and Zomato?', a: 'Yes. Their orders arrive in the same screen as your own.' },
-    { q: 'How long does setup take?', a: 'Typically one day. [confirm]' },
-    { q: 'Is it in Tamil?', a: 'Tamil support is built in. [confirm scope of Tamil UI]' },
-    { q: 'Who do I call for help?', a: 'Our local team. Write to support@pennyperks.in or call [number].' },
+    { q: 'How long does setup take?', a: 'Setup takes one day.' },
+    { q: 'Is it in Tamil?', a: 'Tamil support is built in.' },
+    { q: 'Who do I call for help?', a: 'Our local team. Write to help@pennyperks.in or message +91 75488 53440 on WhatsApp.' },
   ],
 };
 
@@ -95,7 +91,6 @@ export const LMS = {
     'Reports for librarians and management',
   ],
   audience: "Who it's for: School libraries and college central or department libraries.",
-  price: '[per-institution yearly price]',
 };
 
 export const FUTURE = [
@@ -119,49 +114,33 @@ export const WORK = [
 export const WHY = [
   { title: 'Works without internet.', text: 'Billing never stops, even when Wi-Fi does.' },
   { title: 'Built for India.', text: 'GST reports, Swiggy and Zomato orders, and Tamil support, out of the box.' },
-  { title: 'Priced for small businesses.', text: 'One clear yearly price. No per-transaction fees.' },
   { title: 'A team you can call.', text: 'Local engineers who set it up with you and answer the phone.' },
 ];
 
 export const VALUES = [
   { title: 'Customers first', text: 'we build at their counters and in their classrooms.' },
   { title: 'Simple wins', text: "if it needs a manual, we haven't finished." },
-  { title: 'Honest by default', text: 'clear pricing, real numbers.' },
+  { title: 'Honest by default', text: 'straight answers and real numbers.' },
   { title: 'Built in India, for India', text: 'offline-first, multilingual, GST-ready.' },
   { title: 'Always learning', text: 'engineers first.' },
 ];
 
-export const MILESTONES = [
-  { when: '[Year]', what: 'Penny Perks founded' },
-  { when: '[Year]', what: 'First POS outlet live' },
-  { when: '2026', what: 'psgvg.in launched' },
-  { when: 'Oct 2026', what: 'Registered with StartupTN (STN99649)' },
-  { when: '[Year]', what: 'Display boards delivered to DRAT and DRT, Chennai' },
-  { when: 'Nov 2026', what: 'Accepted into startup programs from MongoDB, Auth0, Notion and Zoho for MSME' },
-  { when: '2027', what: 'Penny Perks LMS launch' },
-];
-
 export const STATS = [
   { value: 5, suffix: '', label: 'restaurant outlets running Penny Perks POS' },
-  { value: 1, suffix: ' day', label: 'typical setup', confirm: true },
+  { value: 1, suffix: ' day', label: 'setup' },
   { value: 100, suffix: '%', label: 'offline-capable billing' },
   { value: 9, suffix: '', label: 'engineers on the team' },
 ];
 
 export const SUPPORTED_BY = [
-  { name: 'StartupTN', note: 'Registered', logo: null },
-  { name: 'MongoDB for Startups', note: 'Supported by startup program', logo: '/logos/mongodb.svg' },
-  { name: 'Auth0 for Startups', note: 'Supported by startup program', logo: '/logos/auth0.svg' },
-  { name: 'Notion for Startups', note: 'Supported by startup program', logo: '/logos/notion.svg' },
-  { name: 'Zoho for MSME', note: 'Supported by startup program', logo: '/logos/zoho.png' },
+  { name: 'StartupTN', note: 'Registered with', logo: '/logos/startuptn.png', alt: 'StartupTN', href: 'https://startuptn.in' },
+  { name: 'MongoDB', note: 'MongoDB for Startups', logo: '/logos/mongodb.svg', alt: 'MongoDB for Startups', href: 'https://www.mongodb.com' },
+  { name: 'Auth0', note: 'Auth0 for Startups', logo: '/logos/auth0.svg', alt: 'Auth0 for Startups', href: 'https://auth0.com' },
+  { name: 'Notion', note: 'Notion for Startups', logo: '/logos/notion.svg', alt: 'Notion for Startups', href: 'https://www.notion.so' },
+  { name: 'Zoho', note: 'Zoho for MSME', logo: '/logos/zoho.svg', alt: 'Zoho for MSME', href: 'https://www.zoho.com' },
 ];
 
 export const SUPPORT_LINE = 'Registered with StartupTN · Udyam-registered MSME · Supported by startup programs from MongoDB, Auth0, Notion and Zoho';
-
-export const TESTIMONIALS = [
-  { quote: '[Quote]', name: '[Name]', outlet: '[Restaurant]' },
-  { quote: '[Quote]', name: '[Name]', outlet: '[Restaurant]' },
-];
 
 export const CONTACT = {
   headline: "Let's talk.",
@@ -178,7 +157,7 @@ export const META = {
   },
   pos: {
     title: 'Penny Perks POS · Offline restaurant billing for India',
-    description: 'Offline-first restaurant billing with waiter app, KOT printing, Swiggy and Zomato orders and GST reports. ₹12,000 per outlet per year.',
+    description: 'Offline-first restaurant billing with waiter app, KOT printing, Swiggy and Zomato orders, GST reports and 1 day setup.',
   },
   lms: {
     title: 'Penny Perks LMS · Library management for schools and colleges',

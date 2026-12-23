@@ -6,7 +6,7 @@ const BASE = process.env.BASE_URL || 'http://localhost:3100';
 const OUT = path.join(process.cwd(), 'proof');
 fs.mkdirSync(OUT, { recursive: true });
 
-const SCENES = ['hero', 'approach', 'posflow', 'whitehole'];
+const SCENES = ['hero', 'capabilities', 'products', 'posflow', 'work', 'contact'];
 const STEPS = [0.02, 0.25, 0.5, 0.75, 0.98];
 const summary = [];
 
@@ -18,7 +18,7 @@ for (const width of [390, 1440]) {
   const cdp = await page.context().newCDPSession(page);
   if (width === 390) await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   await page.addInitScript(() => {
-    try { sessionStorage.setItem('pp_pre', '1'); } catch { /* ignore */ }
+    try { sessionStorage.setItem('pp_curtain', '1'); } catch { /* ignore */ }
     window.__ppNoLenis = true;
     window.__lt = [];
     new PerformanceObserver((list) => {

@@ -1,13 +1,15 @@
-import HeroBlackHole from '@/components/home/HeroBlackHole';
-import ApproachScene from '@/components/home/ApproachScene';
-import ProductsRows from '@/components/home/ProductsRows';
+import HomeHero from '@/components/home/HomeHero';
+import ImpactCounters from '@/components/home/ImpactCounters';
+import TrustStrip from '@/components/home/TrustStrip';
+import Capabilities from '@/components/home/Capabilities';
+import ProductSuites from '@/components/home/ProductSuites';
+import HowItWorks from '@/components/home/HowItWorks';
+import IndustrySolutions from '@/components/home/IndustrySolutions';
+import PlatformStack from '@/components/home/PlatformStack';
 import POSFlowScene from '@/components/home/POSFlowScene';
 import WorkSlider from '@/components/home/WorkSlider';
 import WhatsNext from '@/components/home/WhatsNext';
-import WhiteHole from '@/components/home/WhiteHole';
-import ProofClients from '@/components/home/ProofClients';
 import ContactSection from '@/components/home/ContactSection';
-import EngineProvider from '@/components/three/EngineProvider';
 
 export const metadata = {
   title: { absolute: 'Penny Perks · Offline-first software for restaurants and campuses' },
@@ -17,16 +19,19 @@ export const metadata = {
 
 export default function HomePage() {
   return (
-    <EngineProvider>
-      <HeroBlackHole />
-      <ApproachScene />
-      <ProductsRows />
+    <>
+      <HomeHero />
+      <ImpactCounters />
+      <TrustStrip />
+      <Capabilities />
+      <ProductSuites />
+      <HowItWorks />
+      <IndustrySolutions />
+      <PlatformStack />
       <POSFlowScene />
       <WorkSlider />
       <WhatsNext />
-      <WhiteHole />
-      <ProofClients />
       <ContactSection />
-    </EngineProvider>
+    </>
   );
 }

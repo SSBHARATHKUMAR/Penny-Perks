@@ -2,7 +2,7 @@ export default function manifest() {
   return {
     name: 'Penny Perks',
     short_name: 'Penny Perks',
-    description: 'Simple, affordable software that works offline and is set up in a day.',
+    description: 'Simple, affordable software that works offline with 1 day setup.',
     start_url: '/',
     display: 'standalone',
     background_color: '#000000',

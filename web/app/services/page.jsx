@@ -1,6 +1,6 @@
 import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
-import Placeholder from '@/components/Placeholder';
+import ImageSlot from '@/components/ImageSlot';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SERVICES, META } from '@/lib/content';
@@ -13,27 +13,22 @@ export const metadata = {
 
 const VISUALS = [
   { img: '/images/dashboard-devices.jpg', alt: 'Penny Perks dashboard shown across devices' },
-  { img: null, alt: 'Court cause-list display board' },
+  { slot: 'court-display', alt: 'Court cause-list display board' },
   { img: '/images/workflow-devices.jpg', alt: 'Penny Perks business workflow across devices' },
 ];
 
 function ServiceVisual({ index }) {
   const v = VISUALS[index];
   return (
-    <div className="relative h-full min-h-[220px] overflow-hidden border border-white/10 bg-[#0A0A0A]">
+    <div className="relative h-full min-h-[220px] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111113]">
       {v.img ? (
         <div className="absolute inset-0" data-mask data-mask-src={v.img}>
           <Image src={v.img} alt={v.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover opacity-70 grayscale" />
         </div>
       ) : (
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(circle at 30% 30%, rgba(159,196,255,0.16), transparent 55%)' }} />
+        <ImageSlot slot={v.slot} rounded="rounded-none" className="absolute inset-0" />
       )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-      {!v.img && (
-        <div className="relative flex h-full min-h-[220px] items-end p-6">
-          <Placeholder>[Add: screenshot]</Placeholder>
-        </div>
-      )}
     </div>
   );
 }
@@ -47,7 +42,7 @@ export default function ServicesPage() {
       />
 
       <section className="section-pad bg-black text-paper">
-        <div className="mx-auto max-w-[1600px] border-t border-white/10">
+        <div className="mx-auto max-w-[1320px] border-t border-white/10">
           {SERVICES.map((s, i) => (
             <Reveal key={s.no}>
               <div className="group relative grid items-start gap-8 border-b border-white/10 py-10 sm:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
@@ -64,8 +59,8 @@ export default function ServicesPage() {
             </Reveal>
           ))}
         </div>
-        <div className="mx-auto mt-10 max-w-[1600px]">
-          <Link href="/contact" className="pill pill-solid">Tell us what you need <span className="arrow" aria-hidden="true">→</span></Link>
+        <div className="mx-auto mt-10 max-w-[1320px]">
+          <div className="btn-row"><Link href="/contact" className="btn btn-primary btn-md">Tell us what you need <span className="arrow" aria-hidden="true">→</span></Link></div>
         </div>
       </section>
     </>

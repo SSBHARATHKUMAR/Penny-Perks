@@ -33,7 +33,7 @@ const PRODUCTS = [
 
 function ProductVisual({ visual, active, img }) {
   return (
-    <div className={`relative h-full min-h-[220px] w-full overflow-hidden rounded-sm border border-white/10 bg-[#0A0A0A] transition-all duration-500 lg:min-h-[280px] ${active ? 'opacity-100' : 'opacity-50'}`}>
+    <div className={`relative h-full min-h-[220px] w-full overflow-hidden rounded-sm rounded-2xl border border-white/[0.08] bg-[#111113] transition-all duration-500 lg:min-h-[280px] ${active ? 'opacity-100' : 'opacity-50'}`}>
       <RippleImage src={img} alt={`${visual.title} interface preview`} className="absolute inset-0 h-full w-full" imgClassName="opacity-80" />
       <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(circle at 30% 30%, rgba(159,196,255,0.14), transparent 55%), linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.65))' }} />
       <div className="pointer-events-none relative flex h-full min-h-[220px] flex-col justify-between p-5 sm:p-6 lg:min-h-[280px]">
@@ -64,7 +64,7 @@ export default function ProductsRows() {
 
   return (
     <section data-scene="products" className="bg-black text-paper section-pad border-t border-white/10">
-      <div className="mx-auto max-w-[1600px]">
+      <div className="mx-auto max-w-[1320px]">
         <Reveal>
           <div className="mb-10 sm:mb-14">
             <h2 data-velocity className="display text-[clamp(1.9rem,5.5vw,5rem)]">Products</h2>

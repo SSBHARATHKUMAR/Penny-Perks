@@ -34,7 +34,7 @@ export default function Image() {
           display: 'flex',
         }} />
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 22, letterSpacing: 6, textTransform: 'uppercase', color: '#AEBFD6' }}>
-          <div style={{ width: 28, height: 1, background: '#9FC4FF', display: 'flex' }} />
+          <div style={{ width: 28, height: 1, background: '#FFB27A', display: 'flex' }} />
           Penny Perks
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 920 }}>
@@ -48,7 +48,7 @@ export default function Image() {
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', fontSize: 18, color: '#888' }}>
           <span>pennyperks.in</span>
-          <span style={{ color: '#9FC4FF', letterSpacing: 3, textTransform: 'uppercase', fontSize: 14 }}>Tamil Nadu, India</span>
+          <span style={{ color: '#FFB27A', letterSpacing: 3, textTransform: 'uppercase', fontSize: 14 }}>Tamil Nadu, India</span>
         </div>
       </div>
     ),

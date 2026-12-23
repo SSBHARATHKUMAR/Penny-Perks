@@ -17,12 +17,8 @@ export default function RefundsPage() {
           <Reveal>
             <div className="space-y-8 text-[16px] leading-8 text-[#C8C8C8]">
               <div>
-                <h2 className="text-[22px] font-medium text-paper tracking-[-0.01em] mb-3">Setup fee</h2>
-                <p>The one-time setup fee covers installation, configuration, and onboarding. Refund eligibility for setup fees, if any, will be confirmed in writing in your service agreement.</p>
-              </div>
-              <div>
                 <h2 className="text-[22px] font-medium text-paper tracking-[-0.01em] mb-3">Subscription</h2>
-                <p>Penny Perks POS is billed at ₹12,000 per outlet per year (plus the one-time setup fee). Subscription cancellation and refund terms will be confirmed in your service agreement.</p>
+                <p>Penny Perks POS is billed for each outlet. Cancellation and refund terms are confirmed in your service agreement.</p>
               </div>
               <div>
                 <h2 className="text-[22px] font-medium text-paper tracking-[-0.01em] mb-3">How to request</h2>

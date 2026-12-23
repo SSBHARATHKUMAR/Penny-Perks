@@ -1,6 +1,6 @@
 # Penny Perks — Marketing Website (`web/`)
 
-Next.js (App Router) marketing site for [pennyperks.in](https://pennyperks.in), built in a cinematic scroll-story style inspired by doomscalise.com, with Penny Perks content.
+Next.js (App Router) marketing site for [pennyperks.in](https://pennyperks.in). The 2026 restyle follows a modern editorial system: near-black layered surfaces, Penny orange accents, glass cards and overlay-driven motion.
 
 This folder is intentionally separate from the existing `client/` (Vite) and `server/` apps.
 
@@ -8,10 +8,21 @@ This folder is intentionally separate from the existing `client/` (Vite) and `se
 
 - Next.js 14 (App Router) + React 18
 - Tailwind CSS
-- Three.js (hero black-hole / approach / white-hole scenes)
-- GSAP + ScrollTrigger (scroll-scrubbed scenes, pinning, reveals)
+- GSAP + ScrollTrigger (one shared ticker with Lenis; POS offline story)
 - Lenis (smooth scroll)
+- Canvas 2D for the cheap lightning flash (no WebGL on any page now)
 - Web Audio API (procedural thunder for lightning; no audio files)
+
+## Type & colour
+
+- Display: **Bricolage Grotesque** (variable, optical size axis).
+- Body: **Geist**; labels/codes/counters: **Geist Mono** (both self-hosted via the `geist` package).
+- Accent: **Instrument Serif** italic, one word per headline.
+- Base `#0A0A0B` · surface `#111113` · hairline `rgba(255,255,255,0.08)` · light band `#F6F5F2` · accent `#FF6A1A` · gradient glow `#FFB27A`.
+
+To try the alternative pair, in `app/layout.jsx` replace the Bricolage/Instrument imports with
+`import { Sora, Manrope } from 'next/font/google'` and point `--font-display` at Sora and
+`--font-body` at Manrope in `app/globals.css` (Unbounded + Inter works the same way).
 
 ## Run locally
 
@@ -32,15 +43,21 @@ npm run start
 
 ## Visual / overlap tests (Playwright)
 
-Two suites run against the dev server:
+Three suites run against the production or dev server:
 
-- `tests/overlap.spec.js` — every homepage scene at 360, 390, 768, 1024, 1280, 1440, 1920
-  and a landscape phone (844×390); fails if any two visible text elements overlap.
-- `tests/mobile.spec.js` — every page at 360, 390, 768, 1280; fails on horizontal overflow,
-  text overlaps, text under 14px, or tap targets under 44px.
+- `tests/overlap.spec.js` — every homepage scene at 360, 390, 768, 1024, 1280, 1440,
+  1920 and a landscape phone (844×390); fails if any two visible text elements overlap.
+- `tests/mobile.spec.js` — every page at 320, 360, 390, 430, 768, 1280, 1440, 1920 and
+  landscape; fails on horizontal overflow, clipped/overlapping text, body copy under 16px,
+  or tap targets under 48px.
+- `tests/polish.spec.js` — top bar (64px desktop / 56px mobile, Products mega-menu, mobile
+  focus-trapped menu), unified buttons (48px `md`, equal pairs, gradient/sweep/press/focus),
+  custom cursor (dot/ring/labels/press/text-input restore/leave), touch+lite guards and
+  Lightning DPR cap, Sound toggle, form success/disabled state, reduced motion.
 
 ```bash
 npx playwright install chromium   # once
+PW_BASE_URL=http://localhost:3000 npx playwright test tests/polish.spec.js tests/mobile.spec.js tests/overlap.spec.js
 npm run test:visual
 # screenshots → web/screenshots/ and web/screenshots/mobile/
 ```
@@ -72,39 +89,97 @@ In Hostinger DNS for `pennyperks.in`:
 
 Then add `pennyperks.in` and `www.pennyperks.in` as domains in the Vercel project.
 
-**Important:** Leave existing **MX records unchanged** (email for `help@`, `hr@`, `ceo@`, `chair@`, `sales@`, `support@`, `hello@` must keep working). Only change A/CNAME for web hosting.
+**Important:** Leave existing **MX records unchanged** (email for `help@`, `hr@`, `ceo@`, `chair@` must keep working). Only change A/CNAME for web hosting.
 
-## Content / placeholders
+## Content
 
 Content is sourced from the Penny Perks Website Content Guide (Dec 2026). See `lib/content.js`.
 
-- Items marked `[confirm]` in the guide are shown as visible chips and kept as-is.
-- Missing assets/copy are shown as dashed placeholder chips and listed in the handoff checklist.
-- No customers, numbers, awards, prices, dates, or testimonials were invented.
+- No customers, numbers, awards or dates were invented.
+- Every missing image is an image slot in `content/images.ts` (see below); nothing else is a placeholder.
+
+## Image slots
+
+`content/images.ts` is the one place that lists every image slot on the site: slot name, file path, alt text and required size. Drop a file with the matching name into `public/images/`; it renders on the next build and nothing else needs editing. If the file is absent, the slot shows a clean neutral gradient card (no text, no dashed border, no label) so the layout never breaks.
+
+The "To fill in" checklist in `TO_FILL_IN.md` lists only these slots and their file names.
+
+## Forms
+
+All forms send from the browser to Web3Forms (default) or EmailJS (alternative) - there is no backend endpoint. The delivery address `help@pennyperks.in` is bound to the service key/template in the service dashboard; the visitor never types or chooses it.
+
+1. Sign up at [web3forms.com](https://web3forms.com) with `help@pennyperks.in` and verify that address.
+2. Paste the access key into `NEXT_PUBLIC_FORM_KEY` (it is public by design - it only allows sending to the verified address).
+3. If the service offers an allowed-domain setting, set it to `pennyperks.in`.
+4. Optional EmailJS alternative: set `NEXT_PUBLIC_FORM_PROVIDER=emailjs` plus `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` and `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`; bind the template to `help@pennyperks.in`.
+5. Optional Cloudflare Turnstile slot: set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` to enable it (disabled by default).
+
+Spam protection: hidden honeypot field, minimum 2 second fill time and a client-side limit of one send per 30 seconds.
 
 ## Notes
 
-- Heavy motion (Three.js/GSAP/Lenis/cursor) is disabled when `prefers-reduced-motion` is enabled.
-- Three.js scenes pause when off-screen and cap pixel ratio at 2.
+- Every overlay animation (curtain, route wedge, menu, card/image reveals, spotlight, blend cursor, counters, hover overlays) has a `prefers-reduced-motion` version: a simple fade with content fully visible.
+- Content is server-rendered and readable without JS; hidden-until-animated items only hide under the `.js` class and have a 1.5s safety reveal.
+- The route wedge is a clip-path overlay that animates on top of navigation (navigation is never delayed). View Transitions are not wired in because Next 14's App Router does not expose a transition-aware navigation; the wedge is the cross-browser implementation of the same intent.
 - Legal pages include a "review before launch" note and should be reviewed by a qualified professional.
 
 ## Motion & effects (summary)
 
-- One shared WebGL renderer (`components/three/EngineProvider.jsx`) drawing every scene
-  with scissored viewports; adaptive pixel ratio and a lite mode for low-end phones.
-- Post FX per view (`components/three/fx.js`): UnrealBloom, screen-space gravitational
-  lensing, chromatic aberration, vignette, film grain, ACES tone mapping, sRGB output.
-- Frame-rate independent damping (`lib/math.js`), scroll-velocity skew/blur, star streaks,
-  Doppler-brightened accretion disc.
-- Procedural seeded lightning (`lib/lightning.js`) at the hero, the offline moment and the
-  white-hole burst, with screen flash and optional Web Audio thunder.
-- Logo sampled from the PNG alpha (`lib/logo.js`) for the preloader, observer cubes, offline
-  flicker and white-hole core.
-- Custom cursor + colour-reveal lens + fading light trail, dust/embers, god-ray sweep,
-  velocity marquees, magnetic buttons with light sweep, text scramble, WebGL ripple on
-  product images, route flash/wipe transitions.
+- Page-load curtain (four panels, stroke-drawn monogram, < 1.6s, skipped on repeat visits/reduced motion).
+- Route-transition orange wedge (`clip-path` polygon, two layers) driven by `usePathname`.
+- Mega-menu header (desktop glass panels with staggered items) + mobile `clip-path: circle()` overlay with 50ms link stagger; background content scales to 0.96 and dims.
+- Scroll-linked gradient mesh (three blurred blobs, damped CSS variables), damped orange spotlight, blend-mode cursor with contextual labels.
+- Line-mask headline reveals with a one-pass orange sweep; count-up counters with a single soft ring pulse.
+- Card/image reveal overlays (`clip-path: inset()` + image scale 1.15 → 1), magnetic tilt (max 6°) and slide-up hover overlays.
+- Velocity-reactive marquees, the offline moment in the POS story (canvas 2D bolt + white flash), and Lenis driven by GSAP's ticker (`lagSmoothing(0)`).
 
-## Assets & placeholders
+## UI polish pass (Dec 2026)
 
-See `CREDITS.md` and `TEXT_TO_IMAGE_PROMPTS.md`. Missing photos/copy render as dashed
-`[Add: …]` chips; `[confirm]` markers are kept visible.
+Full proof, metrics and the 18-row animation audit live in
+[`proof/polish/ANIMATION_AUDIT.md`](proof/polish/ANIMATION_AUDIT.md). Summary:
+
+- **Top bar** — 64px desktop / 56px mobile; logo, Products, Services, Customers, Company,
+  Sound toggle, burger on mobile. The old top-level Solutions link and top-bar Book a demo
+  button were removed; `/solutions/*` remains in the Products mega-menu and footer, and
+  Book a demo remains in the hero, mobile overlay, closing CTA and footer. Desktop menu links
+  are centred; desktop mega-menu works on hover, pointer-fine click and keyboard; touch
+  toggles and outside tap closes. Removing the top-bar CTA does not break home-page contact
+  flow (hero CTA is above the fold; mobile overlay has Book a demo + Contact; footer CTA is
+  on every route); inner pages now rely on their inline/footer CTA, which is the tradeoff to
+  monitor.
+- **Buttons** — one CSS-variable `.btn` system (`md`: 48px / 176px min / 0 28px padding /
+  15px 600 / 999px radius; `sm`: 40px for nav & card links). Equal-width desktop pairs,
+  full-width stacked mobile buttons (max 360px). Primary 135° orange gradient with 200%
+  background-size sweep, arrow +4px, 2px hover lift + glow; secondary glass fill with 1px
+  gradient mask border; 2px focus ring; disabled state; press scale 0.97 / 120ms on every
+  input class. Touch uses the press state only; reduced motion removes sweep/lift.
+- **Custom cursor** — fine-pointer desktop only: instant 10px dot + damped 36px ring
+  (`1 - exp(-k·dt)`), 64px View/Drag/Next states, orange gradient disc on buttons,
+  `mix-blend-mode: difference`, native cursor restored over text inputs, hidden on mouse
+  leave, press shrink to 0.85. Never shown or hiding the native cursor on touch/coarse.
+- **Mobile / lite** — no horizontal overflow at 320–1920 or landscape 844×390; 16px side
+  gutters, 16px minimum body copy, 48px touch targets, safe-area insets, `dvh/svh` full-screen
+  sections, sticky form submit actions, touch press fallbacks (no hover-only content),
+  snap WorkSlider. Lite mode (`html.lite`, ≤767px or coarse pointer) shortens overlays,
+  disables spotlight/custom cursor and caps Lightning DPR at 1.5.
+- **Lightning** — bolt + glow is cached offscreen once per strike and blitted with the
+  animated envelope (same visual/motion, lower per-frame work).
+- **Verification** — `proof/polish/ANIMATION_AUDIT.md` (18 animation rows × desktop+mobile
+  frame sequences), `proof/polish/animations.json`, `proof/polish/perf.json`,
+  `proof/polish/before/` + `after/` screenshots and `lighthouse-after.json` (mobile
+  Lighthouse 99–100, LCP ≤ 1.06s, CLS ≤ 0.027, 0 console errors across all 40 perf runs;
+  first-load curtain visually uncovers at 1.53s desktop / 1.08s mobile, route wedge clears
+  at 1.43s / 0.89s). Final regression: `npx playwright test tests/polish.spec.js tests/mobile.spec.js tests/overlap.spec.js`
+  passes **284/284** (8 polish + 180 mobile + 96 overlap); `npm run lint` and `npm run build` are clean.
+  Proof scripts: `scripts/polish-before.mjs`, `polish-after.mjs`,
+  `polish-animations.mjs`, `polish-perf.mjs`, plus `scripts/lh-all.mjs`.
+
+## Assets & logos
+
+See `CREDITS.md` and `TEXT_TO_IMAGE_PROMPTS.md`. Missing photos render as neutral gradient
+image slots (no text chips).
+
+Supporting-program logos live in `public/logos/`: StartupTN, MongoDB, Auth0, Notion and Zoho
+(for MSME). Sources and licences are recorded in `CREDITS.md`. StartupTN publishes its
+official mark as PNG only, so `startuptn.png` is the official asset (no SVG is available);
+the other four are SVG. All five logos are present, so no text-wordmark fallback is needed.

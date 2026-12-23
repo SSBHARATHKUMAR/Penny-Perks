@@ -1,22 +1,36 @@
 import './globals.css';
-import { Space_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, Instrument_Serif } from 'next/font/google';
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
 import Script from 'next/script';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Shell from '@/components/Shell';
 import { COMPANY } from '@/lib/content';
 
-const space = Space_Grotesk({
+// Display: Bricolage Grotesque (variable, optical size axis).
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  variable: '--font-space',
+  variable: '--font-bricolage',
   display: 'swap',
 });
 
-const mono = JetBrains_Mono({
+// Accent: one italic serif word per headline, used sparingly.
+const instrument = Instrument_Serif({
   subsets: ['latin'],
-  variable: '--font-mono',
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-instrument',
   display: 'swap',
 });
+
+// Body + labels: Geist / Geist Mono (self-hosted by the `geist` package).
+const body = GeistSans;
+const mono = GeistMono;
+
+// Alternative pair to try: Sora (display) + Manrope (body).
+// Swap the import above for `Sora, Manrope` from next/font/google and set
+// --font-display / --font-body accordingly in globals.css.
 
 export const metadata = {
   metadataBase: new URL(COMPANY.url),
@@ -24,7 +38,7 @@ export const metadata = {
     default: 'Penny Perks · Offline-first software for restaurants and campuses',
     template: '%s · Penny Perks',
   },
-  description: 'Simple, affordable software that works offline. Penny Perks POS is live in 5 restaurant outlets in Tamil Nadu. Book a free demo.',
+  description: 'Simple, affordable software that works offline with 1 day setup. Penny Perks POS is live in 5 restaurant outlets in Tamil Nadu. Book a free demo.',
   applicationName: 'Penny Perks',
   keywords: ['Penny Perks', 'restaurant POS', 'offline POS', 'India', 'Tamil Nadu', 'billing software', 'GST POS', 'library management system'],
   authors: [{ name: 'Penny Perks' }],
@@ -48,11 +62,11 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Penny Perks · Offline-first software for restaurants and campuses',
-    description: 'Simple, affordable software that works offline and sets up in a day.',
+    description: 'Simple, affordable software that works offline with 1 day setup.',
     images: ['/opengraph-image'],
   },
   robots: { index: true, follow: true },
-  other: { 'theme-color': '#000000' },
+  other: { 'theme-color': '#0A0A0B' },
 };
 
 export default function RootLayout({ children }) {
@@ -61,13 +75,23 @@ export default function RootLayout({ children }) {
     '@type': 'Organization',
     name: COMPANY.name,
     url: COMPANY.url,
-    email: COMPANY.email,
+    email: COMPANY.emails.help,
     logo: `${COMPANY.url}/images/logo-pp.png`,
     address: {
       '@type': 'PostalAddress',
       addressRegion: 'Tamil Nadu',
       addressCountry: 'IN',
     },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: COMPANY.emails.help,
+        telephone: COMPANY.whatsappTel,
+        areaServed: 'IN',
+        availableLanguage: ['English', 'Tamil'],
+      },
+    ],
     sameAs: [COMPANY.linkedin],
     identifier: [
       { '@type': 'PropertyValue', name: 'Udyam', value: COMPANY.udyam },
@@ -76,7 +100,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" className={`${space.variable} ${mono.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${instrument.variable} ${body.variable} ${mono.variable}`}>
       <body className="bg-black text-paper antialiased">
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script

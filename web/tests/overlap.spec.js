@@ -17,14 +17,17 @@ const VIEWPORTS = [
 ];
 
 const SCENES = [
-  { id: 'hero', pinned: true },
-  { id: 'approach', pinned: true },
+  { id: 'hero', pinned: false },
+  { id: 'counters', pinned: false },
+  { id: 'trust', pinned: false },
+  { id: 'capabilities', pinned: false },
   { id: 'products', pinned: false },
-  { id: 'posflow', pinned: true },
+  { id: 'howitworks', pinned: false },
+  { id: 'solutions', pinned: false },
+  { id: 'platform', pinned: false },
+  { id: 'posflow', pinned: false },
   { id: 'work', pinned: false },
   { id: 'next', pinned: false },
-  { id: 'whitehole', pinned: true },
-  { id: 'proof', pinned: false },
   { id: 'contact', pinned: false },
 ];
 
@@ -104,7 +107,7 @@ for (const vp of VIEWPORTS) {
       test(`${scene.id} @ ${vp.w}x${vp.h}${vp.landscape ? ' landscape' : ''} p=${progress}`, async ({ page }) => {
         await page.setViewportSize({ width: vp.w, height: vp.h });
         await page.addInitScript(() => {
-          try { sessionStorage.setItem('pp_pre', '1'); } catch { /* ignore */ }
+          try { sessionStorage.setItem('pp_curtain', '1'); } catch { /* ignore */ }
           window.__ppNoLenis = true;
         });
         await page.goto('/');

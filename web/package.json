@@ -10,6 +10,7 @@
     "test:visual": "playwright test"
   },
   "dependencies": {
+    "geist": "^1.10.0",
     "gsap": "^3.12.5",
     "lenis": "^1.1.18",
     "next": "14.2.25",

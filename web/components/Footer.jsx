@@ -15,6 +15,7 @@ const COLS = [
     links: [
       { label: 'Restaurants', href: '/solutions/restaurants' },
       { label: 'Education', href: '/solutions/education' },
+      { label: 'All solutions', href: '/solutions' },
     ],
   },
   {
@@ -32,8 +33,6 @@ const COLS = [
     links: [
       { label: 'Services', href: '/services' },
       { label: 'Technology', href: '/technology' },
-      { label: 'News', href: '/news' },
-      { label: 'Blog', href: '/blog' },
       { label: 'Trust', href: '/trust' },
     ],
   },
@@ -47,25 +46,67 @@ const COLS = [
   },
 ];
 
+const EMAILS = [
+  { label: 'Help', email: COMPANY.emails.help },
+  { label: 'Careers', email: COMPANY.emails.hr },
+  { label: 'CEO', email: COMPANY.emails.ceo },
+  { label: 'Chair', email: COMPANY.emails.chair },
+];
+
 export default function Footer() {
   return (
-    <footer className="relative z-10 bg-black text-paper border-t border-white/10 overflow-hidden">
-      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 pt-16 pb-8">
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_2fr] lg:gap-16">
+    <footer className="relative z-10 overflow-hidden border-t border-white/[0.08] bg-[#0A0A0B] text-paper">
+      <div className="mx-auto max-w-[1320px] px-4 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-16 sm:px-8 sm:pt-20">
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr] lg:gap-16">
           <div>
-            <p className="hud text-[#8A8A8A] mb-5">pennyperks.in</p>
-            <p className="text-[15px] text-[#A8A8A8]">
-              <a className="inline-flex min-h-[44px] items-center hover:text-white transition-colors" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+            <Link href="/" className="hud inline-flex min-h-[48px] items-center text-[#9A9A9F] hover:text-white">
+              pennyperks.in
+            </Link>
+            <p className="mt-2 max-w-[26ch] text-[15px] leading-6 text-[#77777D]">
+              Software for businesses big software forgot.
             </p>
+            <div className="btn-row mt-6">
+              <Link href="/contact" className="btn btn-primary btn-md">
+                Book a demo <span className="arrow" aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <ul className="mt-8 space-y-1">
+              {EMAILS.map((e) => (
+                <li key={e.email} className="flex items-baseline gap-3">
+                  <span className="hud w-16 shrink-0 text-[11px] text-[#55555A]">{e.label}</span>
+                  <a
+                    className="inline-flex min-h-[48px] items-center text-[14px] text-[#B9B9BE] transition-colors hover:text-white"
+                    href={`mailto:${e.email}`}
+                  >
+                    {e.email}
+                  </a>
+                </li>
+              ))}
+              <li className="flex items-baseline gap-3">
+                <span className="hud w-16 shrink-0 text-[11px] text-[#55555A]">WhatsApp</span>
+                <a
+                  className="inline-flex min-h-[48px] items-center text-[14px] text-[#B9B9BE] transition-colors hover:text-white"
+                  href={COMPANY.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {COMPANY.whatsapp}
+                </a>
+              </li>
+            </ul>
           </div>
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             {COLS.map((col) => (
               <div key={col.title}>
-                <p className="hud text-[14px] text-[#777] mb-2">{col.title}</p>
+                <p className="hud mb-3 text-[#6E6E74]">{col.title}</p>
                 <ul>
                   {col.links.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="inline-flex min-h-[44px] min-w-[44px] items-center text-[15px] text-[#B8B8B8] transition-colors hover:text-white">
+                      <Link
+                        href={l.href}
+                        className="inline-flex min-h-[48px] min-w-[48px] items-center text-[14px] text-[#B9B9BE] transition-colors hover:text-white"
+                      >
                         {l.label}
                       </Link>
                     </li>
@@ -76,15 +117,16 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 sm:mt-24 border-t border-white/10 pt-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <p className="text-[14px] leading-6 text-[#888] max-w-3xl">
+        <div className="mt-16 flex flex-col gap-4 border-t border-white/[0.08] pt-6 lg:flex-row lg:items-end lg:justify-between sm:mt-20">
+          <p className="max-w-3xl text-[14px] leading-6 text-[#77777D]">
             © 2026 Penny Perks. Udyam-registered MSME ({COMPANY.udyam}) · StartupTN {COMPANY.startupTN} · Made in Tamil Nadu, India.
           </p>
+          <p className="hud text-[11px] text-[#55555A]">Registered office · Tamil Nadu, India</p>
         </div>
 
-        <div className="mt-10 sm:mt-14 overflow-hidden select-none" aria-hidden="true">
-          <p className="wordmark-shimmer display text-[clamp(3.5rem,13vw,14rem)] leading-[0.82] tracking-[-0.05em] text-[#F2F2F2]">
-            <span className="wm-a">Penny</span> <span className="text-penny">Perks</span>
+        <div className="mt-10 select-none overflow-hidden sm:mt-14" aria-hidden="true">
+          <p className="wordmark-shimmer display text-[clamp(3.5rem,13vw,14rem)] leading-[0.82] tracking-[-0.045em] text-[#F4F3F0]">
+            <span className="wm-a">Penny</span> <span className="serif-accent text-penny">Perks</span>
           </p>
         </div>
       </div>

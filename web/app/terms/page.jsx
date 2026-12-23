@@ -25,8 +25,8 @@ export default function TermsPage() {
                 <p>This website provides information about Penny Perks products and services. You may use it for lawful purposes only. We may update or change the website content at any time.</p>
               </div>
               <div>
-                <h2 className="text-[22px] font-medium text-paper tracking-[-0.01em] mb-3">Products and pricing</h2>
-                <p>Product features, availability, and pricing shown on this website are provided for information and may change. Final commercial terms are confirmed in writing before purchase. Penny Perks POS pricing is ₹12,000 per outlet per year plus a one-time setup fee of ₹5,000, unless otherwise agreed in writing.</p>
+                <h2 className="text-[22px] font-medium text-paper tracking-[-0.01em] mb-3">Products</h2>
+                <p>Product features and availability shown on this website are provided for information and may change. Final commercial terms are confirmed in writing before purchase.</p>
               </div>
               <div>
                 <h2 className="text-[22px] font-medium text-paper tracking-[-0.01em] mb-3">Intellectual property</h2>
