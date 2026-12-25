@@ -4,9 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import SoundToggle from './SoundToggle';
 
-// Top bar: logo · Products · Services · Customers · Company · Sound · menu (mobile).
+// Top bar: logo · Products · Services · Customers · Company · menu (mobile).
 // Solutions pages live inside the Products mega-menu (and the footer), never as
 // a top-level item.
 const MENUS = [
@@ -251,7 +250,6 @@ export default function Nav() {
           </nav>
 
           <div className="flex items-center gap-2 md:gap-3">
-            <SoundToggle />
             <button
               ref={burgerRef}
               type="button"

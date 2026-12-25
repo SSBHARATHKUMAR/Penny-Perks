@@ -107,8 +107,8 @@ export const SERVICES = [
 
 export const WORK = [
   { id: '01', name: 'psgvg.in', place: 'Coimbatore', category: 'Web platform', result: 'Dyslexia screening in about 5 minutes, in English or Tamil.', href: 'https://psgvg.in' },
-  { id: '02', name: 'DRAT and DRT, Chennai', place: 'Chennai', category: 'Display systems', result: 'Digital cause-list boards for the tribunals.', href: null },
-  { id: '03', name: 'POS outlets', place: 'Tamil Nadu', category: 'Restaurants', result: 'Live in 5 outlets.', href: null },
+  { id: '02', name: 'DRAT and DRT, Chennai', place: 'Chennai', category: 'Display systems', result: 'Digital cause-list boards for the tribunals.', href: null, image: '/images/drat-project.jpg', imageAlt: 'Courtroom display board at DRAT and DRT, Chennai, showing hearings in session and adjourned' },
+  { id: '03', name: 'POS outlets', place: 'Tamil Nadu', category: 'Restaurants', result: 'Live in 5 outlets.', href: null, image: '/images/restaurant-visual.jpg', imageAlt: 'Penny Perks POS dine-in floor screen at Hotel Kovai Amirtham' },
 ];
 
 export const WHY = [

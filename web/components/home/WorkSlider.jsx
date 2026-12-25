@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import PsgvgMock from '@/components/PsgvgMock';
@@ -117,6 +118,16 @@ export default function WorkSlider() {
                   {item.id === '01' ? (
                     <div className="h-full w-full overflow-hidden bg-[#0D0D0F] p-4">
                       <PsgvgMock className="h-full" />
+                    </div>
+                  ) : item.image ? (
+                    <div className="relative h-full w-full overflow-hidden bg-[#0D0D0F]">
+                      <Image
+                        src={item.image}
+                        alt={item.imageAlt || item.name}
+                        fill
+                        sizes="(min-width: 1024px) 560px, (min-width: 640px) 480px, 86vw"
+                        className="object-cover"
+                      />
                     </div>
                   ) : (
                     <CaseVisual item={item} />

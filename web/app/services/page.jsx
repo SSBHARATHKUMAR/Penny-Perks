@@ -13,7 +13,7 @@ export const metadata = {
 
 const VISUALS = [
   { img: '/images/dashboard-devices.jpg', alt: 'Penny Perks dashboard shown across devices' },
-  { slot: 'court-display', alt: 'Court cause-list display board' },
+  { slot: 'court-display', alt: 'DRAT Chennai admin panel sign-in for the court display system' },
   { img: '/images/workflow-devices.jpg', alt: 'Penny Perks business workflow across devices' },
 ];
 

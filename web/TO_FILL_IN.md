@@ -4,11 +4,7 @@ Only image slots are left. Drop a file with the same name into `web/public/image
 
 | Slot | File name |
 | --- | --- |
-| team-bhavesh | `team-bhavesh.jpg` |
-| team-naveen | `team-naveen.jpg` |
-| pos-page | `pos-page.jpg` |
 | lms-page | `lms-page.jpg` |
-| restaurant-visual | `restaurant-visual.jpg` |
 | education-library | `education-library.jpg` |
-| court-display | `court-display.jpg` |
-| drat-project | `drat-project.jpg` |
+
+Filled from product screenshots: `pos-page.jpg` (Billing sign-in), `restaurant-visual.jpg` (POS dine-in at Hotel Kovai Amirtham), `court-display.jpg` (DRAT Chennai admin sign-in), `drat-project.jpg` (courtroom display board), `team-bhavesh.jpg` (Bhavesh B N, CEO), `team-naveen.jpg` (Naveen V, Founder).
